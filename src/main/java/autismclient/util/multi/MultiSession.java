@@ -5469,8 +5469,8 @@ public final class MultiSession implements MultiMacroHost {
         try {
             net.minecraft.network.FriendlyByteBuf buf = new net.minecraft.network.FriendlyByteBuf(raw);
             buf.writeVarInt(playerEntityId);
-            buf.writeEnum(on ? ServerboundPlayerCommandPacket.Action.START_SPRINTING
-                             : ServerboundPlayerCommandPacket.Action.STOP_SPRINTING);
+            buf.writeVarInt((on ? ServerboundPlayerCommandPacket.Action.START_SPRINTING
+                             : ServerboundPlayerCommandPacket.Action.STOP_SPRINTING).ordinal());
             buf.writeVarInt(0);
             ServerboundPlayerCommandPacket packet = ServerboundPlayerCommandPacket.STREAM_CODEC.decode(buf);
             send(packet, false, false);
