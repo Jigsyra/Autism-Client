@@ -1,6 +1,6 @@
 package autismclient.util;
 
-import autismclient.mixin.AutismRenderPipelineInvoker;
+import com.mojang.renderpearl.api.pipeline.ShaderType;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
@@ -45,20 +45,30 @@ public final class AutismChamsPipelines {
     private static final Identifier CHAMS_FRAGMENT = Identifier.fromNamespaceAndPath("autismclient", "core/chams");
 
     private static RenderPipeline clone(RenderPipeline base, String name, DepthStencilState depth) {
-        return AutismRenderPipelineInvoker.autism$create(
-            Identifier.fromNamespaceAndPath("autismclient", "pipeline/" + name),
-            base.getVertexShader(),
-            CHAMS_FRAGMENT,
-            base.getShaderDefines(),
-            base.getBindGroupLayouts(),
-            base.getColorTargetStates(),
-            depth,
-            base.getPolygonMode(),
-            true,
-            base.getVertexFormatBindings(),
-            base.getPrimitiveTopology(),
-            base.getSortKey()
-        );
+        RenderPipeline.Builder builder = RenderPipeline.builder()
+            .withLocation(Identifier.fromNamespaceAndPath("autismclient", "pipeline/" + name))
+            .withVertexShader(base.getShaders().get(ShaderType.VERTEX))
+            .withFragmentShader(CHAMS_FRAGMENT)
+            .withDepthStencilState(depth)
+            .withPolygonMode(base.getPolygonMode())
+            .withCull(true)
+            .withPrimitiveTopology(base.getPrimitiveTopology());
+        base.getShaderDefines().flags().forEach(builder::withShaderDefine);
+        base.getShaderDefines().values().forEach((key, value) -> {
+            try {
+                builder.withShaderDefine(key, Integer.parseInt(value));
+            } catch (NumberFormatException notInt) {
+                builder.withShaderDefine(key, Float.parseFloat(value));
+            }
+        });
+        base.getBindGroupLayouts().forEach(builder::withBindGroupLayout);
+        for (int i = 0; i < base.getColorTargetStates().size(); i++) {
+            builder.withColorTargetState(i, base.getColorTargetStates().get(i));
+        }
+        for (int i = 0; i < base.getVertexFormatBindings().size(); i++) {
+            builder.withVertexBinding(i, base.getVertexFormatBindings().get(i));
+        }
+        return builder.build();
     }
 
     private static CompareOp invertDepth(CompareOp op) {

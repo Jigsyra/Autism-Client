@@ -1088,7 +1088,8 @@ public final class KillAuraModule extends Module implements AutismSilentAim.Owne
         var piercing = stack.get(DataComponents.PIERCING_WEAPON);
 
         if (piercing != null && !MC.gameMode.isSpectator()) {
-            MC.gameMode.piercingAttack(piercing);
+            MC.gameMode.piercingAttack(stack.getOrDefault(DataComponents.ATTACK_ANIMATION,
+                net.minecraft.world.item.component.SwingAnimation.DEFAULT), piercing);
             autismclient.util.AutismSwing.swing(MC.player, InteractionHand.MAIN_HAND);
             autismclient.util.AutismCpsTracker.recordLeft();
             queueHitFeedback(target);

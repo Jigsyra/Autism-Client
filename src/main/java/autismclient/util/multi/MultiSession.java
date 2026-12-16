@@ -1178,7 +1178,17 @@ public final class MultiSession implements MultiMacroHost {
                 );
                 send(ServerboundFinishConfigurationPacket.INSTANCE, true, false);
                 connection.setupOutboundProtocol(
-                    GameProtocols.SERVERBOUND_TEMPLATE.bind(RegistryFriendlyByteBuf.decorator(collected), () -> true)
+                    GameProtocols.SERVERBOUND_TEMPLATE.bind(RegistryFriendlyByteBuf.decorator(collected), new GameProtocols.Context() {
+                        @Override
+                        public boolean hasInfiniteMaterials() {
+                            return true;
+                        }
+
+                        @Override
+                        public boolean canUseCommandBlocks() {
+                            return true;
+                        }
+                    })
                 );
                 setStatus(Status.JOINED, "Joining");
             } catch (Throwable error) {

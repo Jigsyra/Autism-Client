@@ -145,13 +145,13 @@ public final class AutismFemaleBodyRenderer {
                     MeshModel crowdMesh = jacketAlpha == JacketAlpha.EMPTY ? meshes.body : meshes.bodyWithJacket;
                     output.order(0).submitModel(
                         crowdMesh, state, poseStack, RenderTypes.entityTranslucent(texture), lightCoords,
-                        overlay, -1, null, state.outlineColor, null
+                        overlay, -1, null, state.outlineColor
                     );
                     return;
                 }
                 output.order(0).submitModel(
                     meshes.body, state, poseStack, RenderTypes.entitySolid(texture), lightCoords,
-                    overlay, -1, null, state.outlineColor, null
+                    overlay, -1, null, state.outlineColor
                 );
                 if (jacketAlpha != JacketAlpha.EMPTY) {
                     RenderType jacketRenderType = switch (jacketAlpha) {
@@ -162,7 +162,7 @@ public final class AutismFemaleBodyRenderer {
                     };
                     output.order(0).submitModel(
                         meshes.jacket, state, poseStack, jacketRenderType, lightCoords,
-                        overlay, -1, null, state.outlineColor, null
+                        overlay, -1, null, state.outlineColor
                     );
                 }
                 return;
@@ -173,12 +173,12 @@ public final class AutismFemaleBodyRenderer {
                 output.order(0).submitModel(
                     visibleMesh, state, poseStack,
                     AutismRenderTypes.femaleBodyTranslucentCull(texture), lightCoords,
-                    overlay, 0x26FFFFFF, null, state.outlineColor, null
+                    overlay, 0x26FFFFFF, null, state.outlineColor
                 );
             } else if (state.appearsGlowing()) {
                 output.order(0).submitModel(
                     visibleMesh, state, poseStack, RenderTypes.outline(texture), lightCoords,
-                    overlay, -1, null, state.outlineColor, null
+                    overlay, -1, null, state.outlineColor
                 );
             }
         }
