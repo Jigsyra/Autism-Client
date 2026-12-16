@@ -28,7 +28,6 @@ import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.server.packs.resources.ReloadInstance;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -379,7 +378,7 @@ public class AutismMinecraftClientMixin {
             autismclient.util.multi.MultiPilot.drainKeybinds(client);
         }
 
-        boolean escapeDown = GLFW.glfwGetKey(client.getWindow().handle(), InputConstants.KEY_ESCAPE) == InputConstants.PRESS;
+        boolean escapeDown = InputConstants.isKeyDown(InputConstants.KEY_ESCAPE);
         boolean justPressed = escapeDown && !autism$escapeWasDown;
         autism$escapeWasDown = escapeDown;
         boolean inventoryDown = client.options != null && client.options.keyInventory.isDown();

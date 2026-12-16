@@ -14,35 +14,41 @@ showp() { c=$(fq "$1"); echo "-- (package) $c"; javap -cp "$CP" -package "$c" 2>
 
 showi() { echo "-- $1"; javap -cp "$CP" -public "$1" 2>&1 | tail -n +2 | head -${2:-40}; }
 show Minecraft 'Vanilla|PackResources|vanilla'
-for n in SignTextSlot PositionAndRotation PositionPath PositionMoveRotation VecDelta SwingAnimation StagedVertexBuffer OutputTarget RenderType ModelFeatureRenderer BedRule; do grep -E "/$n\$" /tmp/mcall.txt | head -3; done
-showi 'net.minecraft.network.protocol.ProtocolInfoBuilder$Context' 20
-show GameProtocols '' 30
-show ClientboundMoveEntityPacket '' 30
-show ClientboundTeleportEntityPacket '' 20
-show ClientboundMoveMinecartPacket '' 20
-show ClientboundBlockDestructionPacket '' 15
-show ClientboundSoundEntityPacket '' 15
-show ClientboundBlockEventPacket '' 15
-show ClientboundBlockUpdatePacket '' 15
-show ClientboundLevelEventPacket '' 15
-show ClientboundAddEntityPacket '' 25
-show ClientboundMoveVehiclePacket '' 12
-show ClientboundSwingAnimationPacket '' 12
-show InterpolationHandler '' 25
-show BedRule '' 20
-show ServerboundMoveVehiclePacket '' 12
-show ServerboundSignUpdatePacket '' 12
-show ClientboundOpenSignEditorPacket '' 12
-show ServerboundChatPacket '' 12
-show RenderType '' 40
-show RenderTypes '' 25
-showi 'net.minecraft.client.renderer.rendertype.RenderSetup' 25
-show PreparedRenderType '' 15
-show ModelFeatureRenderer '' 25
-show SubmitNodeCollector 'Model'
-show Entity 'canSimulate'
-show LivingEntity 'canSimulate|isEffectiveAi'
-show MultiPlayerGameMode 'piercing|attack'
-show VanillaPackResources '' 25
-show ClientLanguage '' 15
-show Window 'Icon|icon'
+showi 'net.minecraft.core.PositionAndRotation' 20
+showi 'net.minecraft.world.entity.PositionPath' 20
+showi 'net.minecraft.world.entity.PositionMoveRotation' 20
+showi 'net.minecraft.network.protocol.game.VecDelta' 15
+showi 'net.minecraft.world.entity.InterpolationTracker' 15
+showi 'net.minecraft.network.protocol.game.GameProtocols$Context' 10
+show ClientboundEntityPositionSyncPacket '' 15
+show Entity 'getInterpolation|interpolation'
+show LivingEntity 'getInterpolation|interpolation'
+show SignEditScreen '' 8
+show HangingSignEditScreen '' 8
+showi 'net.minecraft.client.renderer.SubmitNodeCollector' 40
+showi 'net.minecraft.client.renderer.SubmitNodeStorage$ModelSubmit' 5
+echo "-- SubmitNodeCollector grep"; javap -cp "$CP" -public net.minecraft.client.renderer.SubmitNodeCollector 2>&1 | grep -i 'model' | head
+echo "-- ModelFeatureRenderer"; javap -cp "$CP" -package 'net.minecraft.client.renderer.feature.ModelFeatureRenderer$Submit' 2>&1 | head -20
+echo "-- RenderType subclass builder"; javap -cp "$CP" -public 'net.minecraft.client.renderer.rendertype.RenderSetup$RenderSetupBuilder' 2>&1 | head -30
+echo "-- GameRenderer fields"; javap -cp "$CP" -public net.minecraft.client.renderer.GameRenderer 2>&1 | grep -iE 'hand|Item'
+echo "-- EntityRenderDispatcher"; javap -cp "$CP" -public net.minecraft.client.renderer.entity.EntityRenderDispatcher 2>&1 | grep -iE 'Player|Avatar|getRenderer'
+show ItemInHandRenderer '' 5
+echo "-- FirstPersonHandsAndItemsRenderer"; javap -cp "$CP" -public net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer 2>&1 | head -30
+echo "-- RenderPipeline"; javap -cp "$CP" -public com.mojang.renderpearl.api.pipeline.RenderPipeline 2>&1 | head -40
+echo "-- classes with Shader in renderpearl"; grep -i 'renderpearl.*[Ss]hader' /tmp/mc.txt | head
+echo "-- BakedQuad"; javap -cp "$CP" -public 'net.minecraft.client.resources.model.geometry.BakedQuad$MaterialInfo' 2>&1 | head -20
+echo "-- BlockStateModelPart / layer prepare"; grep -iE 'QuadCollection|QuadLayer|RenderLayer' /tmp/mc.txt | head
+echo "-- AutismOre use"; grep -n "layer" src/main/java/autismclient/modules/GoldenLeverModule.java | head -5
+showi 'net.minecraft.world.level.levelgen.feature.Feature' 20
+echo "-- feature pkg"; grep -E 'levelgen/feature/[A-Za-z]*(Fossil|Template|EndSpike)' /tmp/mc.txt
+echo "-- carvers"; grep -E 'levelgen/carver' /tmp/mc.txt
+show WorldCarver '' 15
+show RandomState '' 20
+show NoiseBasedChunkGenerator 'buildSurface|fillFromNoise|applyCarvers'
+show ChunkStatus '' 20
+show MultiPackResourceManager '' 6
+show RegistryDataLoader 'load|WORLDGEN'
+show RegistryLayer '' 12
+show ProtoChunk 'Carving|Noise|Status'
+show ChunkAccess 'NoiseChunk|Carving'
+echo "-- CarvingMask"; grep -iE 'CarvingMask|CarvingContext|WorldGenerationContext' /tmp/mc.txt

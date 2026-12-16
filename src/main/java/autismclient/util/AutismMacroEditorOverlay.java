@@ -156,7 +156,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult.Type;
 import net.minecraft.core.BlockPos;
-import org.lwjgl.glfw.GLFW;
 
 public class AutismMacroEditorOverlay extends AutismOverlayBase {
    public enum EditorContext {
