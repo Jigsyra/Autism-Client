@@ -24,7 +24,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class MixinAuditTest {
     @Test
     void everyMixinApplies() throws Exception {
-        org.spongepowered.asm.mixin.MixinEnvironment.gotoPhase(org.spongepowered.asm.mixin.MixinEnvironment.Phase.DEFAULT);
+        java.lang.reflect.Method goto0 = org.spongepowered.asm.mixin.MixinEnvironment.class.getDeclaredMethod("gotoPhase", org.spongepowered.asm.mixin.MixinEnvironment.Phase.class);
+        goto0.setAccessible(true);
+        goto0.invoke(null, org.spongepowered.asm.mixin.MixinEnvironment.Phase.DEFAULT);
         System.out.println("AUDIT-PHASE " + org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().getPhase());
         ClassLoader loader = Thread.currentThread().getContextClassLoader();
         JsonObject config;
