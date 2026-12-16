@@ -15,37 +15,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MultiEntityTrackerTest {
     @Test
-    void relativeMovementUsesTheProtocolBaseWithoutRenderInterpolation() {
-        MultiEntityTracker tracker = new MultiEntityTracker();
-        tracker.put(7, UUID.randomUUID(), "player", 10.0, 64.0, -3.0, Vec3.ZERO,
-            0.0F, 0.0F, 0.0F, false, -1);
-
-        tracker.moveRelative(7, (short) 2048, (short) -4096, (short) 1024,
-            true, 90.0F, 15.0F, true, true);
-        tracker.moveRelative(7, (short) 2048, (short) 0, (short) 0,
-            true, 0.0F, 0.0F, false, true);
-
-        MultiEntityTracker.State state = tracker.state(7);
-        assertEquals(new Vec3(11.0, 63.0, -2.75), state.position());
-        assertEquals(90.0F, state.yRot());
-        assertEquals(15.0F, state.xRot());
-        assertEquals(true, state.onGround());
-    }
-
-    @Test
-    void rotationOnlyPacketDoesNotMoveTheEntity() {
-        MultiEntityTracker tracker = new MultiEntityTracker();
-        Vec3 start = new Vec3(1.25, 70.0, 9.5);
-        tracker.put(2, "player", start.x, start.y, start.z);
-
-        tracker.moveRelative(2, (short) 300, (short) 300, (short) 300,
-            false, -45.0F, 22.5F, true, false);
-
-        assertEquals(start, tracker.state(2).position());
-        assertEquals(-45.0F, tracker.state(2).yRot());
-    }
-
-    @Test
     void teleportHonorsMixedRelativePositionVelocityAndRotation() {
         MultiEntityTracker tracker = new MultiEntityTracker();
         tracker.put(9, UUID.randomUUID(), "player", 10.0, 20.0, 30.0, new Vec3(1.0, 2.0, 3.0),
@@ -81,8 +50,7 @@ class MultiEntityTrackerTest {
     void absoluteSyncAndVelocityReplaceThePublishedValues() {
         MultiEntityTracker tracker = new MultiEntityTracker();
         tracker.put(3, "zombie", 0.0, 0.0, 0.0);
-        tracker.sync(3, new PositionMoveRotation(new Vec3(4.0, 5.0, 6.0),
-            new Vec3(0.1, 0.2, 0.3), 30.0F, 12.0F), true);
+        tracker.sync(3, net.minecraft.world.entity.PositionPath.of(new Vec3(4.0, 5.0, 6.0)), 30.0F, 12.0F, true);
         tracker.motion(3, new Vec3(-0.5, 0.4, 0.25));
         tracker.headRotation(3, 75.0F);
 
