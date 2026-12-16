@@ -1,5 +1,6 @@
 package autismclient.compat;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.screen.AutismAddonsScreen;
 import autismclient.gui.screen.AutismThemeColorScreen;
 import autismclient.gui.vanillaui.UiBounds;

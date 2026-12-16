@@ -1,5 +1,6 @@
 package autismclient.gui.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.commands.AutismCommands;
 import autismclient.gui.multi.MultiChatPresentation;
 import autismclient.gui.multi.MultiMacroPresentation;

@@ -1,5 +1,6 @@
 package autismclient.commands.args;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.commands.AutismCommandSource;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.ArgumentType;

@@ -1,5 +1,6 @@
 package autismclient.gui.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.vanillaui.UiBounds;
 import autismclient.gui.vanillaui.UiRenderer;
 import autismclient.gui.vanillaui.components.Button;
