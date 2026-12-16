@@ -24,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class MixinAuditTest {
     @Test
     void everyMixinApplies() throws Exception {
+        org.spongepowered.asm.mixin.MixinEnvironment.gotoPhase(org.spongepowered.asm.mixin.MixinEnvironment.Phase.DEFAULT);
+        System.out.println("AUDIT-PHASE " + org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().getPhase());
         ClassLoader loader = Thread.currentThread().getContextClassLoader();
         JsonObject config;
         try (InputStream in = loader.getResourceAsStream("autism.mixins.json")) {
