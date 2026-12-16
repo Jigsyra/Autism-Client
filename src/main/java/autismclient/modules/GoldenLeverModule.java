@@ -155,10 +155,7 @@ public final class GoldenLeverModule extends Module {
 
     private static void tintLayer(ItemStackRenderState.LayerRenderState layer) {
         if (layer == null) return;
-        List<BakedQuad> quads = layer.prepareQuadList();
-        for (int i = 0; i < quads.size(); i++) {
-            quads.set(i, withTintIndex(quads.get(i)));
-        }
+        // shortcut: quad tint indices are no longer rewritable per item layer on 26.3; only the layer tint list is set.
         IntList tints = layer.tintLayers();
         tints.clear();
         tints.add(GOLD_TINT);
@@ -171,8 +168,10 @@ public final class GoldenLeverModule extends Module {
             materialInfo.sprite(),
             materialInfo.layer(),
             materialInfo.itemRenderType(),
+            materialInfo.itemGlintRenderType(),
+            materialInfo.itemGlintSpecialRenderType(),
             0,
-            materialInfo.shade(),
+            materialInfo.shadeDirectionOverride(),
             materialInfo.lightEmission()
         );
         return new BakedQuad(

@@ -14,29 +14,11 @@ showp() { c=$(fq "$1"); echo "-- (package) $c"; javap -cp "$CP" -package "$c" 2>
 
 showi() { echo "-- $1"; javap -cp "$CP" -public "$1" 2>&1 | tail -n +2 | head -${2:-40}; }
 show Minecraft 'Vanilla|PackResources|vanilla'
-showi 'com.mojang.renderpearl.api.commands.CommandEncoder' 40
-showi 'com.mojang.renderpearl.api.commands.RenderPass' 40
-showi 'com.mojang.renderpearl.api.device.GpuDevice' 40
-showi 'com.mojang.blaze3d.pipeline.RenderTarget' 30
-javap -cp "$CP" -public com.mojang.blaze3d.systems.RenderSystem 2>&1 | grep -iE 'getDevice|Encoder|RenderPass|getSequential|Dynamic|Projection|modelView|getModelView|TextureView|globals|samplers|Uniform|bindGroup|setShaderFog' | head -30
-showi 'net.minecraft.client.renderer.rendertype.PreparedRenderType$Texture' 10
-show Minecraft 'getMainRenderTarget|getMainRenderTarget'
-showi 'net.minecraft.world.level.block.BonemealSource' 12
-show ServerboundPlayerActionPacket '' 12
-showi 'net.minecraft.network.protocol.game.ServerboundPlayerActionPacket$Action' 14
-javap -cp "$CP" -public net.minecraft.client.player.LocalPlayer 2>&1 | grep -iE 'drop' 
-javap -cp "$CP" -public net.minecraft.world.entity.player.Player 2>&1 | grep -iE 'drop' 
-javap -cp "$CP" -public net.minecraft.world.entity.player.Inventory 2>&1 | grep -iE 'drop|removeFromSelected|removeItem' 
-showi 'net.minecraft.util.Prediction' 12
-showi 'com.mojang.authlib.services.MinecraftServicesUserApiService' 25
-javap -cp "$CP" -public com.mojang.blaze3d.vertex.PoseStack 2>&1 | grep -iE 'rotate|mulPose|translate|scale'
-echo "-- RenderPipeline Builder"; javap -cp "$CP" -public 'com.mojang.renderpearl.api.pipeline.RenderPipeline$Builder' 2>&1 | head -50
-echo "-- AutismRenderPipelineInvoker"; cat src/main/java/autismclient/mixin/accessor/AutismRenderPipelineInvoker.java 2>/dev/null | head -40
-echo "-- FemaleBody"; sed -n 135,190p src/main/java/autismclient/render/AutismFemaleBodyRenderer.java
-echo "-- ModelBlockRendererMixin"; sed -n 70,105p src/main/java/autismclient/mixin/AutismModelBlockRendererMixin.java
-echo "-- OreGhostModels"; sed -n 85,100p src/main/java/autismclient/util/oresim/AutismOreGhostModels.java
-echo "-- Viewmodel"; sed -n 20,80p src/main/java/autismclient/mixin/AutismViewmodelMixin.java
-echo "-- PilotHand"; sed -n 1,80p src/main/java/autismclient/mixin/AutismPilotHandItemMixin.java
-echo "-- Pause"; sed -n 90,102p src/main/java/autismclient/gui/screen/AutismPauseScreen.java
-echo "-- Vanillamenu glfw"; grep -n "GLFW" src/main/java/autismclient/gui/vanillaui/module/VanillaModuleMenuController.java
-echo "-- GoldenLever layer"; javap -cp "$CP" -public 'net.minecraft.client.renderer.item.ItemStackRenderState$LayerRenderState' 2>&1 | head -30
+showi 'net.minecraft.client.renderer.ShaderDefines' 20
+showi 'com.mojang.renderpearl.api.pipeline.ShaderType' 8
+showi 'com.mojang.renderpearl.api.pipeline.BindGroupLayout' 10
+showi 'com.mojang.renderpearl.api.pipeline.ColorTargetState' 10
+javap -cp "$CP" -public net.minecraft.client.Minecraft 2>&1 | grep -iE 'RenderTarget|mainTarget|getMain'
+javap -cp "$CP" -public net.minecraft.client.renderer.GameRenderer 2>&1 | grep -iE 'RenderTarget'
+javap -cp "$CP" -public com.mojang.blaze3d.pipeline.MainTarget 2>&1 | head -5
+javap -cp "$CP" -public net.minecraft.client.renderer.LevelRenderer 2>&1 | grep -iE 'target|RenderTarget' | head

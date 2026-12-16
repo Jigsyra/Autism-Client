@@ -67,7 +67,10 @@ public class DropCommand extends Command {
 
         int amount = held.getCount();
         Identifier id = BuiltInRegistries.ITEM.getKey(held.getItem());
-        mc.player.drop(true);
+        mc.player.getInventory().removeFromSelected(true);
+        mc.getConnection().send(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(
+            net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.DROP_ALL_ITEMS,
+            net.minecraft.core.BlockPos.ZERO, net.minecraft.core.Direction.DOWN));
         AutismClientMessaging.sendPrefixed("§aDropped §f" + amount + "x " + id + "§a.");
         return SUCCESS;
     }

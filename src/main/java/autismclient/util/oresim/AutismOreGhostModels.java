@@ -91,7 +91,8 @@ public final class AutismOreGhostModels {
                 data[base + 3] = UVPair.unpackU(uv);
                 data[base + 4] = UVPair.unpackV(uv);
             }
-            Direction facing = quad.materialInfo().shade() ? quad.direction() : null;
+            Direction facing = quad.materialInfo().shadeDirectionOverride() != null
+                ? quad.materialInfo().shadeDirectionOverride() : quad.direction();
             out.add(new Face(cull, facing, data));
         }
     }

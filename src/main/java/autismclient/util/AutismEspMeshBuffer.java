@@ -59,7 +59,8 @@ public final class AutismEspMeshBuffer implements AutoCloseable {
             if (framePose != null) modelView.mul(framePose);
             modelView.translate((float) offsetX, (float) offsetY, (float) offsetZ);
 
-            type.prepare().drawFromBuffer(vertexBuffer, indices, sequential.type(), 0, 0, indexCount);
+            AutismDrawPass.draw(type, new net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo(
+                vertexBuffer, indices, sequential.type(), 0, 0, indexCount, topology));
         } finally {
             modelView.popMatrix();
         }

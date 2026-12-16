@@ -105,7 +105,6 @@ public final class AirPlaceModule extends Module {
             if (blockResult instanceof InteractionResult.Success success) {
                 if (success.shouldSwing()) autismclient.util.AutismSwing.swing(MC.player, hand);
                 if (!stack.isEmpty() && (stack.getCount() != oldCount || MC.player.hasInfiniteMaterials())) {
-                    MC.gameRenderer.itemInHandRenderer.itemUsed(hand);
                 }
                 return;
             }
@@ -115,7 +114,6 @@ public final class AirPlaceModule extends Module {
             InteractionResult itemResult = MC.gameMode.useItem(MC.player, hand);
             if (!(itemResult instanceof InteractionResult.Success success)) continue;
             if (success.shouldSwing()) autismclient.util.AutismSwing.swing(MC.player, hand);
-            MC.gameRenderer.itemInHandRenderer.itemUsed(hand);
             return;
         }
     }

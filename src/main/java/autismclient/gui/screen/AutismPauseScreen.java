@@ -10,7 +10,6 @@ import net.minecraft.client.gui.layouts.FrameLayout;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
-import net.minecraft.client.gui.screens.MultiplayerOptionsScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.achievement.StatsScreen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
@@ -95,7 +94,7 @@ public class AutismPauseScreen extends Screen {
 
         if (this.minecraft.hasSingleplayerServer()) {
             helper.addChild(openScreenButton(OPTIONS, () -> new OptionsScreen(this, this.minecraft.options)));
-            helper.addChild(openScreenButton(MULTIPLAYER_OPTIONS, () -> new MultiplayerOptionsScreen(this)));
+            helper.addChild(openScreenButton(MULTIPLAYER_OPTIONS, () -> new OnlineOptionsScreen(this, this.minecraft.options)));
         } else {
             helper.addChild(Button.builder(OPTIONS, b -> this.minecraft.gui.setScreen(new OptionsScreen(this, this.minecraft.options))).width(204).build(), 2);
         }

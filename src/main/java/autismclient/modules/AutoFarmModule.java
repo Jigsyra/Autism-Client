@@ -1227,7 +1227,7 @@ public final class AutoFarmModule extends Module implements AutismSilentAim.Owne
         Block block = state.getBlock();
         if (AutismFarmBlocks.isColumnCrop(block) || atMaxAge(state)) return false;
         return block instanceof BonemealableBlock b
-            && b.isValidBonemealTarget(MC.level, pos, state);
+            && b.isValidBonemealTarget(MC.level, pos, state, net.minecraft.world.level.block.BonemealSource.INTERACTION);
     }
 
     private AutismRotationUtil.Rotation solveHarvest(BlockPos cell) {

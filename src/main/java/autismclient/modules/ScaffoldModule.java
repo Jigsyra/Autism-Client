@@ -10801,7 +10801,6 @@ public final class ScaffoldModule extends Module {
                 InteractionResult itemResult = MC.gameMode.useItem(MC.player, hand);
                 if (itemResult instanceof InteractionResult.Success success) {
                     if (success.shouldSwing()) autismclient.util.AutismSwing.swing(MC.player, hand);
-                    MC.gameRenderer.itemInHandRenderer.itemUsed(hand);
                 }
                 return false;
             }
@@ -10816,7 +10815,6 @@ public final class ScaffoldModule extends Module {
             boolean wasStackUsed = !stack.isEmpty()
                 && (stack.getCount() != oldCount || MC.player.hasInfiniteMaterials());
             if (wasStackUsed) {
-                MC.gameRenderer.itemInHandRenderer.itemUsed(hand);
             }
             return true;
         } finally {
