@@ -45,20 +45,28 @@ class MixinAuditTest {
             }
         }
         List<String> failures = new ArrayList<>();
+        org.spongepowered.asm.mixin.transformer.IMixinTransformer transformer =
+            (org.spongepowered.asm.mixin.transformer.IMixinTransformer) org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().getActiveTransformer();
         for (Map.Entry<String, List<String>> entry : targetToMixins.entrySet()) {
-            try {
-                Class<?> loaded = Class.forName(entry.getKey(), false, loader);
-                boolean merged = false;
-                for (java.lang.reflect.Method m : loaded.getDeclaredMethods()) {
-                    if (m.getName().startsWith("autism$")) merged = true;
+            byte[] bytes;
+            try (InputStream in = loader.getResourceAsStream(entry.getKey().replace('.', '/') + ".class")) {
+                if (in == null) {
+                    failures.add("AUDIT-ABSENT target=" + entry.getKey());
+                    continue;
                 }
-                if (!merged) System.out.println("AUDIT-NOMERGE target=" + entry.getKey() + " mixins=" + entry.getValue());
+                bytes = in.readAllBytes();
+            }
+            try {
+                byte[] out = transformer.transformClassBytes(entry.getKey(), entry.getKey(), bytes);
+                if (out == bytes || java.util.Arrays.equals(out, bytes)) {
+                    System.out.println("AUDIT-UNCHANGED target=" + entry.getKey());
+                }
             } catch (Throwable t) {
                 Throwable root = t;
                 String detail = null;
                 while (root != null) {
                     String m = String.valueOf(root.getMessage());
-                    if (m.contains("Mixin") && m.contains("autism")) detail = root.getClass().getSimpleName() + ": " + m;
+                    if (m.contains("autism")) detail = root.getClass().getSimpleName() + ": " + m;
                     root = root.getCause();
                 }
                 if (detail == null) detail = t.toString();
