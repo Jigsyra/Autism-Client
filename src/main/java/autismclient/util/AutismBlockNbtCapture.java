@@ -280,10 +280,10 @@ public final class AutismBlockNbtCapture {
     private static boolean modifiersDown(Minecraft mc) {
         if (mc == null || mc.getWindow() == null) return false;
         long window = mc.getWindow().handle();
-        boolean control = GLFW.glfwGetKey(window, InputConstants.KEY_LCONTROL) == InputConstants.PRESS
-            || GLFW.glfwGetKey(window, InputConstants.KEY_RCONTROL) == InputConstants.PRESS;
-        boolean shift = GLFW.glfwGetKey(window, InputConstants.KEY_LSHIFT) == InputConstants.PRESS
-            || GLFW.glfwGetKey(window, InputConstants.KEY_RSHIFT) == InputConstants.PRESS;
+        boolean control = InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)
+            || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
+        boolean shift = InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+            || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
         return shortcutDown(control, shift);
     }
 

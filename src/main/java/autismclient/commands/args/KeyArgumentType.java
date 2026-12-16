@@ -10,7 +10,6 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.lang.reflect.Field;
 import java.util.LinkedHashMap;
@@ -23,12 +22,12 @@ public class KeyArgumentType implements ArgumentType<Integer> {
     private static final SimpleCommandExceptionType UNKNOWN = new SimpleCommandExceptionType(Component.literal("Unknown key"));
 
     static {
-        for (Field f : GLFW.class.getDeclaredFields()) {
+        for (Field f : com.mojang.blaze3d.platform.InputConstants.class.getDeclaredFields()) {
             String n = f.getName();
-            if (!n.startsWith("GLFW_KEY_")) continue;
+            if (!n.startsWith("KEY_")) continue;
             try {
                 int code = f.getInt(null);
-                NAMES.put(n.substring("GLFW_KEY_".length()).toUpperCase(Locale.ROOT), code);
+                NAMES.put(n.substring("KEY_".length()).toUpperCase(Locale.ROOT), code);
             } catch (Throwable ignored) {  }
         }
     }

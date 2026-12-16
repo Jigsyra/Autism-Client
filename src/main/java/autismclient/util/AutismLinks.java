@@ -21,7 +21,7 @@ public final class AutismLinks {
             return;
         }
         try {
-            Util.getPlatform().openUri(url);
+            autismclient.util.AutismOpener.openUri(url);
         } catch (Throwable ignored) {  }
     }
 

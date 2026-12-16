@@ -44,7 +44,7 @@ public abstract class AutismRecipeBookScreenMixin {
     private void autism$handleOverlayKeys(KeyEvent input, CallbackInfoReturnable<Boolean> cir) {
         if (!autism$isActive()) return;
 
-        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.scancode(), input.modifiers())) {
+        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.keycode(), input.modifiers())) {
             cir.setReturnValue(true);
         }
     }

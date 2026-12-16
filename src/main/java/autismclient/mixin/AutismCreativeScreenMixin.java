@@ -94,7 +94,7 @@ public abstract class AutismCreativeScreenMixin {
         AutismModule module = AutismModule.get();
         if (module == null || !module.isActive()) return;
 
-        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.scancode(), input.modifiers())) {
+        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.keycode(), input.modifiers())) {
             cir.setReturnValue(true);
         }
     }

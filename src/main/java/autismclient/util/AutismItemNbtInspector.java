@@ -124,7 +124,7 @@ public final class AutismItemNbtInspector {
             component(DataComponents.BLOCKS_ATTACKS, "Blocks Attacks"),
             component(DataComponents.PIERCING_WEAPON, "Piercing Weapon"),
             component(DataComponents.KINETIC_WEAPON, "Kinetic Weapon"),
-            component(DataComponents.SWING_ANIMATION, "Swing Animation"));
+            component(DataComponents.ATTACK_ANIMATION, "Swing Animation"));
 
         addPresentComponents(builder, stack, "Equipment / Enchanting", AutismColors.packetBlue(),
             component(DataComponents.ENCHANTABLE, "Enchantable"),

@@ -114,7 +114,7 @@ public final class AutismDiscordLogin {
             + "&redirect_uri=" + enc(REDIRECT)
             + "&scope=identify"
             + "&prompt=consent";
-        Util.getPlatform().openUri(url);
+        autismclient.util.AutismOpener.openUri(url);
     }
 
     public static synchronized void signOut() {

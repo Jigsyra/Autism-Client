@@ -62,7 +62,7 @@ final class MultiWorldCapture {
             respawn = respawnPacket;
             resetWorld();
         } else if (packet instanceof ClientboundLevelChunkWithLightPacket chunk) {
-            long key = ChunkPos.pack(chunk.getX(), chunk.getZ());
+            long key = ChunkPos.pack(chunk.x(), chunk.z());
             chunks.remove(key);
             chunks.put(key, chunk);
             if (chunks.size() > CHUNK_CAP) evictOldest(chunks);
@@ -80,8 +80,8 @@ final class MultiWorldCapture {
 
             if (entitySpawns.containsKey(data.id())) entityData.put(data.id(), data);
         } else if (packet instanceof ClientboundRemoveEntitiesPacket remove) {
-            for (int i = 0; i < remove.getEntityIds().size(); i++) {
-                int id = remove.getEntityIds().getInt(i);
+            for (int i = 0; i < remove.entityIds().size(); i++) {
+                int id = remove.entityIds().getInt(i);
                 entitySpawns.remove(id);
                 entityData.remove(id);
             }

@@ -67,8 +67,8 @@ public class PacketRegenerator {
         });
 
         register(ServerboundUseItemOnPacket.class, (packet, mc) -> {
-            BlockPos targetBlock = packet.getHitResult().getBlockPos();
-            Direction face = packet.getHitResult().getDirection();
+            BlockPos targetBlock = packet.hitResult().getBlockPos();
+            Direction face = packet.hitResult().getDirection();
 
             Vec3 eyePos = mc.player.getEyePosition();
             Vec3 hitPos = new Vec3(
@@ -82,7 +82,7 @@ public class PacketRegenerator {
             );
 
             return new ServerboundUseItemOnPacket(
-                packet.getHand(),
+                packet.hand(),
                 newHit,
                 0
             );
@@ -129,7 +129,7 @@ public class PacketRegenerator {
 
         register(ServerboundUseItemPacket.class, (packet, mc) -> {
             return new ServerboundUseItemPacket(
-                packet.getHand(),
+                packet.hand(),
                 0,
                 mc.player.getYRot(),
                 mc.player.getXRot()

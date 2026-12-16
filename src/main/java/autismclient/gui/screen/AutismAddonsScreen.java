@@ -351,7 +351,7 @@ public final class AutismAddonsScreen extends AutismScreen {
     }
 
     private void openModsFolder() {
-        Util.getPlatform().openFile(AddonManager.modsFolder());
+        autismclient.util.AutismOpener.openFile(AddonManager.modsFolder());
     }
 
     private List<AddonReport> filteredReports() {

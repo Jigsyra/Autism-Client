@@ -200,7 +200,7 @@ public class AutismChatField {
                 return handleSubmit();
             }
             if (multiline && enterInsertsNewline) {
-                return field.keyPressed(inputContext(), key, keyInput.scancode(), keyInput.modifiers());
+                return field.keyPressed(inputContext(), key, keyInput.keycode(), keyInput.modifiers());
             }
             field.setFocused(false);
             return true;
@@ -214,7 +214,7 @@ public class AutismChatField {
             }
         }
 
-        return field.keyPressed(inputContext(), key, keyInput.scancode(), keyInput.modifiers());
+        return field.keyPressed(inputContext(), key, keyInput.keycode(), keyInput.modifiers());
     }
 
     public boolean charTyped(CharacterEvent charInput) {

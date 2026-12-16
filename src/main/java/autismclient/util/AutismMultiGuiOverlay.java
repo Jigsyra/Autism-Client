@@ -717,15 +717,15 @@ public final class AutismMultiGuiOverlay extends AutismOverlayBase {
     private boolean ctrlDown() {
         if (mc == null || mc.getWindow() == null) return false;
         long window = mc.getWindow().handle();
-        return GLFW.glfwGetKey(window, InputConstants.KEY_LCONTROL) == InputConstants.PRESS
-            || GLFW.glfwGetKey(window, InputConstants.KEY_RCONTROL) == InputConstants.PRESS;
+        return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)
+            || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
     }
 
     private boolean shiftDown() {
         if (mc == null || mc.getWindow() == null) return false;
         long window = mc.getWindow().handle();
-        return GLFW.glfwGetKey(window, InputConstants.KEY_LSHIFT) == InputConstants.PRESS
-            || GLFW.glfwGetKey(window, InputConstants.KEY_RSHIFT) == InputConstants.PRESS;
+        return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+            || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
     }
 
     private int text() { return AutismTheme.recolor(TEXT, AutismTheme.Channel.TEXT); }

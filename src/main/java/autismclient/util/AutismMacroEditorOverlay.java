@@ -1054,8 +1054,8 @@ public class AutismMacroEditorOverlay extends AutismOverlayBase {
    private boolean isControlModifierDown() {
       if (MC == null || MC.getWindow() == null) return false;
       long handle = MC.getWindow().handle();
-      return GLFW.glfwGetKey(handle, InputConstants.KEY_LCONTROL) == InputConstants.PRESS
-         || GLFW.glfwGetKey(handle, InputConstants.KEY_RCONTROL) == InputConstants.PRESS;
+      return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)
+         || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
    }
 
    private boolean isControlModifierDown(int modifiers) {
@@ -1065,8 +1065,8 @@ public class AutismMacroEditorOverlay extends AutismOverlayBase {
    private boolean isShiftModifierDown() {
       if (MC == null || MC.getWindow() == null) return false;
       long handle = MC.getWindow().handle();
-      return GLFW.glfwGetKey(handle, InputConstants.KEY_LSHIFT) == InputConstants.PRESS
-         || GLFW.glfwGetKey(handle, InputConstants.KEY_RSHIFT) == InputConstants.PRESS;
+      return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+         || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
    }
 
    private boolean isShiftModifierDown(int modifiers) {

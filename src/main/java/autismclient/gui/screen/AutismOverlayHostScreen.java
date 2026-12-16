@@ -173,7 +173,7 @@ public class AutismOverlayHostScreen extends Screen {
             return true;
         }
 
-        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.scancode(), input.modifiers())) {
+        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.keycode(), input.modifiers())) {
             return true;
         }
         if (closeKey && minecraft != null) {

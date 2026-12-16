@@ -289,7 +289,7 @@ public final class GhostBlockModule extends Module {
             rememberOriginal(entry.getKey(), entry.getValue());
             markGhost(entry.getKey(), current);
         }
-        MC.player.swing(hand);
+        autismclient.util.AutismSwing.swing(MC.player, hand);
     }
 
     private Map<BlockPos, BlockState> snapshotAround(BlockPos pos) {

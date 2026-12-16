@@ -6743,13 +6743,7 @@ public class ActionEditorOverlay extends AutismOverlayBase {
     private void pickNbtBookTextFile(AutismChatField field) {
         if (field == null) return;
         String current = field.getText() == null ? "" : field.getText().trim();
-        String selected = org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_openFileDialog(
-                "NBT Book Text File",
-                current.isBlank() ? null : current,
-                null,
-                null,
-                false
-        );
+        String selected = autismclient.util.AutismFileDialog.open("NBT Book Text File", current.isBlank() ? null : current);
         if (selected != null && !selected.isBlank()) field.setText(selected);
     }
 

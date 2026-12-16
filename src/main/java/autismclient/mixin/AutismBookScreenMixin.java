@@ -199,7 +199,7 @@ public abstract class AutismBookScreenMixin extends Screen implements AutismSpec
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void yang$keyPressed(KeyEvent input, CallbackInfoReturnable<Boolean> cir) {
         if (!yang$isAutismActive()) return;
-        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.scancode(), input.modifiers())) {
+        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.keycode(), input.modifiers())) {
             cir.setReturnValue(true);
         }
     }

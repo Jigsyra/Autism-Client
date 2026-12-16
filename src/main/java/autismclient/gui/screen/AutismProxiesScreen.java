@@ -29,7 +29,6 @@ import net.minecraft.resources.Identifier;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryUtil;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
 import java.io.File;
 import java.nio.ByteBuffer;
@@ -441,7 +440,7 @@ public class AutismProxiesScreen extends AutismScreen {
         ByteBuffer txtFilter = MemoryUtil.memASCII("*.txt");
         filters.put(txtFilter);
         filters.rewind();
-        String selectedFile = TinyFileDialogs.tinyfd_openFileDialog("Import Proxies", null, filters, null, false);
+        String selectedFile = autismclient.util.AutismFileDialog.open("Import Proxies", null);
         if (selectedFile != null) {
             File file = new File(selectedFile);
             if (!manager.startImport(file)) {

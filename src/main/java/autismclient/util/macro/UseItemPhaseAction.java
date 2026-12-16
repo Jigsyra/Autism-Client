@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.nbt.CompoundTag;
@@ -85,7 +85,7 @@ public class UseItemPhaseAction implements MacroAction {
                     else sendRawUse(mc, h);
                 }
             }
-            case SWING -> mc.getConnection().send(new ServerboundSwingPacket(h));
+            case SWING -> mc.getConnection().send(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
         }
     }
 

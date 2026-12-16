@@ -49,7 +49,6 @@
     "AutismNoRenderGlintMixin",
     "AutismNoRenderObfuscationMixin",
     "AutismDebugScreenMixin",
-    "AutismMonitorMixin",
     "AutismClickableWidgetMixin",
     "AutismHandledScreenMixin",
     "AutismDialogScreenMixin",

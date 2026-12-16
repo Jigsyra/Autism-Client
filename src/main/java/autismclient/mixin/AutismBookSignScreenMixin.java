@@ -186,7 +186,7 @@ public abstract class AutismBookSignScreenMixin extends Screen implements Autism
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void autism$keyPressed(KeyEvent input, CallbackInfoReturnable<Boolean> cir) {
         if (!autism$isAutismActive()) return;
-        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.scancode(), input.modifiers())) {
+        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.keycode(), input.modifiers())) {
             cir.setReturnValue(true);
         }
     }

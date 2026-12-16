@@ -232,7 +232,7 @@ public abstract class AutismDialogScreenMixin extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent input) {
-        if (autism$isAutismActive() && AutismOverlayManager.get().handleKeyPressed(input.key(), input.scancode(), input.modifiers())) {
+        if (autism$isAutismActive() && AutismOverlayManager.get().handleKeyPressed(input.key(), input.keycode(), input.modifiers())) {
             return true;
         }
         return super.keyPressed(input);

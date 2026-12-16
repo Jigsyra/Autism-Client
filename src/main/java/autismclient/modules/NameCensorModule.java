@@ -530,7 +530,7 @@ public final class NameCensorModule extends Module {
         if (packet instanceof ClientboundPlayerChatPacket playerChatPacket) {
             if (aggressive) {
                 learnAggressiveNamesFromText(playerChatPacket.body().content());
-                learnAggressiveNamesFromComponent(playerChatPacket.unsignedContent());
+                learnAggressiveNamesFromComponent(playerChatPacket.unsignedContent().orElse(null));
                 learnAggressiveNamesFromComponent(playerChatPacket.chatType().name());
                 playerChatPacket.chatType().targetName().ifPresent(NameCensorModule::learnAggressiveNamesFromComponent);
             }

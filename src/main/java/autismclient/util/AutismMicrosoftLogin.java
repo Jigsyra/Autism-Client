@@ -60,7 +60,7 @@ public final class AutismMicrosoftLogin {
             + "&code_challenge_method=S256"
             + "&state=" + enc(oauthState)
             + "&prompt=select_account";
-        Util.getPlatform().openUri(url);
+        autismclient.util.AutismOpener.openUri(url);
         return url;
     }
 

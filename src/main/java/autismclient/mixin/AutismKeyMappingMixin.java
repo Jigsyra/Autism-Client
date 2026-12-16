@@ -45,9 +45,9 @@ public abstract class AutismKeyMappingMixin implements AutismKeyMappingBridge {
         Window window = mc.getWindow();
         int code = key.getValue();
         if (key.getType() == InputConstants.Type.MOUSE) {
-            return GLFW.glfwGetMouseButton(window.handle(), code) == InputConstants.PRESS;
+            return autismclient.util.AutismBindUtil.isMouseDown(code);
         }
-        return InputConstants.isKeyDown(window, code);
+        return InputConstants.isKeyDown(code);
     }
 
     @Override
@@ -64,11 +64,8 @@ public abstract class AutismKeyMappingMixin implements AutismKeyMappingBridge {
         Window window = mc.getWindow();
         int action = pressed ? InputConstants.PRESS : InputConstants.RELEASE;
         switch (key.getType()) {
-            case KEYSYM -> ((AutismKeyboardHandlerAccessor) mc.keyboardHandler).autism$invokeKeyPress(
+            case KEYBOARD -> ((AutismKeyboardHandlerAccessor) mc.keyboardHandler).autism$invokeKeyPress(
                 window.handle(), action, new KeyEvent(key.getValue(), 0, 0)
-            );
-            case SCANCODE -> ((AutismKeyboardHandlerAccessor) mc.keyboardHandler).autism$invokeKeyPress(
-                window.handle(), action, new KeyEvent(InputConstants.KEY_UNKNOWN, key.getValue(), 0)
             );
             case MOUSE -> ((AutismMouseHandlerAccessor) mc.mouseHandler).autism$invokeOnButton(
                 window.handle(), new MouseButtonInfo(key.getValue(), 0), action

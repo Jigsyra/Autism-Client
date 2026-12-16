@@ -169,8 +169,8 @@ public abstract class AutismClientConnectionMixin implements MultiConnectionMark
         if (PackHideState.isHardLocked()) return packet;
         if (autism$isMultiConnectionOrChannel()
             || !(packet instanceof ServerboundUseItemPacket usePacket)) return packet;
-        float yaw = usePacket.getYRot();
-        float pitch = usePacket.getXRot();
+        float yaw = usePacket.yRot();
+        float pitch = usePacket.xRot();
         if (autismclient.util.AutismInputClicker.isFastExpUseInProgress()) {
             yaw = autismclient.modules.BuiltinModules.manualFastExpUseYaw(yaw);
             pitch = autismclient.modules.BuiltinModules.manualFastExpUsePitch(pitch);
@@ -182,10 +182,10 @@ public abstract class AutismClientConnectionMixin implements MultiConnectionMark
                 pitch = rotation.pitch();
             }
         }
-        if (Float.compare(yaw, usePacket.getYRot()) == 0
-            && Float.compare(pitch, usePacket.getXRot()) == 0) return packet;
+        if (Float.compare(yaw, usePacket.yRot()) == 0
+            && Float.compare(pitch, usePacket.xRot()) == 0) return packet;
         return new ServerboundUseItemPacket(
-            usePacket.getHand(), usePacket.getSequence(), yaw, pitch);
+            usePacket.hand(), usePacket.sequence(), yaw, pitch);
     }
 
     @Inject(method = "send(Lnet/minecraft/network/protocol/Packet;Lio/netty/channel/ChannelFutureListener;)V", at = @At("HEAD"), cancellable = true)
@@ -258,7 +258,7 @@ public abstract class AutismClientConnectionMixin implements MultiConnectionMark
         AutismSharedState shared = AutismSharedState.get();
 
         if (packet instanceof ServerboundUseItemOnPacket pibp) {
-            if (shared.consumeBlockCaptureCallback(pibp.getHitResult().getBlockPos(), pibp.getHitResult().getDirection())) {
+            if (shared.consumeBlockCaptureCallback(pibp.hitResult().getBlockPos(), pibp.hitResult().getDirection())) {
                 ScaffoldModule.onPacketAbandoned(packet);
                 ci.cancel();
                 return;
@@ -291,8 +291,8 @@ public abstract class AutismClientConnectionMixin implements MultiConnectionMark
         if (!normalLoggerPath) return;
 
         if (packet instanceof ServerboundUseItemOnPacket pibp) {
-            shared.setLastInteractedBlockPos(pibp.getHitResult().getBlockPos());
-            shared.setLastContainerTarget(AutismContainerTarget.forBlockHit(pibp.getHitResult(), pibp.getHand()));
+            shared.setLastInteractedBlockPos(pibp.hitResult().getBlockPos());
+            shared.setLastContainerTarget(AutismContainerTarget.forBlockHit(pibp.hitResult(), pibp.hand()));
         }
 
         if (packet instanceof ServerboundInteractPacket entityPacket) {

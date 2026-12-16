@@ -205,7 +205,7 @@ public class AutismPresetManager {
         entries.add(new PresetEntry(
             presetFromPacketNames("Movement & World",
                 Set.of(
-                    "ServerboundSwingPacket",
+                    "ServerboundPunchPacket",
                     "ServerboundPlayerActionPacket",
                     "ServerboundUseItemOnPacket",
                     "ServerboundInteractPacket",
@@ -271,7 +271,7 @@ public class AutismPresetManager {
                 Set.of(
                     "ServerboundChunkBatchReceivedPacket",
                     "ServerboundClientCommandPacket",
-                    "ServerboundSwingPacket",
+                    "ServerboundPunchPacket",
                     "ServerboundPlayerActionPacket",
                     "ServerboundPlayerInputPacket",
                     "ServerboundUseItemOnPacket",
@@ -489,7 +489,7 @@ public class AutismPresetManager {
 
     private static Map<String, String> createLegacyPacketNameAliases() {
         return Map.ofEntries(
-            Map.entry("HandSwingC2SPacket", "ServerboundSwingPacket"),
+            Map.entry("HandSwingC2SPacket", "ServerboundPunchPacket"),
             Map.entry("PlayerMoveC2SPacket", "ServerboundMovePlayerPacket.PosRot"),
             Map.entry("PlayerMoveC2SPacket.Full", "ServerboundMovePlayerPacket.PosRot"),
             Map.entry("PlayerMoveC2SPacket.LookAndOnGround", "ServerboundMovePlayerPacket.Rot"),

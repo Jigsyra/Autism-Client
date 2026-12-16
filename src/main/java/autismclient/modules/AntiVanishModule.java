@@ -291,16 +291,16 @@ public final class AntiVanishModule extends Module {
         }
         if (packet instanceof ServerboundUseItemOnPacket useOn) {
             lastLocalActionMs = System.currentTimeMillis();
-            if (useOn.getHitResult() != null && useOn.getHitResult().getBlockPos() != null) {
+            if (useOn.hitResult() != null && useOn.hitResult().getBlockPos() != null) {
                 long until = System.currentTimeMillis() + SELF_PLACE_TTL_MS;
-                BlockPos hit = useOn.getHitResult().getBlockPos();
+                BlockPos hit = useOn.hitResult().getBlockPos();
 
-                BlockPos adjacent = hit.relative(useOn.getHitResult().getDirection());
+                BlockPos adjacent = hit.relative(useOn.hitResult().getDirection());
                 selfPlacedBlocks.put(hit.asLong(), until);
                 selfPlacedBlocks.put(adjacent.asLong(), until);
                 String itemPath = "";
-                if (MC.player != null && useOn.getHand() != null) {
-                    Identifier itemId = BuiltInRegistries.ITEM.getKey(MC.player.getItemInHand(useOn.getHand()).getItem());
+                if (MC.player != null && useOn.hand() != null) {
+                    Identifier itemId = BuiltInRegistries.ITEM.getKey(MC.player.getItemInHand(useOn.hand()).getItem());
                     itemPath = AntiVanishHeuristics.path(itemId == null ? "" : itemId.toString());
                 }
                 markSelfMultiBlockFootprint(hit, itemPath, selfPlacedBlocks, until, false);
@@ -311,7 +311,7 @@ public final class AntiVanishModule extends Module {
         String name = packet.getClass().getSimpleName();
         if (name.equals("ServerboundUseItemPacket")
             || name.equals("ServerboundInteractPacket")
-            || name.equals("ServerboundSwingPacket")) {
+            || name.equals("ServerboundPunchPacket")) {
             lastLocalActionMs = System.currentTimeMillis();
         }
         return false;

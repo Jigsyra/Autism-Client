@@ -177,9 +177,9 @@ public class AutismModuleScreen extends AutismScreen {
 
     @Override
     public boolean keyPressed(KeyEvent input) {
-        if (packetSelectorOverlay != null && packetSelectorOverlay.isVisible() && packetSelectorOverlay.keyPressed(input.key(), input.scancode(), input.modifiers())) return true;
-        if (menu != null && !menu.hasTopLayer() && AutismOverlayManager.get().handleKeyPressed(input.key(), input.scancode(), input.modifiers())) return true;
-        if (menu != null && menu.keyPressed(input.key(), input.scancode(), input.modifiers())) return true;
+        if (packetSelectorOverlay != null && packetSelectorOverlay.isVisible() && packetSelectorOverlay.keyPressed(input.key(), input.keycode(), input.modifiers())) return true;
+        if (menu != null && !menu.hasTopLayer() && AutismOverlayManager.get().handleKeyPressed(input.key(), input.keycode(), input.modifiers())) return true;
+        if (menu != null && menu.keyPressed(input.key(), input.keycode(), input.modifiers())) return true;
         if (passMovementKey(input, true)) return false;
         return super.keyPressed(input);
     }

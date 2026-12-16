@@ -42,7 +42,7 @@ import net.minecraft.network.protocol.game.ServerboundSeenAdvancementsPacket;
 import net.minecraft.network.protocol.game.ServerboundSelectBundleItemPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.network.protocol.game.ServerboundSignUpdatePacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.network.protocol.game.ServerboundTestInstanceBlockActionPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
@@ -276,9 +276,9 @@ public final class AutismPacketArgumentBuilder {
                 requireOnly(args, "slot", "selectedItemIndex", "index");
                 return Result.ok(new ServerboundSelectBundleItemPacket(intArg(args, "slot"), intArg(args, "selectedItemIndex", "index")), "typed constructor");
             }
-            if (packetClass == ServerboundSwingPacket.class) {
+            if (packetClass == ServerboundPunchPacket.class) {
                 requireOnly(args, "hand");
-                return Result.ok(new ServerboundSwingPacket(enumArgOrDefault(InteractionHand.class, args, InteractionHand.MAIN_HAND, "hand")), "typed constructor");
+                return Result.ok(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE, "typed constructor");
             }
             if (packetClass == ServerboundUseItemPacket.class) {
                 requireOnly(args, "hand", "sequence", "yRot", "xRot");
@@ -864,7 +864,7 @@ public final class AutismPacketArgumentBuilder {
         String name = packetClass.getName();
         if (packetClass == ServerboundUseItemPacket.class) return List.of(prefix + "hand=MAIN_HAND");
         if (packetClass == ServerboundUseItemOnPacket.class) return List.of(prefix + "hand=MAIN_HAND", prefix + "pos=0,64,0 direction=UP");
-        if (packetClass == ServerboundSwingPacket.class) return List.of(prefix + "hand=MAIN_HAND");
+        if (packetClass == ServerboundPunchPacket.class) return List.of(prefix + "hand=MAIN_HAND");
         if (packetClass == ServerboundContainerClickPacket.class) return List.of(prefix + "slot=0 input=PICKUP", prefix + "slot=0 input=QUICK_MOVE");
         if (packetClass == ServerboundContainerClosePacket.class) return List.of(prefix + "containerId=current");
         if (packetClass == ServerboundContainerButtonClickPacket.class) return List.of(prefix + "button=0 containerId=current");

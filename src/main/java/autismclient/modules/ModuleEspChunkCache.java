@@ -111,7 +111,7 @@ public final class ModuleEspChunkCache {
         } else if (packet instanceof ClientboundSectionBlocksUpdatePacket sectionUpdate) {
             sectionUpdate.runUpdates((pos, state) -> markDirty(pos.getX() >> 4, pos.getZ() >> 4));
         } else if (packet instanceof ClientboundLevelChunkWithLightPacket chunkPacket) {
-            markDirty(chunkPacket.getX(), chunkPacket.getZ());
+            markDirty(chunkPacket.x(), chunkPacket.z());
 
             GENERATION.incrementAndGet();
         } else if (packet instanceof ClientboundForgetLevelChunkPacket forget) {

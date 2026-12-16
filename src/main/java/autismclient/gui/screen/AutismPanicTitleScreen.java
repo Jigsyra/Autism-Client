@@ -85,7 +85,7 @@ public final class AutismPanicTitleScreen extends Screen {
 
         int optionsRowY = iconRowY + spacing;
         this.addRenderableWidget(Button.builder(Component.translatable("menu.options"),
-            b -> this.minecraft.gui.setScreen(new OptionsScreen(this, this.minecraft.options, false)))
+            b -> this.minecraft.gui.setScreen(new OptionsScreen(this, this.minecraft.options)))
             .bounds(this.width / 2 - 100, optionsRowY, 98, 20).build());
         this.addRenderableWidget(Button.builder(Component.translatable("menu.quit"), b -> this.minecraft.stop())
             .bounds(this.width / 2 + 2, optionsRowY, 98, 20).build());

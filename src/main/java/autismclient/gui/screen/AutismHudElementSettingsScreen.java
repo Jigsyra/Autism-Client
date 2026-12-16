@@ -421,7 +421,7 @@ public class AutismHudElementSettingsScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent input) {
         if (colorPicker != null) {
-            colorPicker.keyPressed(input.key(), input.scancode(), input.modifiers());
+            colorPicker.keyPressed(input.key(), input.keycode(), input.modifiers());
             if (!colorPicker.isOpen()) clearColorPicker();
             return true;
         }

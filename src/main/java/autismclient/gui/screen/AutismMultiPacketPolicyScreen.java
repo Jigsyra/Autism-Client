@@ -245,7 +245,7 @@ public final class AutismMultiPacketPolicyScreen extends AutismScreen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         if (selector != null && selector.isVisible()) {
-            selector.keyPressed(event.key(), event.scancode(), event.modifiers());
+            selector.keyPressed(event.key(), event.keycode(), event.modifiers());
             return true;
         }
         return super.keyPressed(event);

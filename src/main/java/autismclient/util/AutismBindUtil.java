@@ -2,7 +2,6 @@ package autismclient.util;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 public final class AutismBindUtil {
     private static final int MOUSE_BIND_BASE = -1000;
@@ -23,7 +22,13 @@ public final class AutismBindUtil {
     }
 
     public static boolean isAllowedMouseButton(int button) {
-        return button > InputConstants.MOUSE_BUTTON_LEFT && button <= InputConstants.MOUSE_BUTTON_LAST;
+        return button > InputConstants.MOUSE_BUTTON_LEFT && button <= InputConstants.MOUSE_BUTTON_8;
+    }
+
+    /** SDL button state; 26.3 buttons are 1-based (left = 1), matching {@code InputConstants.MOUSE_BUTTON_*}. */
+    public static boolean isMouseDown(int button) {
+        int mask = org.lwjgl.sdl.SDLMouse.SDL_GetMouseState((java.nio.FloatBuffer) null, (java.nio.FloatBuffer) null);
+        return (mask & (1 << (button - 1))) != 0;
     }
 
     public static boolean isBindPressed(Minecraft client, int bindCode) {
@@ -31,15 +36,15 @@ public final class AutismBindUtil {
         long handle = client.getWindow().handle();
         if (isMouseBind(bindCode)) {
             int button = decodeMouseButton(bindCode);
-            return isAllowedMouseButton(button) && GLFW.glfwGetMouseButton(handle, button) == InputConstants.PRESS;
+            return isAllowedMouseButton(button) && isMouseDown(button);
         }
-        return GLFW.glfwGetKey(handle, bindCode) == InputConstants.PRESS;
+        return InputConstants.isKeyDown(bindCode);
     }
 
     public static String getBindName(int bindCode) {
         if (bindCode == -1) return "None";
         if (isMouseBind(bindCode)) return getMouseButtonName(decodeMouseButton(bindCode));
-        String name = GLFW.glfwGetKeyName(bindCode, 0);
+        String name = InputConstants.Type.KEYBOARD.getOrCreate(bindCode).getDisplayName().getString();
         if (name != null) return name.toUpperCase();
         return switch (bindCode) {
             case InputConstants.KEY_F1 -> "F1";

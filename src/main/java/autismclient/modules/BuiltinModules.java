@@ -77,7 +77,7 @@ import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.server.network.Filterable;
@@ -134,7 +134,6 @@ import net.minecraft.resources.Identifier;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryUtil;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -3112,10 +3111,10 @@ public final class BuiltinModules {
             if (AutismHandArbiter.handPacketOwner() != null) return false;
             if (packet instanceof ServerboundUseItemPacket usePacket) {
                 if (consumeOwnedUsePacket()) return false;
-                if (isRodHand(usePacket.getHand())) handleManualRodUse();
+                if (isRodHand(usePacket.hand())) handleManualRodUse();
             } else if (packet instanceof ServerboundUseItemOnPacket useOnPacket) {
                 if (consumeOwnedUsePacket()) return false;
-                if (isRodHand(useOnPacket.getHand())) handleManualRodUse();
+                if (isRodHand(useOnPacket.hand())) handleManualRodUse();
             } else if (packet instanceof ServerboundSetCarriedItemPacket carriedPacket) {
                 if (consumeOwnedSlotPacket()) return false;
                 handleManualSlotSwitch(carriedPacket.getSlot());
@@ -3212,7 +3211,7 @@ public final class BuiltinModules {
 
                 if (ModuleRegistry.shouldCancelUseExcept(MC.hitResult, hand, id())) return false;
                 InteractionResult result = MC.gameMode.useItem(MC.player, hand);
-                if (result != null && result.consumesAction()) MC.player.swing(hand);
+                if (result != null && result.consumesAction()) autismclient.util.AutismSwing.swing(MC.player, hand);
             } else {
                 AutismInputClicker.queueUseClick();
             }
@@ -3904,7 +3903,7 @@ public final class BuiltinModules {
                 MC.getConnection().send(new ServerboundPlayerActionPacket(
                     ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK, pos, dir));
             }
-            MC.getConnection().send(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+            MC.getConnection().send(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
         }
 
         private int colorValue(String id, int fallback) {
@@ -3971,9 +3970,9 @@ public final class BuiltinModules {
         @Override
         public boolean onPacketSend(Packet<?> packet) {
             if (packet instanceof ServerboundUseItemOnPacket use) {
-                if (!matchesHand(choice("block-interact-hand"), use.getHand())) return false;
+                if (!matchesHand(choice("block-interact-hand"), use.hand())) return false;
                 if (MC.level == null) return matchesRegistry("", list("block-interact"), choice("block-interact-mode"));
-                String id = BuiltInRegistries.BLOCK.getKey(MC.level.getBlockState(use.getHitResult().getBlockPos()).getBlock()).toString();
+                String id = BuiltInRegistries.BLOCK.getKey(MC.level.getBlockState(use.hitResult().getBlockPos()).getBlock()).toString();
                 return matchesRegistry(id, list("block-interact"), choice("block-interact-mode"));
             }
             if (packet instanceof ServerboundPlayerActionPacket action && action.getAction() == ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK) {
@@ -4032,7 +4031,7 @@ public final class BuiltinModules {
         @Override
         public boolean onPacketSend(Packet<?> packet) {
             if (sendingSynthetic || MC.gameMode == null || MC.player == null) return false;
-            if (packet instanceof ServerboundUseItemOnPacket use && use.getHand() == InteractionHand.MAIN_HAND) {
+            if (packet instanceof ServerboundUseItemOnPacket use && use.hand() == InteractionHand.MAIN_HAND) {
 
                 if (AutismBlinkManager.holdsActionsWithoutMovement()) return false;
 
@@ -4040,7 +4039,7 @@ public final class BuiltinModules {
 
                 if (AutoTotemModule.operationActive()) return false;
 
-                if (ModuleRegistry.shouldCancelUseExcept(use.getHitResult(), InteractionHand.OFF_HAND, id())) return false;
+                if (ModuleRegistry.shouldCancelUseExcept(use.hitResult(), InteractionHand.OFF_HAND, id())) return false;
 
                 String placementOwner = AutismPlacementTick.owner();
                 if (placementOwner != null && !placementOwner.equals(id())) return false;
@@ -4049,7 +4048,7 @@ public final class BuiltinModules {
                 sendingSynthetic = true;
                 try {
 
-                    MC.gameMode.useItemOn(MC.player, InteractionHand.OFF_HAND, use.getHitResult());
+                    MC.gameMode.useItemOn(MC.player, InteractionHand.OFF_HAND, use.hitResult());
                 } finally {
                     sendingSynthetic = false;
                 }
@@ -4269,7 +4268,7 @@ public final class BuiltinModules {
             java.nio.ByteBuffer nbtTxt = MemoryUtil.memASCII("*.nbt.txt");
             filters.put(txt).put(md).put(json).put(nbtTxt).rewind();
             try {
-                String selected = TinyFileDialogs.tinyfd_openFileDialog("BookBot Text File", current.isBlank() ? null : current, filters, "Text files", false);
+                String selected = autismclient.util.AutismFileDialog.open("BookBot Text File", current.isBlank() ? null : current);
                 if (selected != null && !selected.isBlank()) setValue("file-path", selected);
             } finally {
                 MemoryUtil.memFree(txt);
@@ -5274,7 +5273,7 @@ public final class BuiltinModules {
                 java.nio.ByteBuffer txt = org.lwjgl.system.MemoryUtil.memASCII("*.txt");
                 filters.put(txt).rewind();
                 try {
-                    String selected = org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_openFileDialog("Load Passwords", null, filters, "Text files", false);
+                    String selected = autismclient.util.AutismFileDialog.open("Load Passwords", null);
                     if (selected != null && !selected.isBlank()) {
                         java.util.List<String> loadedPWs = java.nio.file.Files.readAllLines(java.nio.file.Paths.get(selected), java.nio.charset.StandardCharsets.UTF_8);
                         java.util.Set<String> parsed = new java.util.LinkedHashSet<>();

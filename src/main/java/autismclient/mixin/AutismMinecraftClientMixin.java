@@ -181,7 +181,7 @@ public class AutismMinecraftClientMixin {
         long handle = client.getWindow().handle();
         for (java.util.Map.Entry<Integer, String> entry : binds.entrySet()) {
             int key = entry.getKey();
-            boolean down = GLFW.glfwGetKey(handle, key) == InputConstants.PRESS;
+            boolean down = InputConstants.isKeyDown(key);
             boolean wasDown = autism$commandBindWasDown.getOrDefault(key, false);
             autism$commandBindWasDown.put(key, down);
             if (down && !wasDown) {

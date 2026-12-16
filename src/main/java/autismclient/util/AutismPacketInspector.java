@@ -515,18 +515,18 @@ public final class AutismPacketInspector {
         }
 
         if (packet instanceof ServerboundUseItemOnPacket interactBlock) {
-            BlockHitResult hit = interactBlock.getHitResult();
+            BlockHitResult hit = interactBlock.hitResult();
             wrote = true;
             complete = true;
             builder.line("Interaction: Use Block (right click targeted block)", AutismColors.textPrimary());
-            builder.line("Hand: " + interactBlock.getHand(), AutismColors.textPrimary());
+            builder.line("Hand: " + interactBlock.hand(), AutismColors.textPrimary());
             builder.line("Block Pos: " + formatBlockPos(hit.getBlockPos()), AutismColors.textPrimary());
             builder.line("Side: " + hit.getDirection(), AutismColors.textPrimary());
             builder.line("Hit Pos: " + formatVec3(hit.getLocation()), AutismColors.textPrimary());
             builder.line("Inside Block: " + hit.isInside(), AutismColors.textPrimary());
-            builder.line("Sequence: " + interactBlock.getSequence(), AutismColors.textSecondary());
+            builder.line("Sequence: " + interactBlock.sequence(), AutismColors.textSecondary());
             if (MC.player != null) {
-                builder.line("Held Item: " + formatItemStack(MC.player.getItemInHand(interactBlock.getHand())), AutismColors.successText());
+                builder.line("Held Item: " + formatItemStack(MC.player.getItemInHand(interactBlock.hand())), AutismColors.successText());
             }
             String capturedBlockState = entry == null ? null : entry.capturedBlockState;
             if (capturedBlockState != null && !capturedBlockState.isBlank()) {
@@ -543,16 +543,16 @@ public final class AutismPacketInspector {
             wrote = true;
             complete = true;
             builder.line("Interaction: Use Item (right click without a targeted block)", AutismColors.textPrimary());
-            builder.line("Hand: " + interactItem.getHand(), AutismColors.textPrimary());
-            builder.line("Sequence: " + interactItem.getSequence(), AutismColors.textSecondary());
-            builder.line("Yaw: " + interactItem.getYRot(), AutismColors.textSecondary());
-            builder.line("Pitch: " + interactItem.getXRot(), AutismColors.textSecondary());
+            builder.line("Hand: " + interactItem.hand(), AutismColors.textPrimary());
+            builder.line("Sequence: " + interactItem.sequence(), AutismColors.textSecondary());
+            builder.line("Yaw: " + interactItem.yRot(), AutismColors.textSecondary());
+            builder.line("Pitch: " + interactItem.xRot(), AutismColors.textSecondary());
             if (MC.player != null) {
                 Object selectedSlot = invokeFirstNoArg(MC.player.getInventory(), "getSelectedSlot", "selectedSlot");
                 if (selectedSlot instanceof Number number) {
                     builder.line("Selected Slot: " + formatHotbarSlot(number.intValue()), AutismColors.textPrimary());
                 }
-                builder.line("Held Item: " + formatItemStack(MC.player.getItemInHand(interactItem.getHand())), AutismColors.successText());
+                builder.line("Held Item: " + formatItemStack(MC.player.getItemInHand(interactItem.hand())), AutismColors.successText());
             }
         }
 
@@ -605,9 +605,9 @@ public final class AutismPacketInspector {
 
         if (packet instanceof ClientboundLevelChunkWithLightPacket chunkData) {
             wrote = true;
-            builder.line("Chunk: " + chunkData.getX() + ", " + chunkData.getZ(), AutismColors.textPrimary());
-            builder.line("Chunk Data: " + safeLeafString(chunkData.getChunkData()), AutismColors.textSecondary());
-            builder.line("Light Data: " + safeLeafString(chunkData.getLightData()), AutismColors.textSecondary());
+            builder.line("Chunk: " + chunkData.x() + ", " + chunkData.z(), AutismColors.textPrimary());
+            builder.line("Chunk Data: " + safeLeafString(chunkData.chunkData()), AutismColors.textSecondary());
+            builder.line("Light Data: " + safeLeafString(chunkData.lightData()), AutismColors.textSecondary());
         }
 
         if (packet instanceof ClientboundEntityPositionSyncPacket positionSync) {
@@ -2386,7 +2386,7 @@ public final class AutismPacketInspector {
     private static SummaryResult appendReflectivePacketSummary(Packet<?> packet, String packetNameHint,
                                                                AutismPacketLoggerOverlay.LogEntry entry,
                                                                InspectionBuilder builder) {
-        if (packet instanceof net.minecraft.network.protocol.game.ServerboundSwingPacket
+        if (packet instanceof net.minecraft.network.protocol.game.ServerboundPunchPacket
             || packetMatchesHint(packet, packetNameHint, "HandSwingC2S", "HandSwingC2SPacket")) {
             Object hand = firstNonNull(
                 invokeFirstNoArg(packet, "getHand", "hand"),

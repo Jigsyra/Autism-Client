@@ -8,7 +8,7 @@ import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -24,7 +24,7 @@ public final class MultiManualPackets {
         ServerboundMovePlayerPacket.StatusOnly.class,
         ServerboundPlayerInputPacket.class,
         ServerboundSetCarriedItemPacket.class,
-        ServerboundSwingPacket.class
+        ServerboundPunchPacket.class
     );
 
     private MultiManualPackets() {

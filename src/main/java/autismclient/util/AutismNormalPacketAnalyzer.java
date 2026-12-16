@@ -269,7 +269,7 @@ public final class AutismNormalPacketAnalyzer {
         }
         if (packet instanceof ServerboundAcceptTeleportationPacket ack) {
             out.context("Client acknowledges a server teleport/correction.", AutismColors.textPrimary());
-            out.context("Teleport Id: " + ack.getId(), AutismColors.packetBlue());
+            out.context("Teleport Id: " + ack.id(), AutismColors.packetBlue());
             return;
         }
 
@@ -323,7 +323,7 @@ public final class AutismNormalPacketAnalyzer {
         }
         if (packet instanceof ClientboundLevelChunkWithLightPacket chunk) {
             out.context("Server sends chunk data with light data.", AutismColors.textPrimary());
-            out.context("Chunk: " + chunk.getX() + ", " + chunk.getZ(), AutismColors.successText());
+            out.context("Chunk: " + chunk.x() + ", " + chunk.z(), AutismColors.successText());
             return;
         }
         if (packet instanceof ClientboundGameEventPacket gameEvent) {
@@ -486,10 +486,10 @@ public final class AutismNormalPacketAnalyzer {
         if (packet instanceof ServerboundAcceptTeleportationPacket ack) {
             out.decoded("Status: context-aware", AutismColors.packetGreen());
             out.decoded("Meaning: client acknowledged server teleport/correction", AutismColors.textPrimary());
-            out.decoded("Teleport Id: " + ack.getId(), AutismColors.packetBlue());
+            out.decoded("Teleport Id: " + ack.id(), AutismColors.packetBlue());
             if (before.lastTeleportId() >= 0) {
                 out.decoded("Pending Before: " + before.lastTeleportId()
-                    + (before.lastTeleportId() == ack.getId() ? " (matched)" : " (different)"), AutismColors.textPrimary());
+                    + (before.lastTeleportId() == ack.id() ? " (matched)" : " (different)"), AutismColors.textPrimary());
             }
             return true;
         }
@@ -550,9 +550,9 @@ public final class AutismNormalPacketAnalyzer {
         if (packet instanceof ClientboundLevelChunkWithLightPacket chunk) {
             out.decoded("Status: fallback", AutismColors.packetYellow());
             out.decoded("Meaning: server sent chunk data with light data", AutismColors.textPrimary());
-            out.decoded("Chunk: " + chunk.getX() + ", " + chunk.getZ(), AutismColors.successText());
-            out.decoded("Chunk Data: " + safe(chunk.getChunkData()), AutismColors.textSecondary());
-            out.decoded("Light Data: " + safe(chunk.getLightData()), AutismColors.textSecondary());
+            out.decoded("Chunk: " + chunk.x() + ", " + chunk.z(), AutismColors.successText());
+            out.decoded("Chunk Data: " + safe(chunk.chunkData()), AutismColors.textSecondary());
+            out.decoded("Light Data: " + safe(chunk.lightData()), AutismColors.textSecondary());
             return false;
         }
         if (packet instanceof ClientboundGameEventPacket gameEvent) {

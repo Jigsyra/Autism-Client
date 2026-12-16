@@ -94,10 +94,10 @@ public class AutismPauseScreen extends Screen {
         helper.addChild(iconButtonRow, 2, gridLayout.newCellSettings().alignHorizontallyCenter());
 
         if (this.minecraft.hasSingleplayerServer()) {
-            helper.addChild(openScreenButton(OPTIONS, () -> new OptionsScreen(this, this.minecraft.options, true)));
+            helper.addChild(openScreenButton(OPTIONS, () -> new OptionsScreen(this, this.minecraft.options)));
             helper.addChild(openScreenButton(MULTIPLAYER_OPTIONS, () -> new MultiplayerOptionsScreen(this)));
         } else {
-            helper.addChild(Button.builder(OPTIONS, b -> this.minecraft.gui.setScreen(new OptionsScreen(this, this.minecraft.options, true))).width(204).build(), 2);
+            helper.addChild(Button.builder(OPTIONS, b -> this.minecraft.gui.setScreen(new OptionsScreen(this, this.minecraft.options))).width(204).build(), 2);
         }
 
         helper.addChild(Button.builder(CommonComponents.disconnectButtonLabel(this.minecraft.isLocalServer()), b -> {

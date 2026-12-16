@@ -2,7 +2,6 @@ package autismclient.util;
 
 import autismclient.AutismClientAddon;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;
@@ -241,7 +240,7 @@ public final class AutismClipboard {
 
     private static String glfwGetOnMain(long window) {
         try {
-            String value = GLFW.glfwGetClipboardString(window);
+            String value = net.minecraft.client.Minecraft.getInstance().keyboardHandler.getClipboard();
             return value != null ? value : "";
         } catch (Throwable t) {
             return "";
@@ -250,7 +249,7 @@ public final class AutismClipboard {
 
     private static void glfwSetOnMain(long window, String text) {
         try {
-            GLFW.glfwSetClipboardString(window, text);
+            net.minecraft.client.Minecraft.getInstance().keyboardHandler.setClipboard(text);
         } catch (Throwable ignored) {
 
         }

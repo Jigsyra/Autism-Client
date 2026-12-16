@@ -102,7 +102,7 @@ public class AutismPilotHandItemMixin {
         require = 0)
     private float autism$botSwing(LocalPlayer player, float partialTicks) {
         Player bot = AutismRemoteView.firstPersonPlayer(MultiPilot.pilotedBot());
-        return bot != null ? bot.getAttackAnim(partialTicks) : player.getAttackAnim(partialTicks);
+        return bot != null ? bot.getSwingAnimation(partialTicks) : player.getSwingAnimation(partialTicks);
     }
 
     @Redirect(method = "evaluateWhichHandsToRender",

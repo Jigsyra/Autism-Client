@@ -279,9 +279,9 @@ public final class AutismPacketContextTracker {
             return;
         }
         if (packet instanceof ServerboundAcceptTeleportationPacket ack) {
-            changes.add("Client acknowledged teleport #" + ack.getId()
-                + (ack.getId() == lastTeleportId ? " (matches pending)" : " (tracked pending " + lastTeleportId + ")"));
-            if (ack.getId() == lastTeleportId) lastTeleportId = -1;
+            changes.add("Client acknowledged teleport #" + ack.id()
+                + (ack.id() == lastTeleportId ? " (matches pending)" : " (tracked pending " + lastTeleportId + ")"));
+            if (ack.id() == lastTeleportId) lastTeleportId = -1;
             return;
         }
 
@@ -306,7 +306,7 @@ public final class AutismPacketContextTracker {
             return;
         }
         if (packet instanceof ClientboundLevelChunkWithLightPacket chunk) {
-            changes.add("Load chunk " + chunk.getX() + ", " + chunk.getZ() + " with light");
+            changes.add("Load chunk " + chunk.x() + ", " + chunk.z() + " with light");
             return;
         }
         if (packet instanceof ClientboundGameEventPacket gameEvent) {

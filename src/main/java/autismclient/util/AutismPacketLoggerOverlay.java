@@ -337,7 +337,7 @@ public class AutismPacketLoggerOverlay extends AutismOverlayBase {
                 return new LogCaptureContext(snapshotBlockState(actionPacket.getPos()), null);
             }
             if (packet instanceof ServerboundUseItemOnPacket interactBlockPacket) {
-                return new LogCaptureContext(snapshotBlockState(interactBlockPacket.getHitResult().getBlockPos()), null);
+                return new LogCaptureContext(snapshotBlockState(interactBlockPacket.hitResult().getBlockPos()), null);
             }
             if (packet instanceof ServerboundContainerClosePacket) {
                 return new LogCaptureContext(null, snapshotCurrentScreen());

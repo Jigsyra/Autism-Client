@@ -68,20 +68,20 @@ public abstract class AutismViewmodelMixin {
     private static void autism$applyTransformations(PoseStack matrices, float tx, float ty, float tz,
                                                     float rx, float ry, float rz) {
         matrices.translate(tx, ty, tz);
-        matrices.mulPose(Axis.XP.rotationDegrees(rx));
-        matrices.mulPose(Axis.YP.rotationDegrees(ry));
-        matrices.mulPose(Axis.ZP.rotationDegrees(rz));
+        matrices.rotateDegrees(Axis.XP, rx);
+        matrices.rotateDegrees(Axis.YP, ry);
+        matrices.rotateDegrees(Axis.ZP, rz);
     }
 
     @Unique
     private static void autism$applySwingOffset(PoseStack m, HumanoidArm arm, float swing) {
         int side = arm == HumanoidArm.RIGHT ? 1 : -1;
         float f = Mth.sin((float) (swing * swing * Math.PI));
-        m.mulPose(Axis.YP.rotationDegrees(side * (45.0f + f * -20.0f)));
+        m.rotateDegrees(Axis.YP, side * (45.0f + f * -20.0f));
         float g = Mth.sin((float) (Mth.sqrt(swing) * Math.PI));
-        m.mulPose(Axis.ZP.rotationDegrees(side * g * -20.0f));
-        m.mulPose(Axis.XP.rotationDegrees(g * -80.0f));
-        m.mulPose(Axis.YP.rotationDegrees(side * -45.0f));
+        m.rotateDegrees(Axis.ZP, side * g * -20.0f);
+        m.rotateDegrees(Axis.XP, g * -80.0f);
+        m.rotateDegrees(Axis.YP, side * -45.0f);
     }
 
     @Unique
@@ -89,8 +89,8 @@ public abstract class AutismViewmodelMixin {
         if (ViewmodelState.blockAnim() == 1) {
             m.translate(arm == HumanoidArm.RIGHT ? -0.1f : 0.1f, 0.1f, 0.0f);
             float g = Mth.sin((float) (Mth.sqrt(swing) * Math.PI));
-            m.mulPose(Axis.ZP.rotationDegrees((arm == HumanoidArm.RIGHT ? 1 : -1) * g * 10.0f));
-            m.mulPose(Axis.XP.rotationDegrees(g * -35.0f));
+            m.rotateDegrees(Axis.ZP, (arm == HumanoidArm.RIGHT ? 1 : -1) * g * 10.0f);
+            m.rotateDegrees(Axis.XP, g * -35.0f);
         } else {
             m.translate(arm == HumanoidArm.RIGHT ? -0.1f : 0.1f, ViewmodelState.oneSevenY(), 0.0f);
             autism$applySwingOffset(m, arm, swing * ViewmodelState.oneSevenSwingScale());

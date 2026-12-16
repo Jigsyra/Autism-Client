@@ -614,7 +614,7 @@ public abstract class AutismHandledScreenMixin<T extends AbstractContainerMenu> 
             }
         }
 
-        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.scancode(), input.modifiers())) {
+        if (AutismOverlayManager.get().handleKeyPressed(input.key(), input.keycode(), input.modifiers())) {
             cir.setReturnValue(true);
             return;
         }

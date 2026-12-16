@@ -26,7 +26,7 @@ import net.minecraft.network.protocol.game.ServerboundChatPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.sounds.SoundEvents;
@@ -298,7 +298,7 @@ public final class AutismBlinkManager {
             || packet instanceof ServerboundUseItemOnPacket
             || packet instanceof ServerboundUseItemPacket
             || packet instanceof ServerboundInteractPacket
-            || packet instanceof ServerboundSwingPacket;
+            || packet instanceof ServerboundPunchPacket;
     }
 
     public static void onPacketProcessFrame() {

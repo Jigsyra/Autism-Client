@@ -13,7 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.tags.ItemTags;
@@ -732,7 +732,7 @@ public final class MultiPovModuleController {
         session.pilotSend(new ServerboundPlayerActionPacket(
             ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK, pos,
             direction == null ? Direction.UP : direction, session.nextUseSeq()));
-        if (swing) session.pilotSend(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+        if (swing) session.pilotSend(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
     }
 
     private static void tickNoFall(Minecraft mc, RemotePlayer bot) {
@@ -782,7 +782,7 @@ public final class MultiPovModuleController {
                 session.pilotSend(new ServerboundUseItemOnPacket(
                     InteractionHand.MAIN_HAND, placementHit, session.nextUseSeq()));
             }
-            session.pilotSend(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+            session.pilotSend(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
             noFallUseCooldown = 10;
         } finally {
             session.pilotSelectHotbar(old);

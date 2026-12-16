@@ -58,14 +58,14 @@ public abstract class AutismPacketSanityMixin {
 
     @Inject(method = "handleParticleEvent", at = @At("HEAD"), cancellable = true, require = 0)
     private void autism$saneParticles(net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket packet, CallbackInfo ci) {
-        if (AutismNumericSanity.outOfRange(packet.getX())
-            || AutismNumericSanity.outOfRange(packet.getY())
-            || AutismNumericSanity.outOfRange(packet.getZ())
-            || AutismNumericSanity.outOfRange(packet.getXDist())
-            || AutismNumericSanity.outOfRange(packet.getYDist())
-            || AutismNumericSanity.outOfRange(packet.getZDist())
+        if (AutismNumericSanity.outOfRange(packet.x())
+            || AutismNumericSanity.outOfRange(packet.y())
+            || AutismNumericSanity.outOfRange(packet.z())
+            || AutismNumericSanity.outOfRange(packet.xDist())
+            || AutismNumericSanity.outOfRange(packet.yDist())
+            || AutismNumericSanity.outOfRange(packet.zDist())
             || AutismNumericSanity.outOfRange(packet.getMaxSpeed())
-            || packet.getCount() > 100_000) {
+            || packet.count() > 100_000) {
             ci.cancel();
         }
     }

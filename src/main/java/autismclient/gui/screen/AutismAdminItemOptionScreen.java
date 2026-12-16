@@ -245,7 +245,7 @@ public final class AutismAdminItemOptionScreen extends AutismScreen {
             onClose();
             return true;
         }
-        return lastDirectContext == null || editor.keyPressed(lastDirectContext, input.key(), input.scancode(), input.modifiers());
+        return lastDirectContext == null || editor.keyPressed(lastDirectContext, input.key(), input.keycode(), input.modifiers());
     }
 
     @Override

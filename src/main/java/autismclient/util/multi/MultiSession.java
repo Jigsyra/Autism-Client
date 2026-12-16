@@ -183,7 +183,7 @@ import net.minecraft.network.protocol.game.ServerboundMoveVehiclePacket;
 import net.minecraft.network.protocol.game.ServerboundPaddleBoatPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.network.protocol.game.ServerboundSelectBundleItemPacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.network.protocol.login.ClientboundCustomQueryPacket;
@@ -1147,7 +1147,7 @@ public final class MultiSession implements MultiMacroHost {
         if (packet instanceof ClientboundRegistryDataPacket registry) {
             registryData.appendContents(registry.registry(), registry.entries());
         } else if (packet instanceof net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket tags) {
-            registryData.appendTags(tags.getTags());
+            registryData.appendTags(tags.tags());
         } else if (packet instanceof ClientboundUpdateEnabledFeaturesPacket features) {
             enabledFeatures = FeatureFlags.REGISTRY.fromNames(features.features());
         } else if (packet instanceof ClientboundSelectKnownPacks) {
@@ -1243,7 +1243,7 @@ public final class MultiSession implements MultiMacroHost {
         } else if (packet instanceof net.minecraft.network.protocol.game.ClientboundOpenBookPacket book) {
 
             if (piloted) {
-                pilotBookHand = book.getHand();
+                pilotBookHand = book.hand();
                 pilotBookSeq++;
             }
         } else if (packet instanceof ClientboundSoundPacket sound) {
@@ -1602,7 +1602,7 @@ public final class MultiSession implements MultiMacroHost {
         } else if (packet instanceof ClientboundAnimatePacket animate) {
 
             if (animate.getId() == playerEntityId && animate.getAction() == ClientboundAnimatePacket.SWING_MAIN_HAND) {
-                send(new ServerboundSwingPacket(InteractionHand.MAIN_HAND), false, false);
+                send(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE, false, false);
             }
         } else if (packet instanceof ClientboundSetEntityMotionPacket motion) {
 
@@ -1687,8 +1687,8 @@ public final class MultiSession implements MultiMacroHost {
                 }
             }
         } else if (packet instanceof ClientboundRemoveEntitiesPacket rem) {
-            for (int i = 0; i < rem.getEntityIds().size(); i++) {
-                int id = rem.getEntityIds().getInt(i);
+            for (int i = 0; i < rem.entityIds().size(); i++) {
+                int id = rem.entityIds().getInt(i);
                 entities.remove(id);
                 if (inVehicle && id == vehicleId) dismountVehicle();
             }
@@ -2466,8 +2466,8 @@ public final class MultiSession implements MultiMacroHost {
         if (!show) return;
         String sender = playerNames.getOrDefault(packet.sender(), packet.sender().toString().substring(0, 8));
 
-        Component content = packet.unsignedContent() != null
-            ? packet.unsignedContent()
+        Component content = packet.unsignedContent().orElse(null) != null
+            ? packet.unsignedContent().orElse(null)
             : Component.literal(unpacked.get().content());
         sink.chat(this, Component.literal("<" + sender + "> ").append(content));
     }
@@ -3354,7 +3354,7 @@ public final class MultiSession implements MultiMacroHost {
     public String swingArm() {
         String pre = containerPrecheck();
         if (!pre.isBlank()) return pre;
-        return send(new ServerboundSwingPacket(InteractionHand.MAIN_HAND), false, false) ? "Sent" : "Blocked by packet policy";
+        return send(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE, false, false) ? "Sent" : "Blocked by packet policy";
     }
 
     public int findSlotByItem(String query) {
@@ -4465,7 +4465,7 @@ public final class MultiSession implements MultiMacroHost {
             if (!pilotPacketsReady() || entityId < 0) return false;
             if (!ensurePilotCarriedItem()) return false;
             if (!send(new ServerboundAttackPacket(entityId), false, false)) return false;
-            send(new ServerboundSwingPacket(InteractionHand.MAIN_HAND), false, false);
+            send(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE, false, false);
             return true;
         }
     }
@@ -5273,7 +5273,7 @@ public final class MultiSession implements MultiMacroHost {
             case RELEASE_USE ->
                 send(new ServerboundPlayerActionPacket(ServerboundPlayerActionPacket.Action.RELEASE_USE_ITEM,
                     BlockPos.ZERO, Direction.DOWN), false, false);
-            case SWING -> send(new ServerboundSwingPacket(hand), false, false);
+            case SWING -> send(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE, false, false);
         }
     }
 
@@ -5517,7 +5517,7 @@ public final class MultiSession implements MultiMacroHost {
         BlockPos pos = new BlockPos(x, y, z);
 
         send(new ServerboundPlayerActionPacket(ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK, pos, dir, ++useSeq), false, false);
-        send(new ServerboundSwingPacket(InteractionHand.MAIN_HAND), false, false);
+        send(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE, false, false);
         send(new ServerboundPlayerActionPacket(ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK, pos, dir, ++useSeq), false, false);
         return "Sent";
     }
@@ -5681,7 +5681,7 @@ public final class MultiSession implements MultiMacroHost {
         }
         if (activePolicy.autoSwing() && now - lastSwingAt >= AUTO_AUX_INTERVAL_MS) {
             lastSwingAt = now;
-            send(new ServerboundSwingPacket(InteractionHand.MAIN_HAND), false, false);
+            send(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE, false, false);
         }
     }
 

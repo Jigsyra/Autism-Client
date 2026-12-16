@@ -15,7 +15,7 @@ import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.util.Mth;
@@ -1279,7 +1279,7 @@ public final class MultiPilot {
                 if (!s.pilotAttackEntity(picked.wireId())) {
                     notePilotActionFailure("attack packet blocked or disconnected");
                 }
-                bot.swing(InteractionHand.MAIN_HAND);
+                autismclient.util.AutismSwing.swing(bot, InteractionHand.MAIN_HAND);
                 return true;
             }
             switch (pilotHit.getType()) {
@@ -1299,9 +1299,9 @@ public final class MultiPilot {
                         }
                     }
                 }
-                default -> s.pilotSend(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+                default -> s.pilotSend(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
             }
-            bot.swing(InteractionHand.MAIN_HAND);
+            autismclient.util.AutismSwing.swing(bot, InteractionHand.MAIN_HAND);
         } catch (Throwable error) {
             AutismClientAddon.LOG.warn("POV pilot attack failed", error);
         }
@@ -1361,8 +1361,8 @@ public final class MultiPilot {
     }
 
     private static void swingWhileMining(RemotePlayer bot, MultiSession s) {
-        bot.swing(InteractionHand.MAIN_HAND);
-        s.pilotSend(new ServerboundSwingPacket(InteractionHand.MAIN_HAND));
+        autismclient.util.AutismSwing.swing(bot, InteractionHand.MAIN_HAND);
+        s.pilotSend(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
     }
 
     private static void startBreaking(Minecraft mc, RemotePlayer bot, MultiSession s, BlockPos pos, Direction dir) {
@@ -1408,7 +1408,7 @@ public final class MultiPilot {
         return List.of(
             new ServerboundPlayerActionPacket(ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK,
                 pos, dir == null ? Direction.UP : dir, sequence),
-            new ServerboundSwingPacket(InteractionHand.MAIN_HAND)
+            net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE
         );
     }
 
@@ -1501,8 +1501,8 @@ public final class MultiPilot {
                 }
                 s.pilotSend(new ServerboundUseItemOnPacket(
                     airPlacement.hand(), airPlacement.hit(), s.nextUseSeq()));
-                s.pilotSend(new ServerboundSwingPacket(airPlacement.hand()));
-                bot.swing(airPlacement.hand());
+                s.pilotSend(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
+                autismclient.util.AutismSwing.swing(bot, airPlacement.hand());
                 return true;
             }
 
@@ -1545,8 +1545,8 @@ public final class MultiPilot {
                             net.minecraft.world.item.component.WritableBookContent.EMPTY)));
                 }
             }
-            s.pilotSend(new ServerboundSwingPacket(hand));
-            bot.swing(hand);
+            s.pilotSend(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
+            autismclient.util.AutismSwing.swing(bot, hand);
         } catch (Throwable ignored) {
             notePilotActionFailure("interaction failed");
         }
@@ -1578,8 +1578,8 @@ public final class MultiPilot {
             if (!route.sent) continue;
             if (result instanceof InteractionResult.Success success) {
                 if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
-                    session.pilotSend(new ServerboundSwingPacket(candidateHand));
-                    bot.swing(candidateHand);
+                    session.pilotSend(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
+                    autismclient.util.AutismSwing.swing(bot, candidateHand);
                 }
                 return;
             }
@@ -1782,8 +1782,8 @@ public final class MultiPilot {
     private static boolean ctrlDown(Minecraft mc) {
         if (mc.getWindow() == null) return false;
         long window = mc.getWindow().handle();
-        return org.lwjgl.glfw.GLFW.glfwGetKey(window, InputConstants.KEY_LCONTROL) == InputConstants.PRESS
-            || org.lwjgl.glfw.GLFW.glfwGetKey(window, InputConstants.KEY_RCONTROL) == InputConstants.PRESS;
+        return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)
+            || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
     }
 
     private static RemotePlayer botEntity(Minecraft mc) {

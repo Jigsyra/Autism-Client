@@ -391,10 +391,10 @@ public final class AutismAdminItemStructuredScreen extends AutismScreen {
             return true;
         }
         if (direct == null) return false;
-        return search.keyPressed(direct, input.key(), input.scancode(), input.modifiers())
-            || level.keyPressed(direct, input.key(), input.scancode(), input.modifiers())
-            || amount.keyPressed(direct, input.key(), input.scancode(), input.modifiers())
-            || modifier.keyPressed(direct, input.key(), input.scancode(), input.modifiers());
+        return search.keyPressed(direct, input.key(), input.keycode(), input.modifiers())
+            || level.keyPressed(direct, input.key(), input.keycode(), input.modifiers())
+            || amount.keyPressed(direct, input.key(), input.keycode(), input.modifiers())
+            || modifier.keyPressed(direct, input.key(), input.keycode(), input.modifiers());
     }
 
     @Override

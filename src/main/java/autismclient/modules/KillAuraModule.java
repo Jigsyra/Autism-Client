@@ -1089,7 +1089,7 @@ public final class KillAuraModule extends Module implements AutismSilentAim.Owne
 
         if (piercing != null && !MC.gameMode.isSpectator()) {
             MC.gameMode.piercingAttack(piercing);
-            MC.player.swing(InteractionHand.MAIN_HAND);
+            autismclient.util.AutismSwing.swing(MC.player, InteractionHand.MAIN_HAND);
             autismclient.util.AutismCpsTracker.recordLeft();
             queueHitFeedback(target);
             return true;
@@ -1111,7 +1111,7 @@ public final class KillAuraModule extends Module implements AutismSilentAim.Owne
                 MC.player.attack(target);
                 MC.player.resetAttackStrengthTicker();
             }
-            MC.player.swing(InteractionHand.MAIN_HAND);
+            autismclient.util.AutismSwing.swing(MC.player, InteractionHand.MAIN_HAND);
             autismclient.util.AutismCpsTracker.recordLeft();
             queueHitFeedback(target);
             return true;
