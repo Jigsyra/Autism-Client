@@ -924,7 +924,7 @@ public final class AutismPathWalker {
             if (cached != null) return cached;
         }
         boolean result = y >= MC.level.getMinY() && y < MC.level.getMaxY()
-            && MC.level.hasChunkAt(cursor.set(x, y, z))
+            && MC.level.getChunkSource().hasChunk(x >> 4, z >> 4)
             && freeFeet(x, y, z) && freeHead(x, y + 1, z) && hasFloor(x, y, z)
             && !hardHazard(x, y, z) && !hardHazard(x, y + 1, z)
             && clearBodySegment(x + 0.5, z + 0.5, x + 0.5, z + 0.5, floorTop(x, y, z));

@@ -27,7 +27,7 @@ jobs:
         # Tags build a release jar (no "-dev" suffix); everything else is a dev build.
         run: ./gradlew build -x test ${{ startsWith(github.ref, 'refs/tags/v') && '-Prelease' || '' }}
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: autism-client-jar
           path: build/libs/*.jar

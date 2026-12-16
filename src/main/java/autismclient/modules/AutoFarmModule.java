@@ -865,10 +865,10 @@ public final class AutoFarmModule extends Module implements AutismSilentAim.Owne
     private void coolCell(BlockPos pos, int tick) {
         if (cellCooldownStamp.size() >= 64) {
 
-            cellCooldownStamp.entrySet().removeIf(entry -> {
-                int age = tick - entry.getValue();
+            cellCooldownStamp.long2IntEntrySet().removeIf(entry -> {
+                int age = tick - entry.getIntValue();
                 if (age >= 0 && age <= CELL_COOLDOWN_TICKS) return false;
-                cellCooldownBase.remove(entry.getKey());
+                cellCooldownBase.remove(entry.getLongKey());
                 return true;
             });
         }
@@ -1956,7 +1956,7 @@ public final class AutoFarmModule extends Module implements AutismSilentAim.Owne
         int tick = AutismSharedState.get().getClientTickCounter();
         recentHarvest.values().removeIf(entry -> {
             BlockPos pos = entry.pos();
-            if (!MC.level.hasChunkAt(pos) || tick == entry.tick()) return false;
+            if (!MC.level.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4) || tick == entry.tick()) return false;
             BlockState state = MC.level.getBlockState(pos);
             if (state.is(entry.crop())) return !atMaxAge(state);
             if (!state.canBeReplaced()) return true;
@@ -2467,7 +2467,7 @@ public final class AutoFarmModule extends Module implements AutismSilentAim.Owne
             int cy = scanOy + dy;
             int cz = scanOz + dz;
             cursor.set(cx, cy, cz);
-            if (!MC.level.hasChunkAt(cursor) || AutismPathWalker.isBlacklisted(cursor)) continue;
+            if (!MC.level.getChunkSource().hasChunk(cursor.getX() >> 4, cursor.getZ() >> 4) || AutismPathWalker.isBlacklisted(cursor)) continue;
             if (classifyAt(cursor, cx, cy, cz, crops, tick, wantReplant, wantPlant, wantTill,
                 wantBonemeal) == null) {
                 continue;
