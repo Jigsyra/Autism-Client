@@ -110,10 +110,10 @@ final class MultiEntityTracker {
         });
     }
 
-    void sync(int id, PositionMoveRotation values, boolean onGround) {
-        if (values == null) return;
-        byId.computeIfPresent(id, (ignored, old) -> copy(old, values.position(), values.deltaMovement(),
-            values.yRot(), values.xRot(), old.headYRot(), onGround, old.hookedId()));
+    void sync(int id, net.minecraft.world.entity.PositionPath path, float yRot, float xRot, boolean onGround) {
+        if (path == null) return;
+        byId.computeIfPresent(id, (ignored, old) -> copy(old, path.endPosition(), old.movement(),
+            yRot, xRot, old.headYRot(), onGround, old.hookedId()));
     }
 
     void moveAbsolute(int id, Vec3 position, Vec3 movement, float yRot, float xRot) {

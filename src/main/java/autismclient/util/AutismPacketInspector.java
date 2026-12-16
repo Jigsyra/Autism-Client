@@ -613,7 +613,7 @@ public final class AutismPacketInspector {
         if (packet instanceof ClientboundEntityPositionSyncPacket positionSync) {
             wrote = true;
             appendEntityIdLine(builder, "Entity Id", positionSync.id());
-            builder.line("Values: " + safeLeafString(positionSync.values()), AutismColors.textPrimary());
+            builder.line("Values: " + safeLeafString(positionSync.position()), AutismColors.textPrimary());
             builder.line("On Ground: " + positionSync.onGround(), AutismColors.textPrimary());
         }
 

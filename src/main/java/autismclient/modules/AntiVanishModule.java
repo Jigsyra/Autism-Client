@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import com.mojang.brigadier.suggestion.Suggestion;
 import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
+import net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket;
 import net.minecraft.network.protocol.game.ClientboundBlockEventPacket;
 import net.minecraft.network.protocol.game.ClientboundBlockDestructionPacket;
 import net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket;
@@ -406,23 +406,21 @@ public final class AntiVanishModule extends Module {
         } else if (packet instanceof ClientboundBlockDestructionPacket destruction) {
             observations.offer(Observation.blockActor(ObservationType.BLOCK_DIG, destruction.getPos(),
                 destruction.getId(), destruction.getProgress()));
-        } else if (packet instanceof ClientboundAnimatePacket animation
-            && (animation.getAction() == ClientboundAnimatePacket.SWING_MAIN_HAND
-                || animation.getAction() == ClientboundAnimatePacket.SWING_OFF_HAND)) {
+        } else if (packet instanceof ClientboundSwingAnimationPacket animation) {
             observations.offer(Observation.entityAction(ObservationType.ENTITY_SWING,
-                animation.getId(), animation.getAction()));
+                animation.entityId(), animation.hand().ordinal()));
         } else if (packet instanceof ClientboundSoundEntityPacket sound) {
             observations.offer(Observation.entitySound(sound.getId(), soundId(sound.getSound().value().location())));
         } else if (packet instanceof ClientboundLevelParticlesPacket particles) {
-            Identifier id = BuiltInRegistries.PARTICLE_TYPE.getKey(particles.getParticle().getType());
-            observations.offer(Observation.position(ObservationType.PARTICLE, particles.getX(), particles.getY(),
-                particles.getZ(), id == null ? "" : id.toString()));
+            Identifier id = BuiltInRegistries.PARTICLE_TYPE.getKey(particles.particle().getType());
+            observations.offer(Observation.position(ObservationType.PARTICLE, particles.x(), particles.y(),
+                particles.z(), id == null ? "" : id.toString()));
         } else if (packet instanceof ClientboundBlockEventPacket blockEvent) {
             Identifier id = BuiltInRegistries.BLOCK.getKey(blockEvent.getBlock());
             observations.offer(Observation.block(ObservationType.BLOCK_EVENT, blockEvent.getPos(),
                 id == null ? "" : id.toString()));
         } else if (packet instanceof ClientboundLevelChunkWithLightPacket chunk) {
-            observations.offer(Observation.chunk(chunk.getX(), chunk.getZ()));
+            observations.offer(Observation.chunk(chunk.x(), chunk.z()));
         }
         return false;
     }

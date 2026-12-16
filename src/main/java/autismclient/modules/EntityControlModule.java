@@ -116,8 +116,8 @@ public final class EntityControlModule extends Module {
             Entity vehicle = MC.player.getVehicle();
             if (isControlledVehicle(vehicle)) {
                 sendSynthetic(new ServerboundMoveVehiclePacket(
-                    new Vec3(vehicle.getX(), lastPacketY, vehicle.getZ()),
-                    vehicle.getYRot(), vehicle.getXRot(), vehicle.onGround()));
+                    net.minecraft.core.PositionAndRotation.of(new Vec3(vehicle.getX(), lastPacketY, vehicle.getZ()),
+                        vehicle.getYRot(), vehicle.getXRot()), vehicle.onGround()));
             }
             restorePacketPending = false;
         }
@@ -132,16 +132,17 @@ public final class EntityControlModule extends Module {
 
         Entity vehicle = MC.player == null ? null : MC.player.getVehicle();
         if (!isControlledVehicle(vehicle) || vehicle.isFlyingVehicle() || !isOnAir(vehicle)) {
-            lastPacketY = movePacket.position().y;
+            lastPacketY = movePacket.movingTo().position().y;
             return false;
         }
 
-        double currentY = movePacket.position().y;
+        double currentY = movePacket.movingTo().position().y;
         if (antiKickTicks <= 0 && !restorePacketPending && shouldFlyDown(currentY)) {
             double baseline = lastPacketY == Double.MAX_VALUE ? currentY : lastPacketY;
             ServerboundMoveVehiclePacket lowered = new ServerboundMoveVehiclePacket(
-                new Vec3(movePacket.position().x, baseline - 0.03130D, movePacket.position().z),
-                movePacket.yRot(), movePacket.xRot(), movePacket.onGround());
+                net.minecraft.core.PositionAndRotation.of(new Vec3(movePacket.movingTo().position().x, baseline - 0.03130D,
+                    movePacket.movingTo().position().z), movePacket.movingTo().yRot(), movePacket.movingTo().xRot()),
+                movePacket.onGround());
             sendSynthetic(lowered);
             restorePacketPending = true;
             antiKickTicks = integer("anti-kick-delay");

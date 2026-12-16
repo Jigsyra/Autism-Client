@@ -310,7 +310,7 @@ public final class AutismPacketArgumentBuilder {
                 long salt = longArg(args, 0L, "salt");
                 MessageSignature signature = parseMessageSignature(firstArg(args, "signature"));
                 LastSeenMessages.Update lastSeen = parseLastSeenUpdate(firstArg(args, "lastSeenMessages", "lastSeen"));
-                return Result.ok(new ServerboundChatPacket(message, time, salt, signature, lastSeen), "typed constructor");
+                return Result.ok(new ServerboundChatPacket(message, time, salt, java.util.Optional.ofNullable(signature), lastSeen), "typed constructor");
             }
             if (packetClass == ServerboundChatCommandSignedPacket.class) {
                 requireOnly(args, "command", "timeStamp", "timestamp", "time", "salt", "argumentSignatures", "signatures", "lastSeenMessages", "lastSeen");
@@ -363,7 +363,7 @@ public final class AutismPacketArgumentBuilder {
                 BlockPos pos = blockPosArg(args);
                 boolean front = boolArg(args, true, "front", "isFrontText");
                 String[] lines = lines4(args);
-                return Result.ok(new ServerboundSignUpdatePacket(pos, front, lines[0], lines[1], lines[2], lines[3]), "typed constructor");
+                return Result.ok(new ServerboundSignUpdatePacket(pos, java.util.List.of(lines[0], lines[1], lines[2], lines[3]), front ? net.minecraft.world.level.block.entity.SignTextSlot.FRONT : net.minecraft.world.level.block.entity.SignTextSlot.BACK), "typed constructor");
             }
             if (packetClass == ServerboundInteractPacket.class) {
                 requireOnly(args, "entityId", "id", "entity", "hand", "location", "pos", "x", "y", "z", "secondary", "usingSecondaryAction");
@@ -520,9 +520,9 @@ public final class AutismPacketArgumentBuilder {
                     ? parseVec3(firstArg(args, "position", "pos"))
                     : new Vec3(doubleArg(args, currentX(), "x"), doubleArg(args, currentY(), "y"), doubleArg(args, currentZ(), "z"));
                 return Result.ok(new ServerboundMoveVehiclePacket(
-                    position,
-                    floatArg(args, currentYRot(), "yRot", "yaw"),
-                    floatArg(args, currentXRot(), "xRot", "pitch"),
+                    net.minecraft.core.PositionAndRotation.of(position,
+                        floatArg(args, currentYRot(), "yRot", "yaw"),
+                        floatArg(args, currentXRot(), "xRot", "pitch")),
                     boolArg(args, currentOnGround(), "onGround", "ground")
                 ), "typed constructor");
             }

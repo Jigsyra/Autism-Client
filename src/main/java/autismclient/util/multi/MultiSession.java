@@ -1232,8 +1232,8 @@ public final class MultiSession implements MultiMacroHost {
             playerLoadChunkBatchFinished = true;
             updatePlayerLoadReadiness(System.currentTimeMillis());
         } else if (packet instanceof ClientboundOpenSignEditorPacket sign) {
-            signEditorPos = sign.getPos();
-            signEditorFront = sign.isFrontText();
+            signEditorPos = sign.pos();
+            signEditorFront = sign.slot() == net.minecraft.world.level.block.entity.SignTextSlot.FRONT;
             signEditorOpen = true;
             if (piloted) {
                 pilotSignSeq++;
@@ -1373,7 +1373,9 @@ public final class MultiSession implements MultiMacroHost {
 
                 moveActiveUntil = Math.max(moveActiveUntil, correctionAt + JOIN_MOVE_ACTIVE_MS);
             }
-            send(new ServerboundAcceptTeleportationPacket(move.id()), true, false);
+            PositionMoveRotation acked = position;
+            send(new ServerboundAcceptTeleportationPacket(move.id(), acked.position().x, acked.position().y,
+                acked.position().z, acked.yRot(), acked.xRot()), true, false);
             sendPosition(true);
             playerLoadPositionAccepted = true;
             if (!playerLoadedSent.get() && playerLoadHeadlessFallbackAt == Long.MAX_VALUE) {
@@ -1599,9 +1601,9 @@ public final class MultiSession implements MultiMacroHost {
 
                 if (send(new ServerboundSetCarriedItemPacket(slot), false, false)) lastWireHotbar = slot;
             }
-        } else if (packet instanceof ClientboundAnimatePacket animate) {
+        } else if (packet instanceof net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket animate) {
 
-            if (animate.getId() == playerEntityId && animate.getAction() == ClientboundAnimatePacket.SWING_MAIN_HAND) {
+            if (animate.entityId() == playerEntityId && animate.hand() == net.minecraft.world.InteractionHand.MAIN_HAND) {
                 send(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE, false, false);
             }
         } else if (packet instanceof ClientboundSetEntityMotionPacket motion) {
@@ -1671,7 +1673,7 @@ public final class MultiSession implements MultiMacroHost {
                 minecart.lerpSteps().getLast();
             entities.moveAbsolute(minecart.entityId(), step.position(), step.movement(), step.yRot(), step.xRot());
         } else if (packet instanceof ClientboundEntityPositionSyncPacket sync) {
-            entities.sync(sync.id(), sync.values(), sync.onGround());
+            entities.sync(sync.id(), sync.position(), sync.yRot(), sync.xRot(), sync.onGround());
         } else if (packet instanceof ClientboundTeleportEntityPacket teleport) {
             entities.teleport(teleport.id(), teleport.change(), teleport.relatives(), teleport.onGround());
         } else if (packet instanceof ClientboundRotateHeadPacket head) {
@@ -2456,9 +2458,9 @@ public final class MultiSession implements MultiMacroHost {
                 fail("Unrecognized chat signature");
                 return;
             }
-            signatureCache.push(unpacked.get(), packet.signature());
-            acknowledge = packet.signature() != null
-                && lastSeenMessages.addPending(packet.signature(), show)
+            signatureCache.push(unpacked.get(), packet.signature().orElse(null));
+            acknowledge = packet.signature().isPresent()
+                && lastSeenMessages.addPending(packet.signature().get(), show)
                 && lastSeenMessages.offset() > 64;
         }
         if (acknowledge) sendChatAcknowledgement();
@@ -2924,7 +2926,7 @@ public final class MultiSession implements MultiMacroHost {
             LastSeenMessagesTracker.Update update = lastSeenMessages.generateAndApplyUpdate();
 
             MessageSignature signature = signedEncoder.pack(new SignedMessageBody(content, now, salt, update.lastSeen()));
-            packet = new ServerboundChatPacket(content, now, salt, signature, update.update());
+            packet = new ServerboundChatPacket(content, now, salt, java.util.Optional.ofNullable(signature), update.update());
         }
         return send(packet, false, false)
             ? "Sent" : "Blocked by packet policy";
@@ -5194,7 +5196,7 @@ public final class MultiSession implements MultiMacroHost {
             default -> { pos = signEditorPos; front = signEditorFront; }
         }
         if (pos == null) return false;
-        boolean sent = send(new ServerboundSignUpdatePacket(pos, front, l1, l2, l3, l4), false, false);
+        boolean sent = send(new ServerboundSignUpdatePacket(pos, java.util.List.of(l1, l2, l3, l4), front ? net.minecraft.world.level.block.entity.SignTextSlot.FRONT : net.minecraft.world.level.block.entity.SignTextSlot.BACK), false, false);
         if (sent) signEditorOpen = false;
         SignEditAction.CloseMode mode = a.closeMode == null ? SignEditAction.CloseMode.STAY_OPEN : a.closeMode;
         if (mode == SignEditAction.CloseMode.SEND_CLOSE_PACKET_ONLY) {
@@ -5822,7 +5824,7 @@ public final class MultiSession implements MultiMacroHost {
             vz = vehicleZ;
         }
         send(new ServerboundPaddleBoatPacket(false, false), false, false);
-        send(new ServerboundMoveVehiclePacket(new Vec3(vx, vy, vz), yaw, pitch, false), false, true);
+        send(new ServerboundMoveVehiclePacket(net.minecraft.core.PositionAndRotation.of(new Vec3(vx, vy, vz), yaw, pitch), false), false, true);
         send(new ServerboundMovePlayerPacket.Rot(yaw, pitch, false, false), false, true);
         send(ServerboundClientTickEndPacket.INSTANCE, true, false);
     }

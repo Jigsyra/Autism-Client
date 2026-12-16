@@ -50,14 +50,7 @@ public class SignEditAction implements MacroAction, WaitsForGui {
             if (!MacroVariables.resolved("Edit sign command", resolvedCommand)) return;
         }
         AutismSharedState.get().setForceNextSignUpdatePacket(true);
-        mc.getConnection().send(new ServerboundSignUpdatePacket(
-            pos,
-            resolveFront(mc),
-            resolvedLine1.value(),
-            resolvedLine2.value(),
-            resolvedLine3.value(),
-            resolvedLine4.value()
-        ));
+        mc.getConnection().send(new ServerboundSignUpdatePacket(pos, java.util.List.of(resolvedLine1.value(), resolvedLine2.value(), resolvedLine3.value(), resolvedLine4.value()), resolveFront(mc) ? net.minecraft.world.level.block.entity.SignTextSlot.FRONT : net.minecraft.world.level.block.entity.SignTextSlot.BACK));
         if (sendCommandAfter && commandAfter != null && !commandAfter.isBlank()) {
             String command = resolvedCommand.value().trim();
             if (command.startsWith("/")) command = command.substring(1);

@@ -10800,14 +10800,14 @@ public final class ScaffoldModule extends Module {
                 if (stack.isEmpty()) return false;
                 InteractionResult itemResult = MC.gameMode.useItem(MC.player, hand);
                 if (itemResult instanceof InteractionResult.Success success) {
-                    if (success.swingSource() == InteractionResult.SwingSource.CLIENT) autismclient.util.AutismSwing.swing(MC.player, hand);
+                    if (success.shouldSwing()) autismclient.util.AutismSwing.swing(MC.player, hand);
                     MC.gameRenderer.itemInHandRenderer.itemUsed(hand);
                 }
                 return false;
             }
             if (!result.consumesAction()) return false;
             if (result instanceof InteractionResult.Success success
-                && success.swingSource() != InteractionResult.SwingSource.CLIENT) return true;
+                && !success.shouldSwing()) return true;
 
             autismclient.util.AutismSwing.swing(MC.player, hand);
             autismclient.util.AutismCpsTracker.recordRight();

@@ -43,7 +43,7 @@ public abstract class AutismPacketSanityMixin {
 
     @Inject(method = "handleEntityPositionSync", at = @At("HEAD"), cancellable = true, require = 0)
     private void autism$saneEntityPositionSync(ClientboundEntityPositionSyncPacket packet, CallbackInfo ci) {
-        if (AutismNumericSanity.positionMoveOutOfRange(packet.values())) ci.cancel();
+        if (AutismNumericSanity.pathOutOfRange(packet.position())) ci.cancel();
     }
 
     @Inject(method = "handleAddEntity", at = @At("HEAD"), cancellable = true, require = 0)
@@ -64,7 +64,9 @@ public abstract class AutismPacketSanityMixin {
             || AutismNumericSanity.outOfRange(packet.xDist())
             || AutismNumericSanity.outOfRange(packet.yDist())
             || AutismNumericSanity.outOfRange(packet.zDist())
-            || AutismNumericSanity.outOfRange(packet.getMaxSpeed())
+            || AutismNumericSanity.outOfRange(packet.xMaxSpeed())
+            || AutismNumericSanity.outOfRange(packet.yMaxSpeed())
+            || AutismNumericSanity.outOfRange(packet.zMaxSpeed())
             || packet.count() > 100_000) {
             ci.cancel();
         }
@@ -72,9 +74,9 @@ public abstract class AutismPacketSanityMixin {
 
     @Inject(method = "handleMoveVehicle", at = @At("HEAD"), cancellable = true, require = 0)
     private void autism$saneMoveVehicle(net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket packet, CallbackInfo ci) {
-        if (AutismNumericSanity.outOfRange(packet.position())
-            || AutismNumericSanity.outOfRange(packet.yRot())
-            || AutismNumericSanity.outOfRange(packet.xRot())) {
+        if (AutismNumericSanity.outOfRange(packet.movingTo().position())
+            || AutismNumericSanity.outOfRange(packet.movingTo().yRot())
+            || AutismNumericSanity.outOfRange(packet.movingTo().xRot())) {
             ci.cancel();
         }
     }

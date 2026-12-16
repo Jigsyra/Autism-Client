@@ -1577,7 +1577,7 @@ public final class MultiPilot {
             }
             if (!route.sent) continue;
             if (result instanceof InteractionResult.Success success) {
-                if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
+                if (success.shouldSwing()) {
                     session.pilotSend(net.minecraft.network.protocol.game.ServerboundPunchPacket.INSTANCE);
                     autismclient.util.AutismSwing.swing(bot, candidateHand);
                 }
@@ -1624,7 +1624,7 @@ public final class MultiPilot {
             if (!(mc.level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign)) {
                 return;
             }
-            boolean front = s.pilotSignFront();
+            net.minecraft.world.level.block.entity.SignTextSlot front = s.pilotSignFront() ? net.minecraft.world.level.block.entity.SignTextSlot.FRONT : net.minecraft.world.level.block.entity.SignTextSlot.BACK;
             net.minecraft.world.level.block.Block block = sign.getBlockState().getBlock();
             boolean hanging = block instanceof net.minecraft.world.level.block.CeilingHangingSignBlock
                 || block instanceof net.minecraft.world.level.block.WallHangingSignBlock;

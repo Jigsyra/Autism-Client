@@ -28,6 +28,10 @@ public final class AutismNumericSanity {
         return vec == null || motionOutOfRange(vec.x) || motionOutOfRange(vec.y) || motionOutOfRange(vec.z);
     }
 
+    public static boolean pathOutOfRange(net.minecraft.world.entity.PositionPath path) {
+        return path == null || outOfRange(path.endPosition());
+    }
+
     public static boolean positionMoveOutOfRange(PositionMoveRotation change) {
         return change == null || outOfRange(change.position()) || motionOutOfRange(change.deltaMovement())
             || outOfRange(change.yRot()) || outOfRange(change.xRot());

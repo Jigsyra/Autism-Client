@@ -290,14 +290,7 @@ public abstract class AutismSignEditScreenMixin extends Screen implements Autism
             return;
         }
         AutismSharedState.get().setForceNextSignUpdatePacket(true);
-        MC.getConnection().send(new ServerboundSignUpdatePacket(
-            sign.getBlockPos(),
-            isFrontText,
-            messages[0],
-            messages[1],
-            messages[2],
-            messages[3]
-        ));
+        MC.getConnection().send(new ServerboundSignUpdatePacket(sign.getBlockPos(), java.util.List.of(messages[0], messages[1], messages[2], messages[3]), isFrontText ? net.minecraft.world.level.block.entity.SignTextSlot.FRONT : net.minecraft.world.level.block.entity.SignTextSlot.BACK));
         if (notify) AutismClientMessaging.sendPrefixed("Sign update packet sent; editor intentionally stays open.");
     }
 
