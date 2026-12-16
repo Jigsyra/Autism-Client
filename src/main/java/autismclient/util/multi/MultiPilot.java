@@ -779,19 +779,18 @@ public final class MultiPilot {
         macroObserving = false;
         clearBreaking();
 
-        Vec3 truth = bot.getInterpolation().position();
+        Vec3 truth = bot.getInterpolation().target().position();
         simPosition = truth == null ? bot.position() : truth;
         simDelta = Vec3.ZERO;
-        simYaw = bot.getInterpolation().yRot();
-        simPitch = bot.getInterpolation().xRot();
+        simYaw = bot.getInterpolation().target().yRot();
+        simPitch = bot.getInterpolation().target().xRot();
         simOnGround = bot.onGround();
         simHorizontalCollision = false;
         simInitialized = true;
         simulating = false;
         MultiPovModuleController.begin(pilotSession, bot);
         SERVER_TRUTH.reset(simPosition, System.currentTimeMillis());
-        bot.getInterpolation().setInterpolationLength(1);
-        bot.getInterpolation().interpolateTo(simPosition, simYaw, simPitch);
+        bot.getInterpolation().interpolateTo(net.minecraft.world.entity.PositionPath.of(simPosition), simYaw, simPitch, false);
         applySimulationPose(bot);
 
         lastMenuRevision = Long.MIN_VALUE;
@@ -859,8 +858,6 @@ public final class MultiPilot {
         pendingSignRestore = false;
         if (bot != null) {
             bot.noPhysics = true;
-            bot.getInterpolation().setInterpolationLength(
-                net.minecraft.world.entity.InterpolationHandler.DEFAULT_INTERPOLATION_STEPS);
             bot.setSprinting(false);
             bot.setShiftKeyDown(false);
         }
@@ -909,7 +906,7 @@ public final class MultiPilot {
             return false;
         }
 
-        Vec3 observedTruth = bot.getInterpolation().position();
+        Vec3 observedTruth = bot.getInterpolation().target().position();
         if (observedTruth == null) observedTruth = bot.position();
         s.pilotObserveServerTruth(observedTruth);
 
@@ -934,8 +931,8 @@ public final class MultiPilot {
         if (!simInitialized) {
             simPosition = observedTruth;
             simDelta = Vec3.ZERO;
-            simYaw = bot.getInterpolation().yRot();
-            simPitch = bot.getInterpolation().xRot();
+            simYaw = bot.getInterpolation().target().yRot();
+            simPitch = bot.getInterpolation().target().xRot();
             simOnGround = bot.onGround();
             simInitialized = true;
             SERVER_TRUTH.reset(observedTruth, System.currentTimeMillis());
@@ -1170,7 +1167,7 @@ public final class MultiPilot {
     public static void observeMacro(RemotePlayer bot) {
         MultiSession s = session;
         if (s == null) return;
-        Vec3 observed = bot.getInterpolation().position();
+        Vec3 observed = bot.getInterpolation().target().position();
         s.pilotObserveServerTruth(observed == null ? bot.position() : observed);
         if (!macroObserving) {
             macroObserving = true;
