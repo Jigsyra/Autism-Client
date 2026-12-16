@@ -1,0 +1,20 @@
+name: Inspect
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Full compile errors
+        run: ./gradlew compileJava --init-script .ci/init.gradle > compile.log 2>&1 || true
+      - name: Error list
+        run: grep -A3 "error:" compile.log | grep -v '^--$' | sed 's#/home/runner/work/[^/]*/[^/]*/src/main/java/##'
+      - name: Inspect jars
+        run: .ci/inspect.sh
