@@ -60,7 +60,7 @@ public class OreSimCommand extends Command {
         String worldgen = AutismOreSimEngine.failed() ? R + "FAILED"
             : AutismOreSimEngine.loading() ? Y + AutismOreSimEngine.status().name().toLowerCase(java.util.Locale.ROOT)
             : AutismOreSimEngine.ready() ? A + "ready" : R + AutismOreSimEngine.status().name().toLowerCase(java.util.Locale.ROOT);
-        AutismClientMessaging.sendPrefixed(G + "local Minecraft 26.2 worldgen: " + worldgen);
+        AutismClientMessaging.sendPrefixed(G + "local Minecraft 26.3 worldgen: " + worldgen);
         if (AutismOreSimEngine.failed()
             || AutismOreSimEngine.status() == AutismOreSimEngine.Status.UNVERIFIED_WORLDGEN) {
             AutismClientMessaging.sendPrefixed(R + AutismOreSimEngine.failureMessage());

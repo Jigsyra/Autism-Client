@@ -27,7 +27,7 @@ dependencies {
     implementation(libs.autism)
 }
 
-// Turns an exact Minecraft version (e.g. "26.2") into a compatible range ("~26.2") so the addon
+// Turns an exact Minecraft version (e.g. "26.3") into a compatible range ("~26.3") so the addon
 // keeps loading across patch releases instead of pinning one exact build.
 fun toMinecraftCompat(version: String): String {
     val m = Regex("""^(\d+)\.(\d+)(?:\.(\d+))?$""").matchEntire(version)

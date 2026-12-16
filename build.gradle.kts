@@ -52,7 +52,7 @@ plugins {
 
 base {
     archivesName = properties["archives_base_name"] as String
-    // Version = "<mod>-<mc>" (e.g. 3.1-26.2). Dev/source builds add a "-dev" suffix so they're distinguishable
+    // Version = "<mod>-<mc>" (e.g. 3.1-26.3). Dev/source builds add a "-dev" suffix so they're distinguishable
     // from a tagged release; a release is built with:  gradlew build -Prelease
     version = libs.versions.mod.version.get() + "-" + libs.versions.minecraft.get() +
         (if (project.hasProperty("release")) "" else "-dev")
@@ -72,7 +72,7 @@ dependencies {
     // Compile-only: mixins for Lithium's collision sweeper (runtime-optional, plugin-gated).
     compileOnly(libs.lithium)
     // Compile-only: ReplayMod ReplayStudio types for the team-parser compat mixin (runtime-optional).
-    compileOnly("maven.modrinth:replaymod:26.2-2.6.27")
+    compileOnly("maven.modrinth:replaymod:26.3-2.6.28")
 
     implementation("net.java.dev.jna:jna:5.13.0")
     implementation("net.java.dev.jna:jna-platform:5.13.0")

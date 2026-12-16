@@ -346,7 +346,7 @@ public final class AutismOreSimEngine {
                 built = AutismWorldgenContext.create(key.seed(), key.dimension());
                 tagsVerified = built.vanillaBlockTagsVerified();
             } catch (Throwable error) {
-                fail(token, "Minecraft 26.2 worldgen bootstrap failed", error);
+                fail(token, "Minecraft 26.3 worldgen bootstrap failed", error);
                 return;
             }
             synchronized (STATE_LOCK) {
@@ -356,7 +356,7 @@ public final class AutismOreSimEngine {
                 contextLoading = false;
                 nextTagVerificationNanos = System.nanoTime() + TAG_VERIFY_INTERVAL_NANOS;
                 if (!tagsVerified) {
-                    markUnverifiedLocked("Minecraft block tags differ from the vanilla 26.2 worldgen profile");
+                    markUnverifiedLocked("Minecraft block tags differ from the vanilla 26.3 worldgen profile");
                 }
             }
         });
@@ -404,7 +404,7 @@ public final class AutismOreSimEngine {
             } catch (CancellationException ignored) {
 
             } catch (Throwable error) {
-                fail(token, "Minecraft 26.2 initial chunk generation failed at " + chunkX + ", " + chunkZ,
+                fail(token, "Minecraft 26.3 initial chunk generation failed at " + chunkX + ", " + chunkZ,
                     error);
             } finally {
                 synchronized (STATE_LOCK) {
@@ -475,7 +475,7 @@ public final class AutismOreSimEngine {
             } catch (CancellationException ignored) {
 
             } catch (Throwable error) {
-                fail(token, "Minecraft 26.2 region generation failed at tile "
+                fail(token, "Minecraft 26.3 region generation failed at tile "
                     + tile.minChunkX() + ", " + tile.minChunkZ(), error);
             } finally {
                 synchronized (STATE_LOCK) {
@@ -575,7 +575,7 @@ public final class AutismOreSimEngine {
                 nextTagVerificationNanos = System.nanoTime() + TAG_VERIFY_INTERVAL_NANOS;
                 if (!verified) {
                     markUnverifiedLocked(failure == null
-                        ? "Minecraft block tags differ from the vanilla 26.2 worldgen profile"
+                        ? "Minecraft block tags differ from the vanilla 26.3 worldgen profile"
                         : "Minecraft block tags could not be verified");
                     return;
                 }

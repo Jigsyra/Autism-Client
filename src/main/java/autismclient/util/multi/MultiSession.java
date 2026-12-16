@@ -824,7 +824,7 @@ public final class MultiSession implements MultiMacroHost {
             ? pilotObservedPosition : p.position();
         boolean isConnected = connected();
         String publishedScreen = menuPhase == MenuPhase.CONTAINER && !containerDismissed ? openScreenTitle : "";
-        String publishedProtocol = viaTarget == null || !viaTarget.present() ? "Native 26.2" : viaTarget.label();
+        String publishedProtocol = viaTarget == null || !viaTarget.present() ? "Native 26.3" : viaTarget.label();
         boolean publishedReady = current == Status.READY && isConnected && hasPosition;
         boolean customMenuOpen = customMenus.current() != null;
         int publishedHotbar = selectedHotbar + 1;
