@@ -47,7 +47,12 @@ class MixinAuditTest {
         List<String> failures = new ArrayList<>();
         for (Map.Entry<String, List<String>> entry : targetToMixins.entrySet()) {
             try {
-                Class.forName(entry.getKey(), false, loader);
+                Class<?> loaded = Class.forName(entry.getKey(), false, loader);
+                boolean merged = false;
+                for (java.lang.reflect.Method m : loaded.getDeclaredMethods()) {
+                    if (m.getName().startsWith("autism$")) merged = true;
+                }
+                if (!merged) System.out.println("AUDIT-NOMERGE target=" + entry.getKey() + " mixins=" + entry.getValue());
             } catch (Throwable t) {
                 Throwable root = t;
                 String detail = null;
