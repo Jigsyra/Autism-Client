@@ -23,11 +23,6 @@ public abstract class AutismBotPilotMixin extends AbstractClientPlayer {
     }
 
     @Override
-    public boolean canSimulateMovement() {
-        return MultiPilot.isManualControlEntity(this) || super.canSimulateMovement();
-    }
-
-    @Override
     public boolean isEffectiveAi() {
 
         return MultiPilot.isManualControlEntity(this) || super.isEffectiveAi();

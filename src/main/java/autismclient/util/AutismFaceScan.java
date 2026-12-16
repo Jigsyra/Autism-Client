@@ -34,7 +34,7 @@ import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.NoteBlock;
 import net.minecraft.world.level.block.RedStoneOreBlock;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.RespawnAnchorBlock;
 import net.minecraft.world.level.block.SculkCatalystBlock;
 import net.minecraft.world.level.block.SculkSensorBlock;
@@ -1143,7 +1143,7 @@ public final class AutismFaceScan {
             || block instanceof NoteBlock || block instanceof CakeBlock
             || block instanceof CandleCakeBlock || block instanceof RespawnAnchorBlock
             || block instanceof DiodeBlock || block instanceof DragonEggBlock
-            || block instanceof RedStoneWireBlock || block instanceof RedStoneOreBlock
+            || block instanceof RedstoneWireBlock || block instanceof RedStoneOreBlock
             || block instanceof FlowerPotBlock || block instanceof AbstractCauldronBlock
             || block instanceof ComposterBlock || block instanceof CaveVines
             || block instanceof SweetBerryBushBlock;

@@ -74,7 +74,7 @@ public final class AutismVanillaSplash {
         if (pool != null) return pool;
         List<String> lines = new ArrayList<>();
         try {
-            IoSupplier<InputStream> supplier = client.getVanillaPackResources().getResource(
+            IoSupplier<InputStream> supplier = client.getVanillaPackResources().fullResources().getResource(
                 PackType.CLIENT_RESOURCES, Identifier.withDefaultNamespace("texts/splashes.txt"));
             if (supplier != null) {
                 try (BufferedReader reader = new BufferedReader(new InputStreamReader(supplier.get(), StandardCharsets.UTF_8))) {

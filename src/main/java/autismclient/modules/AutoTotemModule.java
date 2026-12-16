@@ -936,7 +936,7 @@ public final class AutoTotemModule extends Module {
     private float getDamageFromBlocks(float allowedDamage) {
         if (!bool("predict-block-explosions")) return 0.0f;
         boolean bedsExplode = MC.level.environmentAttributes()
-            .getDimensionValue(EnvironmentAttributes.BED_RULE) == BedRule.EXPLODES;
+            .getDimensionValue(EnvironmentAttributes.BED_RULE).destroyOnUse();
         boolean anchorsExplode = !MC.level.environmentAttributes()
             .getDimensionValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS);
         if (!bedsExplode && !anchorsExplode) return 0.0f;

@@ -48,7 +48,7 @@ import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.NoteBlock;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.RespawnAnchorBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -505,7 +505,7 @@ public final class GhostBlockModule extends Module {
             || block instanceof BedBlock || block instanceof BellBlock || block instanceof CakeBlock
             || block instanceof RespawnAnchorBlock || block instanceof DiodeBlock
             || block instanceof DaylightDetectorBlock || block instanceof DragonEggBlock
-            || block instanceof RedStoneWireBlock || block instanceof JukeboxBlock
+            || block instanceof RedstoneWireBlock || block instanceof JukeboxBlock
             || block instanceof FlowerPotBlock || block instanceof BeehiveBlock
             || block instanceof ChiseledBookShelfBlock || block instanceof CandleCakeBlock;
     }

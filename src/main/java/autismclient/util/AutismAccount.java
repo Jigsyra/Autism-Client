@@ -1,6 +1,5 @@
 package autismclient.util;
 
-import com.mojang.authlib.Environment;
 import com.mojang.util.UndashedUuid;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
@@ -9,7 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import de.florianreuth.waybackauthlib.InvalidCredentialsException;
 import de.florianreuth.waybackauthlib.WaybackAuthLib;
-import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
+import com.mojang.authlib.services.MinecraftServicesDiscoveryService;
 
 import autismclient.util.mm.crypto.AtRestSeal;
 
@@ -20,7 +19,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class AutismAccount {
-    private static final Environment ALTENING_ENVIRONMENT = new Environment("http://sessionserver.thealtening.com", "http://authserver.thealtening.com", "https://api.mojang.com", "The Altening");
+    private static final String ALTENING_AUTH_HOST = "http://authserver.thealtening.com";
     private static final String ALTENING_PASSWORD = "AUTISM Client";
 
     public String id = UUID.randomUUID().toString();
@@ -205,7 +204,7 @@ public class AutismAccount {
             sessionToken = auth.getAccessToken() == null ? "" : auth.getAccessToken();
             boolean ok = AutismAccountSessionSwitcher.setSession(
                 new User(auth.getCurrentProfile().name(), auth.getCurrentProfile().id(), sessionToken, Optional.empty(), Optional.empty()),
-                new YggdrasilAuthenticationService(Minecraft.getInstance().getProxy(), ALTENING_ENVIRONMENT)
+                MinecraftServicesDiscoveryService.create(Minecraft.getInstance().getProxy())
             );
             if (!ok) lastError = AutismAccountSessionSwitcher.lastError();
             return ok;
@@ -218,7 +217,7 @@ public class AutismAccount {
     }
 
     private WaybackAuthLib createTheAlteningAuth() {
-        WaybackAuthLib auth = new WaybackAuthLib(ALTENING_ENVIRONMENT.servicesHost());
+        WaybackAuthLib auth = new WaybackAuthLib(ALTENING_AUTH_HOST);
         auth.setUsername(token);
         auth.setPassword(ALTENING_PASSWORD);
         return auth;

@@ -48,7 +48,7 @@ public abstract class AutismSignEditScreenMixin extends Screen implements Autism
 
     @Shadow @Final protected SignBlockEntity sign;
     @Shadow @Final private String[] messages;
-    @Shadow @Final private boolean isFrontText;
+    @Shadow @Final private net.minecraft.world.level.block.entity.SignTextSlot slot;
 
     @Unique private AutismLauncherOverlay launcherOverlay;
     @Unique private AutismLANSyncOverlay lanSyncOverlay;
@@ -290,7 +290,7 @@ public abstract class AutismSignEditScreenMixin extends Screen implements Autism
             return;
         }
         AutismSharedState.get().setForceNextSignUpdatePacket(true);
-        MC.getConnection().send(new ServerboundSignUpdatePacket(sign.getBlockPos(), java.util.List.of(messages[0], messages[1], messages[2], messages[3]), isFrontText ? net.minecraft.world.level.block.entity.SignTextSlot.FRONT : net.minecraft.world.level.block.entity.SignTextSlot.BACK));
+        MC.getConnection().send(new ServerboundSignUpdatePacket(sign.getBlockPos(), java.util.List.of(messages[0], messages[1], messages[2], messages[3]), slot));
         if (notify) AutismClientMessaging.sendPrefixed("Sign update packet sent; editor intentionally stays open.");
     }
 
@@ -301,7 +301,7 @@ public abstract class AutismSignEditScreenMixin extends Screen implements Autism
 
     @Override
     public boolean autism$isFrontText() {
-        return isFrontText;
+        return slot == net.minecraft.world.level.block.entity.SignTextSlot.FRONT;
     }
 
     @Override

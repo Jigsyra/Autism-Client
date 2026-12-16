@@ -11,6 +11,7 @@ import net.minecraft.client.resources.server.DownloadedPackSource;
 import net.minecraft.client.resources.server.PackReloadConfig;
 import net.minecraft.server.packs.FilePackResources;
 import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackMetadataResources;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.RepositorySource;
@@ -50,13 +51,13 @@ public abstract class AutismProtectorDownloadedPackSourceMixin {
 
         return new FilePackResources.FileResourcesSupplier(file) {
             @Override
-            public PackResources openPrimary(PackLocationInfo loc) {
-                return new AutismProtectorLangOnlyPackResources(real.openPrimary(loc));
+            public PackMetadataResources openMetadata(PackLocationInfo loc) {
+                return real.openMetadata(loc);
             }
 
             @Override
-            public PackResources openFull(PackLocationInfo loc, Pack.Metadata md) {
-                return new AutismProtectorLangOnlyPackResources(real.openFull(loc, md));
+            public java.util.stream.Stream<PackResources> openResources(PackLocationInfo loc, Pack.Metadata md) {
+                return real.openResources(loc, md).map(AutismProtectorLangOnlyPackResources::new);
             }
         };
     }

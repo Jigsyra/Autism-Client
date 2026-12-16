@@ -14,54 +14,29 @@ showp() { c=$(fq "$1"); echo "-- (package) $c"; javap -cp "$CP" -package "$c" 2>
 
 showi() { echo "-- $1"; javap -cp "$CP" -public "$1" 2>&1 | tail -n +2 | head -${2:-40}; }
 show Minecraft 'Vanilla|PackResources|vanilla'
-echo "-- authlib classes"; grep -E 'authlib' /tmp/mcall.txt | grep -v '\$' | sed 's#/#.#g' | head -80
-showi 'com.mojang.authlib.services.MinecraftServicesDiscoveryService' 30
-show Services '' 30
-show PlayerSocialManager '' 6
-show RemoteFriendListUpdateHandler '' 6
-show SkinManager '' 6
-show ReportingContext '' 8
-show SkinTextureDownloader '' 6
-showi 'net.minecraft.client.Minecraft' 3
-javap -cp "$CP" -private net.minecraft.client.Minecraft 2>&1 | grep -E ' (services|user|userApiService|profileKeyPairManager|reportingContext|skinManager|playerSocialManager|remoteFriendListUpdateHandler|profileFuture|profileResult|proxy)[;( ]' | head -20
-showi 'com.mojang.authlib.services.FriendsService' 10
-showi 'com.mojang.authlib.services.SessionService' 15
-showi 'com.mojang.authlib.Environment' 10
-showi 'net.minecraft.network.protocol.game.VecDeltaCodec' 15
-javap -cp "$CP" -private net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen 2>&1 | head -25
-javap -cp "$CP" -private net.minecraft.network.protocol.game.ClientboundMoveEntityPacket 2>&1 | head -15
-echo "-- minecraft client private fields for pack"; javap -cp "$CP" -private net.minecraft.client.Minecraft 2>&1 | grep -iE 'Pack|resourceManager|vanilla'
-show PackMetadataResources '' 10
-show PackResources '' 25
-showi 'net.minecraft.server.packs.repository.Pack$ResourcesSupplier' 8
-show DownloadedPackSource '' 15
-javap -cp "$CP" -private net.minecraft.client.resources.server.DownloadedPackSource 2>&1 | head -30
-echo "-- ClientLanguage/Language mixin target"; javap -cp "$CP" -private net.minecraft.client.resources.language.ClientLanguage 2>&1 | head -20
-echo "-- CompositePack"; grep -iE 'Composite' /tmp/mc.txt
-echo "-- tool items"; javap -cp "$CP" -public net.minecraft.world.item.component.Tool 2>&1 | head -12
-javap -cp "$CP" -public net.minecraft.world.item.ItemStack 2>&1 | grep -iE 'tool|getOrDefault|has\(|isDamageable' | head
-javap -cp "$CP" -public net.minecraft.world.item.Item 2>&1 | grep -iE 'useOn|tool' | head
-echo "-- Tags items"; javap -cp "$CP" -public net.minecraft.tags.ItemTags 2>&1 | grep -iE 'HOES|AXES|SHOVELS|PICKAXES|SWORDS' | head
-echo "-- BonemealableBlock"; javap -cp "$CP" -public net.minecraft.world.level.block.BonemealableBlock 2>&1 | head -12
-echo "-- BonemealSource"; grep -i BonemealSource /tmp/mc.txt
-echo "-- BlockBehaviour blocksMotion"; javap -cp "$CP" -public 'net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase' 2>&1 | grep -iE 'blocksMotion|isSolid|isCollision|canOcclude|blocksMovement|getCollisionShape'
-echo "-- LivingEntity drop"; javap -cp "$CP" -public net.minecraft.world.entity.LivingEntity 2>&1 | grep -E ' drop\(| spawnAtLocation'
-javap -cp "$CP" -public net.minecraft.client.player.LocalPlayer 2>&1 | grep -E ' drop\('
-javap -cp "$CP" -public net.minecraft.world.entity.player.Player 2>&1 | grep -E ' drop\('
-echo "-- Prediction"; grep -E 'drop|Prediction' /tmp/mcall.txt | grep -i 'entity\|Prediction' | head -5
-echo "-- RecipeManager"; javap -cp "$CP" -public net.minecraft.world.item.crafting.RecipeManager 2>&1 | grep -iE 'getRecipes|byKey|recipes' | head
-sed -n 210,225p src/main/java/autismclient/util/AutismLocalCraftingRegistry.java
-echo "-- DataComponentPatch"; javap -cp "$CP" -public net.minecraft.core.component.DataComponentPatch 2>&1 | head -25
-javap -cp "$CP" -public 'net.minecraft.core.component.DataComponentPatch$SplitResult' 2>&1 | head
-echo "-- RedstoneWireBlock"; grep -iE 'Redstone[A-Za-z]*Wire|RedStone' /tmp/mc.txt | head -3
-echo "-- RenderTypes OutputTarget"; grep -rn "OutputTarget" src/main/java --include=*.java | head -5
-echo "-- Chams"; sed -n 35,70p src/main/java/autismclient/util/AutismChamsPipelines.java
-echo "-- EspMesh"; sed -n 40,75p src/main/java/autismclient/util/AutismEspMeshBuffer.java
-echo "-- BufferSource"; sed -n 60,95p src/main/java/autismclient/util/AutismBufferSource.java
-javap -cp "$CP" -public 'net.minecraft.client.renderer.StagedVertexBuffer' 2>&1 | head -30
-javap -cp "$CP" -public 'net.minecraft.client.renderer.StagedVertexBuffer$ExecuteInfo' 2>&1 | head -12
-javap -cp "$CP" -public 'net.minecraft.client.renderer.StagedVertexBuffer$Builder' 2>&1 | head -12
-javap -cp "$CP" -public 'com.mojang.blaze3d.vertex.MeshData' 2>&1 | head -20
-echo "-- OrderedSubmitNodeCollector"; javap -cp "$CP" -public net.minecraft.client.renderer.OrderedSubmitNodeCollector 2>&1 | grep -i 'model' | head
-echo "-- QuadCollection"; javap -cp "$CP" -public net.minecraft.client.resources.model.geometry.QuadCollection 2>&1 | head -15
-echo "-- layer type in GoldenLever"; sed -n 150,180p src/main/java/autismclient/modules/GoldenLeverModule.java
+showi 'com.mojang.renderpearl.api.commands.CommandEncoder' 40
+showi 'com.mojang.renderpearl.api.commands.RenderPass' 40
+showi 'com.mojang.renderpearl.api.device.GpuDevice' 40
+showi 'com.mojang.blaze3d.pipeline.RenderTarget' 30
+javap -cp "$CP" -public com.mojang.blaze3d.systems.RenderSystem 2>&1 | grep -iE 'getDevice|Encoder|RenderPass|getSequential|Dynamic|Projection|modelView|getModelView|TextureView|globals|samplers|Uniform|bindGroup|setShaderFog' | head -30
+showi 'net.minecraft.client.renderer.rendertype.PreparedRenderType$Texture' 10
+show Minecraft 'getMainRenderTarget|getMainRenderTarget'
+showi 'net.minecraft.world.level.block.BonemealSource' 12
+show ServerboundPlayerActionPacket '' 12
+showi 'net.minecraft.network.protocol.game.ServerboundPlayerActionPacket$Action' 14
+javap -cp "$CP" -public net.minecraft.client.player.LocalPlayer 2>&1 | grep -iE 'drop' 
+javap -cp "$CP" -public net.minecraft.world.entity.player.Player 2>&1 | grep -iE 'drop' 
+javap -cp "$CP" -public net.minecraft.world.entity.player.Inventory 2>&1 | grep -iE 'drop|removeFromSelected|removeItem' 
+showi 'net.minecraft.util.Prediction' 12
+showi 'com.mojang.authlib.services.MinecraftServicesUserApiService' 25
+javap -cp "$CP" -public com.mojang.blaze3d.vertex.PoseStack 2>&1 | grep -iE 'rotate|mulPose|translate|scale'
+echo "-- RenderPipeline Builder"; javap -cp "$CP" -public 'com.mojang.renderpearl.api.pipeline.RenderPipeline$Builder' 2>&1 | head -50
+echo "-- AutismRenderPipelineInvoker"; cat src/main/java/autismclient/mixin/accessor/AutismRenderPipelineInvoker.java 2>/dev/null | head -40
+echo "-- FemaleBody"; sed -n 135,190p src/main/java/autismclient/render/AutismFemaleBodyRenderer.java
+echo "-- ModelBlockRendererMixin"; sed -n 70,105p src/main/java/autismclient/mixin/AutismModelBlockRendererMixin.java
+echo "-- OreGhostModels"; sed -n 85,100p src/main/java/autismclient/util/oresim/AutismOreGhostModels.java
+echo "-- Viewmodel"; sed -n 20,80p src/main/java/autismclient/mixin/AutismViewmodelMixin.java
+echo "-- PilotHand"; sed -n 1,80p src/main/java/autismclient/mixin/AutismPilotHandItemMixin.java
+echo "-- Pause"; sed -n 90,102p src/main/java/autismclient/gui/screen/AutismPauseScreen.java
+echo "-- Vanillamenu glfw"; grep -n "GLFW" src/main/java/autismclient/gui/vanillaui/module/VanillaModuleMenuController.java
+echo "-- GoldenLever layer"; javap -cp "$CP" -public 'net.minecraft.client.renderer.item.ItemStackRenderState$LayerRenderState' 2>&1 | head -30

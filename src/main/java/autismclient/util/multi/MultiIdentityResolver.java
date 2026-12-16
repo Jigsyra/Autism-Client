@@ -5,10 +5,9 @@ import autismclient.util.AutismAccountManager;
 import autismclient.util.AutismAccountSessionSwitcher;
 import autismclient.util.AutismAccountType;
 import autismclient.util.AutismAuthNetwork;
-import com.mojang.authlib.Environment;
-import com.mojang.authlib.minecraft.MinecraftSessionService;
+import com.mojang.authlib.minecraft.SessionService;
 import com.mojang.authlib.minecraft.UserApiService;
-import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
+import com.mojang.authlib.services.MinecraftServicesDiscoveryService;
 import com.mojang.util.UndashedUuid;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
@@ -20,18 +19,11 @@ import net.minecraft.util.SignatureValidator;
 import java.util.Optional;
 
 final class MultiIdentityResolver {
-    private static final Environment ALTENING_ENVIRONMENT = new Environment(
-        "http://sessionserver.thealtening.com",
-        "http://authserver.thealtening.com",
-        "https://api.mojang.com",
-        "The Altening"
-    );
-
     record Identity(
         String accountId,
         AutismAccountType type,
         User user,
-        MinecraftSessionService sessionService,
+        SessionService sessionService,
         ProfileKeyPairManager keyPairManager,
 
         SignatureValidator profileKeyValidator
@@ -45,8 +37,8 @@ final class MultiIdentityResolver {
         Minecraft minecraft = Minecraft.getInstance();
         if (MultiProfile.DEFAULT_ACCOUNT_ID.equals(accountId)) {
             User user = AutismAccountSessionSwitcher.getOriginalUser();
-            YggdrasilAuthenticationService authentication =
-                new YggdrasilAuthenticationService(AutismAuthNetwork.directProxy());
+            MinecraftServicesDiscoveryService authentication =
+                MinecraftServicesDiscoveryService.create(AutismAuthNetwork.directProxy());
             Services services = Services.create(authentication, minecraft.gameDirectory);
             return new Identity(
                 accountId,
@@ -73,18 +65,19 @@ final class MultiIdentityResolver {
             Optional.empty(),
             Optional.empty()
         );
-        YggdrasilAuthenticationService authentication = account.type == AutismAccountType.TheAltening
-            ? new YggdrasilAuthenticationService(minecraft.getProxy(), ALTENING_ENVIRONMENT)
-            : new YggdrasilAuthenticationService(AutismAuthNetwork.directProxy());
+        // shortcut: authlib 10 discovers its session server from a discovery URL, so TheAltening accounts no longer get their own session host.
+        MinecraftServicesDiscoveryService authentication = account.type == AutismAccountType.TheAltening
+            ? MinecraftServicesDiscoveryService.create(minecraft.getProxy())
+            : MinecraftServicesDiscoveryService.create(AutismAuthNetwork.directProxy());
 
-        YggdrasilAuthenticationService mojangAuth =
-            new YggdrasilAuthenticationService(AutismAuthNetwork.directProxy());
+        MinecraftServicesDiscoveryService mojangAuth =
+            MinecraftServicesDiscoveryService.create(AutismAuthNetwork.directProxy());
         Services services = Services.create(authentication, minecraft.gameDirectory);
         return new Identity(account.id, account.type, user, services.sessionService(),
             keyManager(minecraft, mojangAuth, user), profileKeyValidator(services));
     }
 
-    private static ProfileKeyPairManager keyManager(Minecraft minecraft, YggdrasilAuthenticationService auth, User user) {
+    private static ProfileKeyPairManager keyManager(Minecraft minecraft, MinecraftServicesDiscoveryService auth, User user) {
         if (user.getAccessToken() == null || user.getAccessToken().isBlank()) return ProfileKeyPairManager.EMPTY_KEY_MANAGER;
         try {
             UserApiService userApi = auth.createUserApiService(user.getAccessToken());

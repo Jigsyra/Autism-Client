@@ -148,7 +148,7 @@ public final class AutismPanicTitleScreen extends Screen {
         List<String> pool = new ArrayList<>();
         try {
             net.minecraft.server.packs.resources.IoSupplier<java.io.InputStream> supplier =
-                this.minecraft.getVanillaPackResources().getResource(
+                this.minecraft.getVanillaPackResources().fullResources().getResource(
                     net.minecraft.server.packs.PackType.CLIENT_RESOURCES,
                     Identifier.withDefaultNamespace("texts/splashes.txt"));
             if (supplier != null) {

@@ -3,8 +3,8 @@ package autismclient.util;
 import autismclient.AutismClientAddon;
 import autismclient.mixin.accessor.AutismMinecraftAccessor;
 import com.mojang.authlib.minecraft.UserApiService;
-import com.mojang.authlib.yggdrasil.FriendsService;
-import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
+import com.mojang.authlib.services.FriendsService;
+import com.mojang.authlib.services.MinecraftServicesDiscoveryService;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
 import net.minecraft.client.gui.screens.social.PlayerSocialManager;
@@ -33,17 +33,17 @@ public final class AutismAccountSessionSwitcher {
     }
 
     public static boolean setSession(User user) {
-        return setSession(user, new YggdrasilAuthenticationService(AutismAuthNetwork.directProxy()));
+        return setSession(user, MinecraftServicesDiscoveryService.create(AutismAuthNetwork.directProxy()));
     }
 
-    public static boolean setSession(User user, YggdrasilAuthenticationService authService) {
+    public static boolean setSession(User user, MinecraftServicesDiscoveryService authService) {
         lastError = "";
         try {
             Minecraft mc = Minecraft.getInstance();
             if (originalUser == null) originalUser = mc.getUser();
             AutismMinecraftAccessor accessor = (AutismMinecraftAccessor) mc;
-            YggdrasilAuthenticationService userApiAuthService =
-                new YggdrasilAuthenticationService(AutismAuthNetwork.directProxy());
+            MinecraftServicesDiscoveryService userApiAuthService =
+                MinecraftServicesDiscoveryService.create(AutismAuthNetwork.directProxy());
             Services services = Services.create(authService, mc.gameDirectory);
             UserApiService apiService = userApiAuthService.createUserApiService(user.getAccessToken());
             FriendsService friendsService = userApiAuthService.createFriendsService(user.getAccessToken());

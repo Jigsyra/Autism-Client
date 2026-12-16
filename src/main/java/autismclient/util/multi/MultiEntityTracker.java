@@ -98,12 +98,14 @@ final class MultiEntityTracker {
             old.yRot(), old.xRot(), old.headYRot(), old.onGround(), old.hookedId()));
     }
 
-    void moveRelative(int id, short xa, short ya, short za, boolean hasPosition,
+    void moveRelative(int id, net.minecraft.network.protocol.game.VecDelta delta, boolean hasPosition,
                       float yRot, float xRot, boolean hasRotation, boolean onGround) {
         byId.computeIfPresent(id, (ignored, old) -> {
             Vec3 pos = old.position();
-            if (hasPosition) {
-                pos = pos.add(xa * RELATIVE_SCALE, ya * RELATIVE_SCALE, za * RELATIVE_SCALE);
+            if (hasPosition && delta != null) {
+                net.minecraft.network.protocol.game.VecDeltaCodec codec = new net.minecraft.network.protocol.game.VecDeltaCodec();
+                codec.setBase(pos);
+                pos = delta.decode(codec).endPosition();
             }
             return copy(old, pos, old.movement(), hasRotation ? yRot : old.yRot(),
                 hasRotation ? xRot : old.xRot(), old.headYRot(), onGround, old.hookedId());

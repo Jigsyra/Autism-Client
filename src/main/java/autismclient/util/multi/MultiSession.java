@@ -1665,7 +1665,7 @@ public final class MultiSession implements MultiMacroHost {
                 add.getYRot(), add.getXRot(), add.getYHeadRot(), false, ownerId, position.position());
         } else if (packet instanceof ClientboundMoveEntityPacket move) {
             int id = ((AutismMoveEntityPacketAccessor) move).autism$getEntityId();
-            entities.moveRelative(id, move.getXa(), move.getYa(), move.getZa(), move.hasPosition(),
+            entities.moveRelative(id, move.getPositionDelta(), move.hasPosition(),
                 move.getYRot(), move.getXRot(), move.hasRotation(), move.isOnGround());
         } else if (packet instanceof ClientboundMoveMinecartPacket minecart && !minecart.lerpSteps().isEmpty()) {
 

@@ -1798,7 +1798,7 @@ public final class BuiltinModules {
             int bottom = MC.level.getMinY();
             while (pos.getY() > bottom) {
                 net.minecraft.world.level.block.state.BlockState state = MC.level.getBlockState(pos);
-                if (state.blocksMotion()) break;
+                if (!state.getCollisionShape(MC.level, pos).isEmpty()) break;
                 if (state.getFluidState().is(net.minecraft.tags.FluidTags.WATER)) return true;
                 pos.move(Direction.DOWN);
             }
@@ -5916,11 +5916,9 @@ public final class BuiltinModules {
         @SuppressWarnings("unchecked")
         private <T> T explicitComponent(ItemStack stack, net.minecraft.core.component.DataComponentType<T> type) {
             if (stack == null || stack.isEmpty() || type == null) return null;
-            for (Map.Entry<net.minecraft.core.component.DataComponentType<?>, Optional<?>> entry
-                : stack.getComponentsPatch().entrySet()) {
-                if (entry.getKey() == type) return (T) entry.getValue().orElse(null);
-            }
-            return null;
+            net.minecraft.core.component.DataComponentPatch.SplitResult split = stack.getComponentsPatch().split();
+            if (split.removed().contains(type)) return null;
+            return (T) split.added().get(type);
         }
 
         private String editorEnchantments(ItemStack stack) {

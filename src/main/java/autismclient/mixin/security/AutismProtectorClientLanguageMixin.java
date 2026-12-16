@@ -8,11 +8,9 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.fabricmc.fabric.impl.resource.pack.ModNioPackResources;
 import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.locale.Language;
-import net.minecraft.server.packs.CompositePackResources;
 import net.minecraft.server.packs.FilePackResources;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PathPackResources;
-import net.minecraft.server.packs.VanillaPackResources;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.spongepowered.asm.mixin.Mixin;
@@ -40,11 +38,11 @@ public class AutismProtectorClientLanguageMixin {
     private static void autism$trackTranslations(InputStream stream, BiConsumer<String, String> output,
                                                  Operation<Void> original, @Local Resource resource) {
         PackResources source = resource.source();
-        if (source instanceof VanillaPackResources) {
+        if ("vanilla".equals(source.packId())) {
             original.call(stream, trackingOutput(output, (key, value) -> AutismProtectorTracker.addVanillaTranslation(key)));
             return;
         }
-        if (source instanceof FilePackResources || source instanceof CompositePackResources) {
+        if (source instanceof FilePackResources) {
             original.call(stream, trackingOutput(output, AutismProtectorTracker::addServerTranslation));
             return;
         }

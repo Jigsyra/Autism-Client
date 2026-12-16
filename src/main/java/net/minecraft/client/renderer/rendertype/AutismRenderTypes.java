@@ -106,7 +106,6 @@ public final class AutismRenderTypes {
         "autism_tracer_esp_lines",
         RenderSetup.builder(TRACER_ESP_LINES_PIPELINE)
             .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-            .setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
             .createRenderSetup()
     );
 
