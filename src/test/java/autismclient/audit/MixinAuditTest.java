@@ -73,6 +73,30 @@ class MixinAuditTest {
                 failures.add("AUDIT-FAIL target=" + entry.getKey() + " :: " + detail.replace('\n', ' '));
             }
         }
+        String[][] dump = {
+            {"net.minecraft.client.renderer.GameRenderer","render|extract|update"},
+            {"net.minecraft.client.renderer.LevelRenderer","render|extract"},
+            {"net.minecraft.client.renderer.SubmitNodeCollection","submitModel"},
+            {"net.minecraft.client.renderer.entity.EntityRenderer","shouldRender|getNameTag|affectedByCulling"},
+            {"net.minecraft.client.gui.screens.inventory.AbstractContainerScreen","slotClicked"},
+            {"net.minecraft.client.Camera","update|extract|alignWithEntity"},
+            {"net.minecraft.client.renderer.Panorama","."},
+            {"net.minecraft.client.player.LocalPlayer","tick|pick|getViewVector|Yaw|Rot"},
+            {"net.minecraft.client.renderer.extract.LevelExtractor","extractVisible|isEntityVisible|shouldRender"},
+            {"net.minecraft.world.level.block.BedBlock","fall|Fall"},
+            {"net.minecraft.world.level.block.Block","fall|Fall"},
+            {"net.fabricmc.fabric.impl.client.keymapping.KeyMappingRegistryImpl","."},
+            {"net.minecraft.client.renderer.entity.state.EntityRenderState","."},
+            {"net.minecraft.client.gui.components.PanoramaRenderer","."},
+        };
+        for (String[] d : dump) {
+            try {
+                Class<?> c = Class.forName(d[0], false, loader);
+                for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                    if (m.getName().matches(".*(" + d[1] + ").*")) System.out.println("AUDIT-SIG " + d[0] + " " + m);
+                }
+            } catch (Throwable t) { System.out.println("AUDIT-SIG-ERR " + d[0] + " " + t); }
+        }
         failures.forEach(System.out::println);
         System.out.println("AUDIT-SUMMARY targets=" + targetToMixins.size() + " failed=" + failures.size());
         assertTrue(failures.isEmpty(), failures.size() + " mixin targets failed");
