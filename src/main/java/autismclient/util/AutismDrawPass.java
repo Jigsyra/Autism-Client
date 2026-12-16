@@ -18,7 +18,7 @@ public final class AutismDrawPass {
     public static void draw(RenderType type, StagedVertexBuffer.ExecuteInfo info) {
         // prepare() captures the current model-view state, so callers set it up before calling this.
         PreparedRenderType prepared = type.prepare();
-        RenderTarget target = Minecraft.getInstance().mainRenderTarget();
+        RenderTarget target = Minecraft.getInstance().gameRenderer.mainRenderTarget();
         try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
             () -> "AUTISM draw", target.getColorTextureView(), Optional.empty(),
             target.getDepthTextureView(), OptionalDouble.empty())) {
