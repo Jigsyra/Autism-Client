@@ -1829,12 +1829,12 @@ public final class MultiPanel {
 
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
 
-        if (keyCode == GLFW.GLFW_KEY_C && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0
+        if (keyCode == InputConstants.KEY_C && (modifiers & InputConstants.MOD_CONTROL) != 0
             && chatSel.hasSelection() && !chatInput.isFocused()) {
             copyChatSelection();
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             if (chatSel.hasSelection()) { chatSel.clear(); return true; }
             if (CompactDropdown.closeOpenMenu(frameDropdowns)) return true;
             if (quickEdit >= 0) { closeQuickEditor(); return true; }
@@ -1843,9 +1843,9 @@ public final class MultiPanel {
 
             if (chatInput.isFocused() && !chatSuggests.isEmpty()) { clearChatSuggests(); return true; }
         }
-        if (chatInput.isFocused() && keyCode == GLFW.GLFW_KEY_TAB) {
+        if (chatInput.isFocused() && keyCode == InputConstants.KEY_TAB) {
 
-            applyChatTab((modifiers & GLFW.GLFW_MOD_SHIFT) != 0);
+            applyChatTab((modifiers & InputConstants.MOD_SHIFT) != 0);
             return true;
         }
         DirectRenderContext ctx = ctx(null, lastMx, lastMy);
@@ -2398,15 +2398,15 @@ public final class MultiPanel {
     private boolean ctrlDown() {
         if (mc == null || mc.getWindow() == null) return false;
         long window = mc.getWindow().handle();
-        return GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS
-            || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
+        return GLFW.glfwGetKey(window, InputConstants.KEY_LCONTROL) == InputConstants.PRESS
+            || GLFW.glfwGetKey(window, InputConstants.KEY_RCONTROL) == InputConstants.PRESS;
     }
 
     private boolean shiftDown() {
         if (mc == null || mc.getWindow() == null) return false;
         long window = mc.getWindow().handle();
-        return GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
-            || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+        return GLFW.glfwGetKey(window, InputConstants.KEY_LSHIFT) == InputConstants.PRESS
+            || GLFW.glfwGetKey(window, InputConstants.KEY_RSHIFT) == InputConstants.PRESS;
     }
 
     private record Hotspot(int x, int y, int w, int h, Runnable action) {

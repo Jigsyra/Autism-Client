@@ -55,8 +55,8 @@ public class KeyArgumentType implements ArgumentType<Integer> {
 
         if (upper.length() == 1) {
             char c = upper.charAt(0);
-            if (c >= 'A' && c <= 'Z') return GLFW.GLFW_KEY_A + (c - 'A');
-            if (c >= '0' && c <= '9') return GLFW.GLFW_KEY_0 + (c - '0');
+            if (c >= 'A' && c <= 'Z') return InputConstants.KEY_A + (c - 'A');
+            if (c >= '0' && c <= '9') return InputConstants.KEY_0 + (c - '0');
         }
         throw UNKNOWN.create();
     }

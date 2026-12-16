@@ -1,5 +1,6 @@
 package autismclient.mixin;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.AutismLoadingOverlay;
 import autismclient.gui.macro.editor.ActionEditorOverlay;
 import autismclient.modules.AutismBlinkManager;
@@ -180,7 +181,7 @@ public class AutismMinecraftClientMixin {
         long handle = client.getWindow().handle();
         for (java.util.Map.Entry<Integer, String> entry : binds.entrySet()) {
             int key = entry.getKey();
-            boolean down = GLFW.glfwGetKey(handle, key) == GLFW.GLFW_PRESS;
+            boolean down = GLFW.glfwGetKey(handle, key) == InputConstants.PRESS;
             boolean wasDown = autism$commandBindWasDown.getOrDefault(key, false);
             autism$commandBindWasDown.put(key, down);
             if (down && !wasDown) {
@@ -378,7 +379,7 @@ public class AutismMinecraftClientMixin {
             autismclient.util.multi.MultiPilot.drainKeybinds(client);
         }
 
-        boolean escapeDown = GLFW.glfwGetKey(client.getWindow().handle(), GLFW.GLFW_KEY_ESCAPE) == GLFW.GLFW_PRESS;
+        boolean escapeDown = GLFW.glfwGetKey(client.getWindow().handle(), InputConstants.KEY_ESCAPE) == InputConstants.PRESS;
         boolean justPressed = escapeDown && !autism$escapeWasDown;
         autism$escapeWasDown = escapeDown;
         boolean inventoryDown = client.options != null && client.options.keyInventory.isDown();

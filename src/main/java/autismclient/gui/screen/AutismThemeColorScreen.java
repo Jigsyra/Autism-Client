@@ -21,7 +21,7 @@ import autismclient.util.AutismUiScale;
 import com.mojang.blaze3d.GpuFormat;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
@@ -31,7 +31,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -384,7 +383,7 @@ public class AutismThemeColorScreen extends Screen {
     public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
         int mx = AutismUiScale.toVirtualInt(event.x());
         int my = AutismUiScale.toVirtualInt(event.y());
-        if (event.button() != GLFW.GLFW_MOUSE_BUTTON_LEFT) return true;
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return true;
 
         if (picker.mouseClicked(mx, my, event.button())) return true;
 
@@ -418,7 +417,7 @@ public class AutismThemeColorScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent input) {
         if (picker.keyPressed(input)) return true;
-        if (input.key() == GLFW.GLFW_KEY_ESCAPE) {
+        if (input.key() == InputConstants.KEY_ESCAPE) {
             onClose();
             return true;
         }
@@ -659,8 +658,8 @@ public class AutismThemeColorScreen extends Screen {
         boolean keyPressed(KeyEvent input) {
             if (hexInput == null || !hexInput.isFocused()) return false;
             int key = input.key();
-            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER || key == org.lwjgl.glfw.GLFW.GLFW_KEY_KP_ENTER
-                || key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+            if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER
+                || key == InputConstants.KEY_ESCAPE) {
                 hexInput.setFocused(false); syncHex();
                 return true;
             }

@@ -1,5 +1,6 @@
 package autismclient.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.vanillaui.assets.UiAssets;
 import autismclient.gui.vanillaui.components.CompactListRenderer;
 import autismclient.gui.vanillaui.components.CompactListViewport;
@@ -16,7 +17,6 @@ import autismclient.gui.vanillaui.direct.DirectViewport;
 import autismclient.modules.AutismModule;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -555,7 +555,7 @@ public class AutismCustomFilterPresetOverlay extends AutismOverlayBase {
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (!visible) return false;
 
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             if (nameField.isFocused()) {
                 clearFocus();
                 return true;
@@ -564,7 +564,7 @@ public class AutismCustomFilterPresetOverlay extends AutismOverlayBase {
             return true;
         }
 
-        if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
+        if (keyCode == InputConstants.KEY_RETURN || keyCode == InputConstants.KEY_NUMPADENTER) {
             if (nameField.isFocused() && canSaveNamed()) {
                 saveNamedPreset();
                 return true;

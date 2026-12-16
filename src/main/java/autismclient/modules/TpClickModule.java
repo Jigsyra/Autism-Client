@@ -1,5 +1,6 @@
 package autismclient.modules;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.api.module.BoolSetting;
 import autismclient.api.module.IntSetting;
 import autismclient.api.module.KeybindSetting;
@@ -11,7 +12,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.glfw.GLFW;
 
 public final class TpClickModule extends Module {
     private static final int COLOR_VALID = 0xFF46D160;
@@ -35,7 +35,7 @@ public final class TpClickModule extends Module {
 
         add(new IntSetting("reach", "Reach", 50, 10, 250, 5)
             .description("Maximum click teleport distance.").build());
-        add(new KeybindSetting("click-key", "Click Key", AutismBindUtil.encodeMouseButton(GLFW.GLFW_MOUSE_BUTTON_RIGHT))
+        add(new KeybindSetting("click-key", "Click Key", AutismBindUtil.encodeMouseButton(InputConstants.MOUSE_BUTTON_RIGHT))
             .description("Button that teleports you.").build());
         add(new BoolSetting("block-movement", "Block Movement", true)
             .description("Freeze movement keys while teleporting.").build());
@@ -183,14 +183,14 @@ public final class TpClickModule extends Module {
         try {
             return Integer.parseInt(value("click-key"));
         } catch (NumberFormatException ignored) {
-            return AutismBindUtil.encodeMouseButton(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+            return AutismBindUtil.encodeMouseButton(InputConstants.MOUSE_BUTTON_RIGHT);
         }
     }
 
     @Override
     public boolean shouldCancelUse(HitResult hitResult, InteractionHand hand) {
         if (MC != null && MC.options != null && MC.options.keyShift.isDown()) return false;
-        return bindCode() == AutismBindUtil.encodeMouseButton(GLFW.GLFW_MOUSE_BUTTON_RIGHT) && targetValid;
+        return bindCode() == AutismBindUtil.encodeMouseButton(InputConstants.MOUSE_BUTTON_RIGHT) && targetValid;
     }
 
     public AABB highlightBox() {

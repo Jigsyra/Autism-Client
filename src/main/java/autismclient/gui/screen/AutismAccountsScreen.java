@@ -1348,7 +1348,7 @@ public class AutismAccountsScreen extends AutismScreen {
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
         if (activePopup != POPUP_NONE) {
-            if (event.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+            if (event.key() == InputConstants.KEY_ESCAPE) {
                 closePopup();
                 return true;
             }

@@ -27,7 +27,6 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -316,13 +315,13 @@ public class AutismWaypointsScreen extends AutismScreen {
     @Override
     public boolean keyPressed(KeyEvent input) {
         ensureFields();
-        if (input.key() == GLFW.GLFW_KEY_ESCAPE) {
+        if (input.key() == InputConstants.KEY_ESCAPE) {
             if (focusedName != null) cancelRename();
             else if (pickerTarget != null) closePicker();
             else onClose();
             return true;
         }
-        if (input.key() == GLFW.GLFW_KEY_ENTER || input.key() == GLFW.GLFW_KEY_KP_ENTER) {
+        if (input.key() == InputConstants.KEY_RETURN || input.key() == InputConstants.KEY_NUMPADENTER) {
             if (focusedName != null) commitRename();
             else if (entryField.isFocused()) addEntry();
             return true;

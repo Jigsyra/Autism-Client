@@ -45,7 +45,7 @@ public abstract class AutismKeyMappingMixin implements AutismKeyMappingBridge {
         Window window = mc.getWindow();
         int code = key.getValue();
         if (key.getType() == InputConstants.Type.MOUSE) {
-            return GLFW.glfwGetMouseButton(window.handle(), code) == GLFW.GLFW_PRESS;
+            return GLFW.glfwGetMouseButton(window.handle(), code) == InputConstants.PRESS;
         }
         return InputConstants.isKeyDown(window, code);
     }
@@ -62,13 +62,13 @@ public abstract class AutismKeyMappingMixin implements AutismKeyMappingBridge {
         Minecraft mc = Minecraft.getInstance();
         if (mc == null || mc.getWindow() == null || mc.keyboardHandler == null || mc.mouseHandler == null) return;
         Window window = mc.getWindow();
-        int action = pressed ? GLFW.GLFW_PRESS : GLFW.GLFW_RELEASE;
+        int action = pressed ? InputConstants.PRESS : InputConstants.RELEASE;
         switch (key.getType()) {
             case KEYSYM -> ((AutismKeyboardHandlerAccessor) mc.keyboardHandler).autism$invokeKeyPress(
                 window.handle(), action, new KeyEvent(key.getValue(), 0, 0)
             );
             case SCANCODE -> ((AutismKeyboardHandlerAccessor) mc.keyboardHandler).autism$invokeKeyPress(
-                window.handle(), action, new KeyEvent(GLFW.GLFW_KEY_UNKNOWN, key.getValue(), 0)
+                window.handle(), action, new KeyEvent(InputConstants.KEY_UNKNOWN, key.getValue(), 0)
             );
             case MOUSE -> ((AutismMouseHandlerAccessor) mc.mouseHandler).autism$invokeOnButton(
                 window.handle(), new MouseButtonInfo(key.getValue(), 0), action

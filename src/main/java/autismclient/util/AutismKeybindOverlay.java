@@ -1,5 +1,6 @@
 package autismclient.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.vanillaui.direct.DirectUiLabel;
 import autismclient.gui.vanillaui.direct.DirectUiNode;
 import autismclient.gui.vanillaui.direct.DirectUiButton;
@@ -330,7 +331,7 @@ public class AutismKeybindOverlay extends AutismOverlayBase {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (!visible || collapsed) return false;
-        if (prefixDropdown != null && prefixDropdown.isOpen() && keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+        if (prefixDropdown != null && prefixDropdown.isOpen() && keyCode == InputConstants.KEY_ESCAPE) {
             prefixDropdown.close();
             prefixDropdown = null;
             return true;

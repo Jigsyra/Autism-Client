@@ -12,7 +12,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 public class AutismOverlayHostScreen extends Screen {
 
@@ -166,7 +165,7 @@ public class AutismOverlayHostScreen extends Screen {
         boolean inventoryKey = minecraft != null && minecraft.options != null
             && minecraft.options.keyInventory != null
             && minecraft.options.keyInventory.matches(input);
-        boolean closeKey = input.key() == GLFW.GLFW_KEY_ESCAPE || inventoryKey;
+        boolean closeKey = input.key() == InputConstants.KEY_ESCAPE || inventoryKey;
 
         if (closeKey && minecraft != null && !AutismOverlayManager.get().isAnyTextFieldFocused()) {
             goBack();

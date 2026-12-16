@@ -1,5 +1,6 @@
 package autismclient.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.vanillaui.UiBounds;
 import autismclient.gui.vanillaui.UiRenderer;
 import autismclient.gui.vanillaui.UiScissorStack;
@@ -10,7 +11,6 @@ import autismclient.gui.vanillaui.direct.DirectRenderContext;
 import autismclient.gui.vanillaui.direct.DirectViewport;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -192,7 +192,7 @@ public final class AutismSharePickerOverlay extends AutismOverlayBase {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (!visible) return false;
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE && !search.isFocused()) { setVisible(false); return true; }
+        if (keyCode == InputConstants.KEY_ESCAPE && !search.isFocused()) { setVisible(false); return true; }
         return search.keyPressed(ctx(null, 0, 0, 0f), keyCode, scanCode, modifiers);
     }
 

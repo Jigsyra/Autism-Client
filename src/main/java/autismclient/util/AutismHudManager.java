@@ -1429,7 +1429,7 @@ public final class AutismHudManager {
             this.texture = com.mojang.blaze3d.systems.RenderSystem.getDevice().createTexture("spotify_art",
                 5, com.mojang.blaze3d.GpuFormat.RGBA8_UNORM, top.getWidth(), top.getHeight(), 1, levels.length);
             this.sampler = com.mojang.blaze3d.systems.RenderSystem.getSamplerCache()
-                .getClampToEdge(com.mojang.blaze3d.textures.FilterMode.LINEAR, true);
+                .getClampToEdge(com.mojang.renderpearl.api.textures.FilterMode.LINEAR, true);
             this.textureView = com.mojang.blaze3d.systems.RenderSystem.getDevice().createTextureView(this.texture);
             uploadChain();
         }

@@ -1,5 +1,6 @@
 package autismclient.gui.macro.editor;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.vanillaui.UiBounds;
 import autismclient.gui.vanillaui.components.OverlayTopBar;
 import autismclient.gui.vanillaui.direct.DirectUiInsets;
@@ -25,7 +26,6 @@ import autismclient.util.AutismWindowLayout;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -306,7 +306,7 @@ public final class RaceStepSelectorOverlay extends AutismOverlayBase {
 
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (!visible) return false;
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             close();
             return true;
         }

@@ -1,5 +1,6 @@
 package autismclient.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.screen.AutismOverlayHostScreen;
 import autismclient.modules.Module;
 import autismclient.modules.ModuleRegistry;
@@ -279,10 +280,10 @@ public final class AutismBlockNbtCapture {
     private static boolean modifiersDown(Minecraft mc) {
         if (mc == null || mc.getWindow() == null) return false;
         long window = mc.getWindow().handle();
-        boolean control = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS
-            || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
-        boolean shift = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
-            || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+        boolean control = GLFW.glfwGetKey(window, InputConstants.KEY_LCONTROL) == InputConstants.PRESS
+            || GLFW.glfwGetKey(window, InputConstants.KEY_RCONTROL) == InputConstants.PRESS;
+        boolean shift = GLFW.glfwGetKey(window, InputConstants.KEY_LSHIFT) == InputConstants.PRESS
+            || GLFW.glfwGetKey(window, InputConstants.KEY_RSHIFT) == InputConstants.PRESS;
         return shortcutDown(control, shift);
     }
 

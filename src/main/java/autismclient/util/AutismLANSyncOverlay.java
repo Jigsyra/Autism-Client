@@ -1,5 +1,6 @@
 package autismclient.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.vanillaui.assets.UiAssets;
 import autismclient.gui.vanillaui.components.CompactControlGlyphs;
 import autismclient.gui.vanillaui.direct.DirectLayout;
@@ -1769,7 +1770,7 @@ public class AutismLANSyncOverlay extends AutismOverlayBase {
     public boolean keyPressed(int key, int scancode, int modifiers) {
         if (!visible || collapsed) return false;
         if (lanChatField != null && lanChatField.isFocused()) {
-            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+            if (key == InputConstants.KEY_ESCAPE) {
                 lanChatField.setFocused(false);
                 return true;
             }

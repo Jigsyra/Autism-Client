@@ -27,7 +27,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.PointerBuffer;
-import org.lwjgl.glfw.GLFW;
 import org.lwjgl.system.MemoryUtil;
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
@@ -682,7 +681,7 @@ public class AutismProxiesScreen extends AutismScreen {
 
     @Override
     public boolean keyPressed(KeyEvent input) {
-        if (importChooserOpen && input.key() == GLFW.GLFW_KEY_ESCAPE) {
+        if (importChooserOpen && input.key() == InputConstants.KEY_ESCAPE) {
             importChooserOpen = false;
             return true;
         }

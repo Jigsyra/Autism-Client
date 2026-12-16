@@ -1,5 +1,6 @@
 package autismclient.mixin;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.modules.FreeLookModule;
 import autismclient.modules.ModuleRegistry;
 import autismclient.util.AutismCpsTracker;
@@ -58,7 +59,7 @@ public abstract class AutismMouseHandlerMixin {
 
     @Inject(method = "onButton", at = @At("HEAD"))
     private void autism$trackCps(long window, net.minecraft.client.input.MouseButtonInfo button, int action, CallbackInfo ci) {
-        if (action != org.lwjgl.glfw.GLFW.GLFW_PRESS || button == null) return;
+        if (action != InputConstants.PRESS || button == null) return;
         if (minecraft == null || minecraft.gui.screen() != null) return;
         int b = button.button();
         if (b == 0) AutismCpsTracker.recordLeft();

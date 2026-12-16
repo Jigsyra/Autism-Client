@@ -1,5 +1,6 @@
 package autismclient.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.multi.MultiMenuInput;
 import autismclient.gui.multi.MultiMenuRenderer;
 import autismclient.gui.vanillaui.UiBounds;
@@ -561,9 +562,9 @@ public final class AutismMultiGuiOverlay extends AutismOverlayBase {
 
         if (AutismOverlayManager.get().isAnyTextFieldFocused()) return false;
 
-        if (!collapsed && keyCode == GLFW.GLFW_KEY_Q && hoveredHandler >= 0
+        if (!collapsed && keyCode == InputConstants.KEY_Q && hoveredHandler >= 0
             && view != null && view.interactive()) {
-            boolean wholeStack = (modifiers & GLFW.GLFW_MOD_CONTROL) != 0 || ctrlDown();
+            boolean wholeStack = (modifiers & InputConstants.MOD_CONTROL) != 0 || ctrlDown();
             MultiClientCommands.ClickSpec spec = MultiClientCommands.dropSpec(wholeStack);
             if (shared) handleFanout(MultiManager.get().clickBotSlots(sharedIds(), hoveredHandler, spec));
             else handleClickResult(MultiManager.get().clickBotSlot(accountId, hoveredHandler, spec));
@@ -571,8 +572,8 @@ public final class AutismMultiGuiOverlay extends AutismOverlayBase {
         }
 
         if (!collapsed && hoveredHotbar >= 0 && view != null && view.interactive()
-            && (keyCode == GLFW.GLFW_KEY_U || keyCode == GLFW.GLFW_KEY_I)) {
-            boolean use = keyCode == GLFW.GLFW_KEY_I;
+            && (keyCode == InputConstants.KEY_U || keyCode == InputConstants.KEY_I)) {
+            boolean use = keyCode == InputConstants.KEY_I;
             if (shared) {
                 handleFanout(use ? MultiManager.get().useBotHotbars(sharedIds(), hoveredHotbar)
                     : MultiManager.get().selectBotHotbars(sharedIds(), hoveredHotbar));
@@ -716,15 +717,15 @@ public final class AutismMultiGuiOverlay extends AutismOverlayBase {
     private boolean ctrlDown() {
         if (mc == null || mc.getWindow() == null) return false;
         long window = mc.getWindow().handle();
-        return GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS
-            || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
+        return GLFW.glfwGetKey(window, InputConstants.KEY_LCONTROL) == InputConstants.PRESS
+            || GLFW.glfwGetKey(window, InputConstants.KEY_RCONTROL) == InputConstants.PRESS;
     }
 
     private boolean shiftDown() {
         if (mc == null || mc.getWindow() == null) return false;
         long window = mc.getWindow().handle();
-        return GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
-            || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+        return GLFW.glfwGetKey(window, InputConstants.KEY_LSHIFT) == InputConstants.PRESS
+            || GLFW.glfwGetKey(window, InputConstants.KEY_RSHIFT) == InputConstants.PRESS;
     }
 
     private int text() { return AutismTheme.recolor(TEXT, AutismTheme.Channel.TEXT); }

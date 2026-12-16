@@ -1,5 +1,6 @@
 package autismclient.gui.profiles;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.vanillaui.UiBounds;
 import autismclient.gui.vanillaui.UiRenderer;
 import autismclient.gui.vanillaui.UiScissorStack;
@@ -21,7 +22,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -444,7 +444,7 @@ public final class ProfilesPanel {
     }
 
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             if (showPrompt) { showPrompt = false; pendingLoad = null; return true; }
             if (nameMode != NameMode.NONE) { closeName(); return true; }
         }

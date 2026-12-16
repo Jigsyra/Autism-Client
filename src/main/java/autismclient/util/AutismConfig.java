@@ -1,5 +1,6 @@
 package autismclient.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.AutismClientAddon;
 import autismclient.modules.PackHideState;
 import autismclient.security.AutismProtector;
@@ -127,8 +128,8 @@ public final class AutismConfig implements Cloneable {
     public int hudEdgePadding = 4;
     public boolean hudEditorGrid = true;
 
-    public int keybindLoadGui = org.lwjgl.glfw.GLFW.GLFW_KEY_V;
-    public int keybindModuleMenu = org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT;
+    public int keybindLoadGui = InputConstants.KEY_V;
+    public int keybindModuleMenu = InputConstants.KEY_RSHIFT;
     public int keybindFlushQueue = -1;
     public int keybindClearQueue = -1;
     public int keybindToggleLogger = -1;
