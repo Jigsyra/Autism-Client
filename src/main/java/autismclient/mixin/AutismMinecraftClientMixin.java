@@ -1,7 +1,6 @@
 package autismclient.mixin;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import autismclient.gui.AutismLoadingOverlay;
 import autismclient.gui.macro.editor.ActionEditorOverlay;
 import autismclient.modules.AutismBlinkManager;
 import autismclient.modules.AutismModule;
@@ -115,18 +114,6 @@ public class AutismMinecraftClientMixin {
         HitResult result = MultiPilot.authoritativePick(client, partialTicks, vanillaHit);
         client.hitResult = result;
         client.crosshairPickEntity = result instanceof EntityHitResult entityHit ? entityHit.getEntity() : null;
-    }
-
-    @Redirect(
-        method = "*",
-        at = @At(value = "NEW", target = "net/minecraft/client/gui/screens/LoadingOverlay")
-    )
-    private static LoadingOverlay autism$replaceLoadingOverlay(
-        Minecraft minecraft, ReloadInstance reload,
-        Consumer<Optional<Throwable>> onFinish, boolean fadeIn
-    ) {
-
-        return AutismLoadingOverlay.create(minecraft, reload, onFinish, fadeIn);
     }
 
     @Inject(method = "createTitle", at = @At("HEAD"), cancellable = true)
