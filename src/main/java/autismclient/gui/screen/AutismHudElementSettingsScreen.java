@@ -153,8 +153,8 @@ public class AutismHudElementSettingsScreen extends Screen {
 
     private void section(GuiGraphicsExtractor graphics, String label, int x, int y, int w) {
         CompactSurfaces.tintedRow(graphics, x, y + 3, w, 16, themed(0x44190C10));
-        CompactSurfaces.divider(graphics, x, y + 3, w, themed(0x668F1F24));
-        CompactSurfaces.divider(graphics, x, y + 18, w, themed(0x668F1F24));
+        CompactSurfaces.divider(graphics, x, y + 3, w, themed(0x66686868));
+        CompactSurfaces.divider(graphics, x, y + 18, w, themed(0x66686868));
         draw(graphics, label, x + 6, y + 7, muted(), w - 12);
     }
 
