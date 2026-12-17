@@ -199,10 +199,6 @@ public class AutismMinecraftClientMixin {
         if (!(client.gui.screen() instanceof TitleScreen)) return;
         if (PackHideState.isActive()) {
             client.gui.setScreen(new autismclient.gui.screen.AutismPanicTitleScreen());
-
-        } else if (!autismclient.util.AutismLiteVariant.enabled()
-                && autismclient.util.AutismMenuPrefs.customMainMenuEnabled()) {
-            client.gui.setScreen(new autismclient.gui.screen.AutismTitleScreen());
         }
     }
 
@@ -212,12 +208,8 @@ public class AutismMinecraftClientMixin {
         if (autismclient.util.AutismLiteVariant.enabled()) return;
         Minecraft client = (Minecraft) (Object) this;
 
-        if (PackHideState.isActive() && client.gui.screen() instanceof autismclient.gui.screen.AutismTitleScreen) {
-            client.gui.setScreen(new autismclient.gui.screen.AutismPanicTitleScreen());
-        } else if (!PackHideState.isActive()
-                && client.gui.screen() instanceof autismclient.gui.screen.AutismPanicTitleScreen
-                && autismclient.util.AutismMenuPrefs.customMainMenuEnabled()) {
-            client.gui.setScreen(new autismclient.gui.screen.AutismTitleScreen());
+        if (!PackHideState.isActive() && client.gui.screen() instanceof autismclient.gui.screen.AutismPanicTitleScreen) {
+            client.gui.setScreen(new TitleScreen());
         }
     }
 

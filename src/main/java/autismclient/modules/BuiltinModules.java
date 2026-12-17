@@ -323,11 +323,6 @@ public final class BuiltinModules {
             if (MC == null) return;
 
             autismclient.util.AutismWindowBranding.refresh(MC);
-
-            if (!autismclient.util.AutismLiteVariant.enabled()
-                    && MC.gui.screen() instanceof autismclient.gui.screen.AutismTitleScreen) {
-                MC.gui.setScreen(new autismclient.gui.screen.AutismTitleScreen());
-            }
         }
 
         @Override

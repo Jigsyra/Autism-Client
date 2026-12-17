@@ -2,13 +2,8 @@ package autismclient.mixin;
 
 import autismclient.gui.screen.AutismPauseScreen;
 import autismclient.gui.screen.AutismPanicTitleScreen;
-import autismclient.gui.screen.AutismTitleScreen;
-import autismclient.gui.screen.AutismWelcomeScreen;
 import autismclient.modules.PackHideState;
 import autismclient.gui.vanillaui.components.CompactTextInput;
-import autismclient.util.AutismConfig;
-import autismclient.util.AutismMenuPrefs;
-import autismclient.util.AutismWelcomeGate;
 import autismclient.util.macro.MacroExecutor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -47,21 +42,8 @@ public class AutismGuiSetScreenMixin {
 
         if (!(screen instanceof TitleScreen)) return;
 
-        if (!PackHideState.isActive() && AutismWelcomeGate.shouldShow(AutismConfig.getGlobal())) {
-            AutismWelcomeGate.markShown(AutismConfig.getGlobal());
-            autism$setScreen(new AutismWelcomeScreen());
-            ci.cancel();
-            return;
-        }
-
         if (PackHideState.isActive()) {
             autism$setScreen(new AutismPanicTitleScreen());
-            ci.cancel();
-            return;
-        }
-
-        if (!autismclient.util.AutismLiteVariant.enabled() && AutismMenuPrefs.customMainMenuEnabled()) {
-            autism$setScreen(new autismclient.gui.screen.AutismTitleScreen());
             ci.cancel();
         }
     }

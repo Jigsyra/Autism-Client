@@ -1,7 +1,6 @@
 package autismclient.mixin;
 
 import autismclient.gui.screen.AutismModuleScreen;
-import autismclient.gui.screen.AutismTitleScreen;
 import autismclient.util.macro.FpsLimitController;
 import com.mojang.blaze3d.platform.FramerateLimitTracker;
 import net.minecraft.client.Minecraft;
@@ -27,8 +26,7 @@ public abstract class AutismFramerateLimitTrackerMixin {
         if (minecraft == null) return;
 
         boolean ours = !autismclient.util.AutismLiteVariant.enabled()
-                && (minecraft.gui.screen() instanceof AutismTitleScreen
-                || minecraft.gui.screen() instanceof AutismModuleScreen screen && screen.isTitleSetup());
+                && (minecraft.gui.screen() instanceof AutismModuleScreen screen && screen.isTitleSetup());
         if (!ours) return;
 
         FramerateLimitTracker tracker = (FramerateLimitTracker) (Object) this;

@@ -138,7 +138,6 @@ public final class AutismConfig implements Cloneable {
 
     public boolean keybindInsideGui = false;
 
-    public boolean customMainMenu = true;
 
     public boolean infiniChat = true;
     public double overlayScale = 1.0;

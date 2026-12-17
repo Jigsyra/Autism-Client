@@ -151,7 +151,6 @@ public class AutismModMenuConfigScreen extends Screen {
         List<Row> out = new ArrayList<>();
 
         out.add(toggleRow("Open Inside GUI", () -> cfg.keybindInsideGui, v -> { cfg.keybindInsideGui = v; cfg.save(); }));
-        out.add(toggleRow("Custom Main Menu", () -> cfg.customMainMenu, v -> { cfg.customMainMenu = v; cfg.save(); }));
         out.add(toggleRow("Auto Probe Plugins", () -> cfg.autoProbePlugins, v -> { cfg.autoProbePlugins = v; cfg.save(); }));
         out.add(toggleRow("InfiniChat", () -> cfg.infiniChat, v -> { cfg.infiniChat = v; cfg.save(); }));
         out.add(toggleRow("Stop On Leave", () -> cfg.stopMacroOnLeave, v -> { cfg.stopMacroOnLeave = v; cfg.save(); }));

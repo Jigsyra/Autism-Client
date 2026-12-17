@@ -36,7 +36,6 @@ public class AutismKeybindOverlay extends AutismOverlayBase {
     private static final String WINDOW_TITLE = "Settings";
 
     private static final String INSIDE_GUI_TOOLTIP = "Fire keybinds while a container screen is open. Blocked in chat/sign/book editors and focused text fields.";
-    private static final String CUSTOM_MENU_TOOLTIP = "Use our custom main menu. Turn off for the normal vanilla/Fabric title screen (mods stay visible).";
     private static final int MIN_PANEL_WIDTH = 170;
     private static final int ROW_HEIGHT = 16;
     private static final int PAD = 3;
@@ -98,19 +97,6 @@ public class AutismKeybindOverlay extends AutismOverlayBase {
             () -> getConfig().keybindInsideGui,
             v -> getConfig().keybindInsideGui = v
         ));
-
-        if (!autismclient.util.AutismLiteVariant.enabled()) {
-            windowNode.content().add(new ToggleRowNode(
-                "Custom Menu",
-                CUSTOM_MENU_TOOLTIP,
-                () -> getConfig().customMainMenu,
-                v -> {
-                    AutismConfig config = getConfig();
-                    config.customMainMenu = v;
-                    config.save();
-                }
-            ));
-        }
 
         windowNode.content().add(new ScaleRowNode());
 
@@ -532,9 +518,8 @@ public class AutismKeybindOverlay extends AutismOverlayBase {
     private int computeLabelColumnWidth() {
         if (MC.font == null) return labelColumnFallbackWidth();
         if (cachedLabelColumnWidth > 0) return cachedLabelColumnWidth;
-        List<String> labels = new ArrayList<>(entries.size() + 3);
+        List<String> labels = new ArrayList<>(entries.size() + 2);
         labels.add("Inside GUI");
-        labels.add("Custom Menu");
         labels.add("Overlay Scale");
         labels.add("Auto Probe");
         labels.add("Command Prefix");
