@@ -71,7 +71,7 @@ public abstract class AutismCameraMixin {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void autism$disableSmartCull(CameraRenderState cameraState, float cameraEntityPartialTicks, CallbackInfo ci) {
+    private void autism$disableSmartCull(CameraRenderState cameraState, DeltaTracker deltaTracker, CallbackInfo ci) {
         if (ModuleRenderUtil.shouldBypassOcclusionCulling()) {
             cameraState.smartCull = false;
         }

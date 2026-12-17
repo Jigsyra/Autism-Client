@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class AutismNoRenderEntityRendererMixin {
 
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true, require = 0)
-    private void autism$hideEntity(Entity entity, Frustum frustum, double camX, double camY, double camZ,
+    private void autism$hideEntity(Entity entity, Frustum frustum, double camX, double camY, double camZ, float partialTicks,
                                    CallbackInfoReturnable<Boolean> cir) {
         if (entity == null) return;
         if (NoRenderState.noFallingBlocks() && entity instanceof FallingBlockEntity) {

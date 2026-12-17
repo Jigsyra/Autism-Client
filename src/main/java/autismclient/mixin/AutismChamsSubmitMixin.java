@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class AutismChamsSubmitMixin {
     @Inject(method = "submitModel", at = @At("HEAD"), cancellable = true, require = 0)
     private void autism$chamsModel(Model model, Object object, PoseStack pose, RenderType type, int light, int overlay,
-                                   int tint, TextureAtlasSprite sprite, int outlineColor,
-                                   ModelFeatureRenderer.CrumblingOverlay crumbling, CallbackInfo ci) {
+                                   int tint, net.minecraft.client.renderer.texture.UvMapping uvMapping, int outlineColor,
+                                   CallbackInfo ci) {
         if (!AutismChamsContext.active()) return;
 
         if (!AutismChamsContext.claimBody()) {
@@ -28,7 +28,7 @@ public abstract class AutismChamsSubmitMixin {
                 ci.cancel();
             } else {
                 AutismChamsRenderQueue.submitLayer(model, object, pose.last().copy(), type,
-                    light, overlay, tint, sprite);
+                    light, overlay, tint, null);
                 ci.cancel();
             }
             return;
@@ -39,7 +39,7 @@ public abstract class AutismChamsSubmitMixin {
         if (visible == null || occluded == null) return;
 
         AutismChamsRenderQueue.submitBody(model, object, pose.last().copy(), visible, occluded,
-            AutismChams.FULLBRIGHT, overlay, AutismChamsContext.visible(), AutismChamsContext.occluded(), sprite);
+            AutismChams.FULLBRIGHT, overlay, AutismChamsContext.visible(), AutismChamsContext.occluded(), null);
         ci.cancel();
     }
 }

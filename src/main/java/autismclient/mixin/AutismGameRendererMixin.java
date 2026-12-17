@@ -23,13 +23,13 @@ public abstract class AutismGameRendererMixin {
     }
 
     @Inject(method = "renderLevel", at = @At("HEAD"), cancellable = true)
-    private void autism$onRenderLevel(DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void autism$onRenderLevel(CallbackInfo ci) {
         if (Minecraft.getInstance().player == null) {
             ci.cancel();
             return;
         }
         if (!autismclient.util.AutismRuntimeActivity.has(autismclient.util.AutismRuntimeActivity.LEVEL_RENDER)) return;
-        ModuleRegistry.onRenderLevel(deltaTracker.getGameTimeDeltaPartialTick(false));
+        ModuleRegistry.onRenderLevel(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
     }
 
 }

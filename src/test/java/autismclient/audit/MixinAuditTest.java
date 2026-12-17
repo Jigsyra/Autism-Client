@@ -97,6 +97,26 @@ class MixinAuditTest {
                 }
             } catch (Throwable t) { System.out.println("AUDIT-SIG-ERR " + d[0] + " " + t); }
         }
+        for (String cn : new String[]{"net.minecraft.client.renderer.state.level.CameraRenderState","net.minecraft.client.renderer.LevelRenderer"}) {
+            try {
+                for (java.lang.reflect.Field f : Class.forName(cn, false, loader).getDeclaredFields()) System.out.println("AUDIT-FLD " + cn + " " + f);
+            } catch (Throwable t) { System.out.println("AUDIT-FLD-ERR " + t); }
+        }
+        for (String cn : new String[]{"net.minecraft.client.renderer.Panorama","net.minecraft.client.player.LocalPlayer","net.minecraft.client.player.AbstractClientPlayer","net.minecraft.client.player.ClientInput"}) {
+            try (InputStream in = loader.getResourceAsStream(cn.replace('.', '/') + ".class")) {
+                if (in == null) continue;
+                org.objectweb.asm.tree.ClassNode node = new org.objectweb.asm.tree.ClassNode();
+                new org.objectweb.asm.ClassReader(in).accept(node, 0);
+                for (org.objectweb.asm.tree.MethodNode mn : node.methods) {
+                    for (org.objectweb.asm.tree.AbstractInsnNode in2 : mn.instructions) {
+                        if (in2 instanceof org.objectweb.asm.tree.MethodInsnNode mi
+                            && (cn.endsWith("Panorama") ? mi.name.equals("blit") : (mi.name.equals("getYRot") || mi.name.equals("getXRot") || mi.name.equals("getViewVector")))) {
+                            System.out.println("AUDIT-INV " + cn + "." + mn.name + mn.desc + " -> " + mi.owner + "." + mi.name + mi.desc);
+                        }
+                    }
+                }
+            } catch (Throwable t) { System.out.println("AUDIT-INV-ERR " + t); }
+        }
         failures.forEach(System.out::println);
         System.out.println("AUDIT-SUMMARY targets=" + targetToMixins.size() + " failed=" + failures.size());
         assertTrue(failures.isEmpty(), failures.size() + " mixin targets failed");

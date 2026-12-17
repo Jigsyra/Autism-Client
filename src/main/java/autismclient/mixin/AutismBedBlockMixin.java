@@ -11,10 +11,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(BedBlock.class)
+@Mixin(net.minecraft.world.level.block.Block.class)
 public class AutismBedBlockMixin {
     @Inject(method = "fallOn", at = @At("HEAD"), cancellable = true)
     private void autism$noFallAntiBounce(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance, CallbackInfo ci) {
+        if (!((Object) this instanceof BedBlock)) return;
         if (ModuleMovementUtil.shouldCancelNoFallBounce(entity)) ci.cancel();
     }
 }

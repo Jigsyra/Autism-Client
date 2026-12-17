@@ -20,25 +20,25 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 @Mixin(LevelRenderer.class)
 public class AutismLevelRendererTracerMixin {
     @Inject(
-        method = "render(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;Lnet/minecraft/client/DeltaTracker;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lorg/joml/Matrix4fc;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;Z)V",
+        method = "render(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lorg/joml/Vector4f;ZZ)V",
         at = @At("HEAD"))
     private void autism$beginDelayedOverlays(GraphicsResourceAllocator allocator,
-        DeltaTracker tickCounter, boolean renderBlockOutline,
-        CameraRenderState cameraState, Matrix4fc positionMatrix,
+        boolean renderBlockOutline,
+        CameraRenderState cameraState,
         GpuBufferSlice gpuBufferSlice, Vector4f vector4f,
-        boolean shouldRenderSky, CallbackInfo ci) {
+        boolean shouldRenderSky, boolean extra, CallbackInfo ci) {
 
         AutismChamsRenderQueue.clear();
     }
 
     @Inject(
-        method = "render(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;Lnet/minecraft/client/DeltaTracker;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lorg/joml/Matrix4fc;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Vector4f;Z)V",
+        method = "render(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lorg/joml/Vector4f;ZZ)V",
         at = @At("RETURN"))
     private void autism$drawTracers(GraphicsResourceAllocator allocator,
-        DeltaTracker tickCounter, boolean renderBlockOutline,
-        CameraRenderState cameraState, Matrix4fc positionMatrix,
+        boolean renderBlockOutline,
+        CameraRenderState cameraState,
         GpuBufferSlice gpuBufferSlice, Vector4f vector4f,
-        boolean shouldRenderSky, CallbackInfo ci) {
+        boolean shouldRenderSky, boolean extra, CallbackInfo ci) {
 
         boolean chams = AutismChamsRenderQueue.hasPending();
         boolean tracers = ModuleWorldRenderer.hasPendingTracers();
@@ -47,7 +47,7 @@ public class AutismLevelRendererTracerMixin {
         boolean skeleton = autismclient.util.AutismSkeletonRenderer.hasPending();
         if (!chams && !tracers && !esp && !waypoints && !skeleton) return;
         PoseStack matrixStack = new PoseStack();
-        matrixStack.mulPose(positionMatrix);
+        
         if (chams) AutismChamsRenderQueue.flush(matrixStack);
         if (tracers) ModuleWorldRenderer.flushTracers(matrixStack);
         if (esp) ModuleWorldRenderer.flushEsp(matrixStack);

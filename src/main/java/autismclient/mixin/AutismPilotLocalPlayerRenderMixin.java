@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class AutismPilotLocalPlayerRenderMixin {
     @Inject(method = "isEntityVisible", at = @At("HEAD"), cancellable = true)
     private void autism$useBotObservedEntityPosition(Entity entity, Frustum frustum,
-                                                     double cameraX, double cameraY, double cameraZ,
+                                                     double cameraX, double cameraY, double cameraZ, float partialTicks, long gameTime,
                                                      CallbackInfoReturnable<Boolean> cir) {
         Boolean visible = MultiPilot.isEntityVisibleFromTruth(entity, frustum, cameraX, cameraY, cameraZ);
         if (visible != null) cir.setReturnValue(visible);

@@ -662,7 +662,7 @@ public abstract class AutismHandledScreenMixin<T extends AbstractContainerMenu> 
         }
     }
 
-    @Inject(method = "slotClicked", at = @At("HEAD"), require = 0)
+    @Inject(method = "slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V", at = @At("HEAD"), require = 0)
     private void autism$captureCursorClickOriginBefore(Slot slot, int slotId, int button, ContainerInput actionType, CallbackInfo ci) {
         autism$cursorClickBeforeCarried = ItemStack.EMPTY;
         autism$cursorClickBeforeSlot = ItemStack.EMPTY;

@@ -13,7 +13,7 @@ import java.util.LinkedHashSet;
 @Mixin(targets = "net.fabricmc.fabric.impl.client.keymapping.KeyMappingRegistryImpl")
 public class AutismProtectorKeyMappingRegistryImplMixin {
     @Inject(method = "registerKeyMapping", at = @At("RETURN"))
-    private static void autism$trackModKeyMapping(KeyMapping keyMapping, CallbackInfoReturnable<KeyMapping> cir) {
+    private static void autism$trackModKeyMapping(KeyMapping keyMapping, net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext context, CallbackInfoReturnable<KeyMapping> cir) {
         LinkedHashSet<String> mods = AutismProtectorModResolver.modsFromStacktrace();
         if (!mods.isEmpty()) AutismProtectorTracker.addModKeybind(keyMapping.getName(), mods.getLast());
     }
