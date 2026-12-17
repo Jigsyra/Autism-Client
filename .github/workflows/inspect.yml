@@ -13,4 +13,4 @@ jobs:
         run: |
           jar=$(find ~/.gradle/caches/fabric-loom -name '*.jar' | xargs -I{} sh -c 'unzip -l {} 2>/dev/null | grep -q "net/minecraft/client/MouseHandler.class" && echo {}' | head -1)
           echo "JAR=$jar"
-          javap -p -c -cp "$jar" net.minecraft.client.MouseHandler | grep -n "onButton\|MouseButtonEvent\|xpos\|ypos\|getGuiScaled\|getScreenWidth\|getWidth" | head -60
+          javap -p -c -cp "$jar" net.minecraft.client.MouseHandler | sed -n "76,92p;160,222p;815,870p"
