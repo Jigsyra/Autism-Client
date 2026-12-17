@@ -28,20 +28,32 @@ public abstract class AutismTitleScreenSupportMixin extends Screen {
     private void autism$addSupportButtons(CallbackInfo ci) {
         if (PackHideState.isActive()) return;
 
-        autism$rightButton(Component.literal("Modules & Macros"), 4, b -> {
+        int y0 = autism$centerBottom() + 4;
+        autism$centerButton(Component.literal("Modules & Macros"), y0, b -> {
             if (!PackHideState.isHardLocked()) {
                 this.minecraft.gui.setScreen(new AutismModuleScreen(this, AutismModuleScreen.Mode.TITLE_SETUP));
             }
         });
-        autism$rightButton(Component.literal("Matchmaking"), 28, b -> autism$openMenuOverlay(true));
-        autism$rightButton(Component.literal("Profiles"), 52, b -> autism$openMenuOverlay(false));
+        autism$centerButton(Component.literal("Matchmaking"), y0 + 24, b -> autism$openMenuOverlay(true));
+        autism$centerButton(Component.literal("Profiles"), y0 + 48, b -> autism$openMenuOverlay(false));
 
     }
 
     @Unique
-    private void autism$rightButton(Component label, int y, Button.OnPress onPress) {
-        int w = autism$buttonWidth(label);
-        this.addRenderableWidget(Button.builder(label, onPress).bounds(this.width - w - 4, y, w, 20).build());
+    private int autism$centerBottom() {
+        int bottom = this.height / 4 + 48;
+        for (var child : this.children()) {
+            if (child instanceof net.minecraft.client.gui.components.AbstractWidget w
+                && w.getX() <= this.width / 2 && w.getX() + w.getWidth() >= this.width / 2) {
+                bottom = Math.max(bottom, w.getY() + w.getHeight());
+            }
+        }
+        return bottom;
+    }
+
+    @Unique
+    private void autism$centerButton(Component label, int y, Button.OnPress onPress) {
+        this.addRenderableWidget(Button.builder(label, onPress).bounds(this.width / 2 - 100, y, 200, 20).build());
     }
 
     @Unique
