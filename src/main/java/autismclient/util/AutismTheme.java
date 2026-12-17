@@ -172,6 +172,19 @@ public final class AutismTheme {
     }
 
     public static int recolor(int argb, Channel ch) {
+        if (ch != Channel.DANGER && ch != Channel.SUCCESS) return neutralizeRed(argb);
+        return argb;
+    }
+
+    // Custom themes are gone: turn the old red UI palette into neutral grey (status colors are kept).
+    private static int neutralizeRed(int argb) {
+        int r = (argb >>> 16) & 0xFF, g = (argb >>> 8) & 0xFF, b = argb & 0xFF;
+        if (r < 0x50 || r < g + 0x28 || r < b + 0x28) return argb;
+        int grey = Math.min(0xFF, (r * 3 + g + b) / 5 + 0x18);
+        return (argb & 0xFF000000) | (grey << 16) | (grey << 8) | grey;
+    }
+
+    private static int recolorLegacy(int argb, Channel ch) {
         State st = active();
         if (!st.anyActive || !st.activeChannel[ch.ordinal()]) return argb;
         long key = ((long) ch.ordinal() << 56) | (argb & 0xFFFFFFFFL);
