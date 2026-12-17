@@ -65,7 +65,7 @@ public final class CompactSymbolButton {
         var context = UiContexts.overlay(graphics, font, -10000, -10000);
         var colors = context.theme().colors();
 
-        int fill = danger ? 0xD0521A1E : 0xBB161A21;
+        int fill = danger ? 0xD0464646 : 0xBB161A21;
         int borderColor = danger ? 0xFFE24A4A : colors.borderSoft;
         UiRenderer.frame(graphics, bounds, fill, borderColor);
         float hoverT = autismclient.gui.vanillaui.HoverFades.get(autismclient.gui.vanillaui.HoverFades.key(bounds), hovered && active);
