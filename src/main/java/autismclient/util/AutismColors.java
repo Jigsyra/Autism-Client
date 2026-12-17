@@ -9,8 +9,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class AutismColors {
     private static final CompactTheme PACK_UI_THEME = new CompactTheme();
-    private static final int ACCENT = 0xFFB24848;
-    private static final int ACCENT_SOFT = 0x66B24848;
+    private static final int ACCENT = 0xFF7D7D7D;
+    private static final int ACCENT_SOFT = 0x667D7D7D;
     private static final int SURFACE = PACK_UI_THEME.windowFill();
     private static final int SURFACE_ALT = PACK_UI_THEME.listFill();
     private static final int SURFACE_HOVER = PACK_UI_THEME.overlaySurface(0x00201A1D);
@@ -50,7 +50,7 @@ public class AutismColors {
     public static int accent() { return AutismTheme.recolor(ACCENT, Channel.ACCENT); }
     public static int accentSoft() { return AutismTheme.recolor(ACCENT_SOFT, Channel.ACCENT); }
     public static int primary() { return AutismTheme.recolor(ACCENT, Channel.ACCENT); }
-    public static int primaryDark() { return AutismTheme.recolor(0xFF8D3838, Channel.ACCENT); }
+    public static int primaryDark() { return AutismTheme.recolor(0xFF626262, Channel.ACCENT); }
     public static int secondary() { return SURFACE_ALT; }
     public static int background() { return SURFACE; }
     public static int border() { return PACK_UI_THEME.borderSoft(); }
@@ -107,7 +107,7 @@ public class AutismColors {
     public static int packetRowSelectedAccent() { return 0xFF73D98E; }
 
     public static int packetRowBlockedBg(boolean hovered) {
-        return hovered ? lessTransparent30(0x88C0303C) : lessTransparent30(0x66981F2A);
+        return hovered ? lessTransparent30(0x887A7A7A) : lessTransparent30(0x666D6D6D);
     }
     public static int packetRowBlockedAccent() { return 0xFFE85A6E; }
     public static int packetRowDivider() { return lessTransparent30(0x30FFFFFF); }
@@ -124,7 +124,7 @@ public class AutismColors {
     public static int slotNormal() { return 0xFFB8C1C7; }
     public static int slotHover() { return 0xFFE8EEF2; }
     public static int slotSelectedA() { return AutismTheme.recolor(ACCENT, Channel.ACCENT); }
-    public static int slotSelectedB() { return AutismTheme.recolor(0xFF8D3838, Channel.ACCENT); }
+    public static int slotSelectedB() { return AutismTheme.recolor(0xFF626262, Channel.ACCENT); }
     public static int slotBorder() { return 0xFF67737D; }
 
     public static void drawBorder(GuiGraphicsExtractor ctx, int x, int y, int w, int h, int c) {
