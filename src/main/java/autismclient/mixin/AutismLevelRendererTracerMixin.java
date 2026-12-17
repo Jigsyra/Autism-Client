@@ -47,6 +47,7 @@ public class AutismLevelRendererTracerMixin {
         boolean skeleton = autismclient.util.AutismSkeletonRenderer.hasPending();
         if (!chams && !tracers && !esp && !waypoints && !skeleton) return;
         PoseStack matrixStack = new PoseStack();
+        matrixStack.mulPose(cameraState.viewRotationMatrix);
         
         if (chams) AutismChamsRenderQueue.flush(matrixStack);
         if (tracers) ModuleWorldRenderer.flushTracers(matrixStack);

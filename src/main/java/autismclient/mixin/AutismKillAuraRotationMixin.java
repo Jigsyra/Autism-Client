@@ -13,7 +13,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 @Mixin(LocalPlayer.class)
 public class AutismKillAuraRotationMixin {
 
-    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE",
+    @ModifyExpressionValue(method = "sendPosition", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/client/player/LocalPlayer;getYRot()F"))
     private float autism$killAuraSilentYaw(float original) {
         LocalPlayer self = (LocalPlayer) (Object) this;
@@ -24,7 +24,7 @@ public class AutismKillAuraRotationMixin {
         return AutismSilentAim.outgoingMovementYaw(self, original);
     }
 
-    @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE",
+    @ModifyExpressionValue(method = "sendPosition", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/client/player/LocalPlayer;getXRot()F"))
     private float autism$killAuraSilentPitch(float original) {
         LocalPlayer self = (LocalPlayer) (Object) this;
