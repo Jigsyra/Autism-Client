@@ -9926,7 +9926,7 @@ public class ActionEditorOverlay extends AutismOverlayBase {
                     int selCount = (int) members.stream().filter(m -> containsIgnoreCase(selected, m)).count();
                     boolean allSel = selCount == members.size() && selCount > 0;
                     UiText.fill(ctx, x, iy, x + w, iy + rowH - 1, 0x44000000);
-                    UiText.fill(ctx, x, iy, x + 2, iy + rowH - 1, allSel ? 0xFF4E8E5A : 0xFF8E2E39);
+                    UiText.fill(ctx, x, iy, x + 2, iy + rowH - 1, allSel ? 0xFF4E8E5A : 0xFF606060);
                     int headerColor = allSel ? 0xFF9CE0A8 : 0xFFE7B0B8;
                     int baseY = iy + Math.max(1, (rowH - 8) / 2);
                     String marker = allSel ? "✓ " : "+ ";
@@ -10962,7 +10962,7 @@ public class ActionEditorOverlay extends AutismOverlayBase {
             boolean hovered = mx >= x && mx < x + itemW && my >= rowY && my < rowY + CAPTURE_SCOREBOARD_ROW_H;
             CompactSurfaces.row(ctx, x, rowY, itemW, CAPTURE_SCOREBOARD_ROW_H, hovered, selected);
             CompactSurfaces.indicator(ctx, x, rowY + 2, 3, CAPTURE_SCOREBOARD_ROW_H - 4,
-                selected ? 0xFF35D873 : 0xFFCC7A22);
+                selected ? 0xFF35D873 : 0xFF919191);
             String rowLabel = "Row " + (line.row() + 1);
             UiText.draw(ctx, textRenderer, rowLabel, font, AutismColors.textDim(), x + 6, rowY + 2, false);
             UiText.draw(ctx, textRenderer,
@@ -11539,7 +11539,7 @@ public class ActionEditorOverlay extends AutismOverlayBase {
 
         int knobIndex = Math.max(0, Math.min(10, delay));
         int knobCenterX = x + Math.round((sliderW - 1) * (knobIndex / 10.0f));
-        UiRenderer.rect(ctx, UiBounds.of(x + 1, trackY, knobCenterX - x - 1, trackH), 0xFF6A2D2D);
+        UiRenderer.rect(ctx, UiBounds.of(x + 1, trackY, knobCenterX - x - 1, trackH), 0xFF5B5B5B);
 
         for (int i = 0; i <= 10; i++) {
             int cx = x + Math.round((sliderW - 1) * (i / 10.0f));
@@ -11550,7 +11550,7 @@ public class ActionEditorOverlay extends AutismOverlayBase {
         int knobW = 16;
         int knobX = Math.max(x, Math.min(x + sliderW - knobW, knobCenterX - knobW / 2));
         boolean hovered = isOverXCarrySafeDelaySlider(mx, my);
-        int knobFill = xcarrySafeDelaySliderDragging ? 0xFF5C2424 : (hovered ? 0xFF4C2424 : 0xFF351B1B);
+        int knobFill = xcarrySafeDelaySliderDragging ? 0xFF505050 : (hovered ? 0xFF4C2424 : 0xFF351B1B);
         int knobBorder = xcarrySafeDelaySliderDragging ? 0xFFFFB0B0 : 0xFFFF7777;
         UiRenderer.frame(ctx, UiBounds.of(knobX, y, knobW, sliderH), knobFill, knobBorder);
         return y + sliderH + ROW_GAP;
@@ -11819,7 +11819,7 @@ public class ActionEditorOverlay extends AutismOverlayBase {
             boolean hovered = mx >= x && mx < x + itemW && my >= iy && my < iy + itemH;
             CompactSurfaces.row(ctx, x, iy, itemW, itemH, hovered, false);
             int border = value.source() == autismclient.util.macro.MacroExecutor.ChatSource.SERVER
-                    ? (hovered ? 0xFFFFB15A : 0xFFCC7A22)
+                    ? (hovered ? 0xFFFFB15A : 0xFF919191)
                     : (hovered ? 0xFF7CCEFF : 0xFF4E95C8);
             fillBorder(ctx, x, iy, itemW, itemH, border);
 
