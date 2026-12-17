@@ -539,7 +539,7 @@ public final class AutismMultiConsoleScreen extends AutismScreen {
             boolean showView = sessionW >= 220;
             int viewX = showView ? actionX - 6 - GUI_W : actionX;
             boolean viewingThis = row.id().equals(viewingId);
-            int viewBorder = autismclient.util.AutismTheme.recolor(0x99662C2C, autismclient.util.AutismTheme.Channel.OUTLINE);
+            int viewBorder = autismclient.util.AutismTheme.recolor(0x99595959, autismclient.util.AutismTheme.Channel.OUTLINE);
             int viewFill = viewingThis ? 0x555AD16A : 0x33000000;
             if (showView) {
 
