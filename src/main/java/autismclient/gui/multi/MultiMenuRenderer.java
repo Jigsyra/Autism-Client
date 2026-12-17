@@ -278,7 +278,7 @@ public final class MultiMenuRenderer {
             int sx = c.sx(MultiMenuGeometry.MERCHANT_TRADE_X);
             int sy = c.sy(MultiMenuGeometry.MERCHANT_TRADE_TOP + i * MultiMenuGeometry.MERCHANT_TRADE_H);
             boolean hover = c.hover(sx, sy, rw, rh);
-            c.frame(sx, sy, rw, rh, hover ? 0x33FFFFFF : 0x14FFFFFF, t.outOfStock() ? 0xFF804040 : OUTLINE);
+            c.frame(sx, sy, rw, rh, hover ? 0x33FFFFFF : 0x14FFFFFF, t.outOfStock() ? 0xFF606060 : OUTLINE);
             c.item(t.costA(), sx + 2, sy + 1);
             if (!t.costB().isEmpty()) c.item(t.costB(), sx + 20, sy + 1);
             c.text(">", sx + 40, sy + 5, 0xFFBFBFBF);
