@@ -2,7 +2,6 @@ package autismclient.compat;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import autismclient.gui.screen.AutismAddonsScreen;
-import autismclient.gui.screen.AutismThemeColorScreen;
 import autismclient.gui.vanillaui.UiBounds;
 import autismclient.gui.vanillaui.UiContext;
 import autismclient.gui.vanillaui.UiContexts;
@@ -167,7 +166,6 @@ public class AutismModMenuConfigScreen extends Screen {
 
         for (int i = 0; i < keybinds.size(); i++) out.add(keybindRow(i));
 
-        out.add(actionRow("Theme Color", () -> this.minecraft.gui.setScreen(new AutismThemeColorScreen(this))));
         out.add(actionRow("Addons", () -> this.minecraft.gui.setScreen(new AutismAddonsScreen(this))));
         out.add(splitRow("Donate", () -> AutismLinks.open(AutismLinks.KOFI),
             "Discord", () -> AutismLinks.open(AutismLinks.DISCORD)));

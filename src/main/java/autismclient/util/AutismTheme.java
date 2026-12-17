@@ -142,9 +142,7 @@ public final class AutismTheme {
         State s = active;
         if (s == null) {
 
-            s = new State(AutismLiteVariant.enabled()
-                ? new AutismConfig.ThemeColors()
-                : AutismConfig.getGlobal().themeColors);
+            s = new State(new AutismConfig.ThemeColors());
             active = s;
         }
         return s;
@@ -162,8 +160,7 @@ public final class AutismTheme {
 
     public static void reload() {
 
-        if (AutismLiteVariant.enabled()) return;
-        active = new State(AutismConfig.getGlobal().themeColors);
+        active = new State(new AutismConfig.ThemeColors());
         generation++;
         synchronized (CACHE) { CACHE.clear(); }
         try { autismclient.gui.vanillaui.UiContexts.refreshTheme(); } catch (Throwable ignored) {  }

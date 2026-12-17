@@ -148,22 +148,11 @@ public class AutismKeybindOverlay extends AutismOverlayBase {
                 .setPadding(DirectUiInsets.NONE)
                 .setUnderlineOnHover(false);
             settingsPages.setGrowX(true);
-            settingsPages.add(new DirectUiButton("Theme Color", DirectUiButton.Variant.PRIMARY, this::openThemeColor)
-                .setGrowX(true)
-                .setConnectedStyle(true)
-                .setConnectedEdges(ConnectedButton.LEFT_CELL)
-                .setButtonHeight(chooserButtonHeight()));
             settingsPages.add(new DirectUiButton("Profiles", DirectUiButton.Variant.PRIMARY, this::openProfiles)
                 .setGrowX(true)
-                .setConnectedStyle(true)
-                .setConnectedEdges(ConnectedButton.RIGHT_CELL)
                 .setButtonHeight(chooserButtonHeight()));
             windowNode.content().add(settingsPages);
         }
-    }
-
-    private void openThemeColor() {
-        MC.gui.setScreen(new autismclient.gui.screen.AutismThemeColorScreen(MC.gui.screen()));
     }
 
     private void openProfiles() {
