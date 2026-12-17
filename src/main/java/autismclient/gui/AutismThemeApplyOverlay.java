@@ -119,7 +119,7 @@ public final class AutismThemeApplyOverlay extends Overlay {
         int panelH = 62;
         int px = (width - panelW) / 2;
         int py = (height - panelH) / 2;
-        int border = AutismTheme.recolor(0xFFB32B2B, Channel.OUTLINE);
+        int border = AutismTheme.recolor(0xFF6F6F6F, Channel.OUTLINE);
         int textColor = AutismTheme.recolor(0xFFF3ECE7, Channel.TEXT);
         UiRenderer.frame(graphics, UiBounds.of(px, py, panelW, panelH), 0xF5120B0D, border);
 
