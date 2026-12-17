@@ -410,9 +410,9 @@ public class CompactTextInput extends DirectUiNode implements FocusableTextInput
                 ? backgroundColorOverride
                 : (focused && focusEffectsEnabled) ? 0xA30C0C0F : 0x7C0A090C;
         int border = !editable
-                ? AutismTheme.recolor(0x99662C2C, Channel.OUTLINE)
+                ? AutismTheme.recolor(0x99595959, Channel.OUTLINE)
                 : (focused && focusEffectsEnabled) ? context.theme().headerAccent()
-                : (hoverEffectsEnabled && hover > 0.0f) ? AutismTheme.recolor(0x99662C2C, Channel.OUTLINE)
+                : (hoverEffectsEnabled && hover > 0.0f) ? AutismTheme.recolor(0x99595959, Channel.OUTLINE)
                 : context.theme().borderColor();
         int innerW = contentWidth(drawW, scaledHorizontalPadding, frameInset);
         RichMetrics richMetrics = value.isEmpty() ? null : buildRichMetrics(value);
