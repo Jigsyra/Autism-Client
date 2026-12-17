@@ -35,30 +35,30 @@ public final class UiColors {
 
     public void recompute() {
         screenScrim = 0x66000000;
-        window = 0xD80B0C10;
-        windowStrong = 0xEE0A0A0D;
-        header = 0xF0181A20;
-        headerHover = 0xFF242832;
+        window = 0xD8101010;
+        windowStrong = 0xEE101010;
+        header = 0xF0202020;
+        headerHover = 0xFF303030;
 
-        row = 0xB012141A;
-        rowAlt = 0x94161A21;
-        rowHover = 0xC91D222B;
-        field = 0xD9121419;
-        fieldFocused = 0xE81A1E26;
-        border = AutismTheme.recolor(0xFFCE4949, Channel.OUTLINE);
-        borderSoft = AutismTheme.recolor(0xCC9F3A3A, Channel.OUTLINE);
+        row = 0xB0181818;
+        rowAlt = 0x94202020;
+        rowHover = 0xC9303030;
+        field = 0xD9101010;
+        fieldFocused = 0xE8202020;
+        border = 0xFFFFFFFF;
+        borderSoft = 0xCC8B8B8B;
 
-        buttonBorder = AutismTheme.recolor(0xE0A85E5E, Channel.OUTLINE);
+        buttonBorder = 0xFF8B8B8B;
         hairline = 0x2BFFFFFF;
         hoverVeil = 0x10FFFFFF;
-        accent = AutismTheme.recolor(0xFFFF3B3B, Channel.ACCENT);
-        accentDark = AutismTheme.recolor(0xFF8F1F24, Channel.ACCENT);
-        accentSoft = AutismTheme.recolor(0x44FF3B3B, Channel.ACCENT);
+        accent = 0xFFFFFFFF;
+        accentDark = 0xFF4A4A4A;
+        accentSoft = 0x44FFFFFF;
         success = AutismTheme.recolor(0xFF3FE87E, Channel.SUCCESS);
         successSoft = AutismTheme.recolor(0x663FE87E, Channel.SUCCESS);
-        text = AutismTheme.recolor(0xFFF3ECE7, Channel.TEXT);
-        muted = AutismTheme.recolor(0xFFB79E9E, Channel.TEXT);
-        disabled = AutismTheme.recolor(0xFF766A6A, Channel.TEXT);
-        bad = AutismTheme.recolor(0xFFFF5555, Channel.DANGER);
+        text = 0xFFFFFFFF;
+        muted = 0xFFA0A0A0;
+        disabled = 0xFF707070;
+        bad = 0xFFFF5555;
     }
 }

@@ -121,9 +121,9 @@ public final class CompactTheme {
 
     public int color(UiTone tone) {
         return switch (tone) {
-            case TITLE, LABEL, BODY -> rc(0xFFF3ECE7, Channel.TEXT);
-            case MUTED -> rc(0xFFB79E9E, Channel.TEXT);
-            case ACCENT -> rc(0xFFFF4D4D, Channel.ACCENT);
+            case TITLE, LABEL, BODY -> rc(0xFFFFFFFF, Channel.TEXT);
+            case MUTED -> rc(0xFFA0A0A0, Channel.TEXT);
+            case ACCENT -> rc(0xFFFFFFFF, Channel.ACCENT);
         };
     }
 
@@ -140,39 +140,39 @@ public final class CompactTheme {
     }
 
     public int windowFill() {
-        return overlaySurface(0x000A0A0C);
+        return overlaySurface(0x00101010);
     }
 
     public int windowFillInactive() {
-        return overlaySurfaceSoft(0x00070709);
+        return overlaySurfaceSoft(0x00101010);
     }
 
     public int headerFill() {
-        return overlaySurface(0x00111114);
+        return overlaySurface(0x00181818);
     }
 
     public int headerFillInactive() {
-        return overlaySurfaceSoft(0x000A0A0C);
+        return overlaySurfaceSoft(0x00101010);
     }
 
     public int headerAccent() {
-        return rc(0xFFFF3B3B, Channel.HEADER);
+        return rc(0xFFFFFFFF, Channel.HEADER);
     }
 
     public int borderColor() {
-        return rc(0xFFD24848, Channel.OUTLINE);
+        return rc(0xFF808080, Channel.OUTLINE);
     }
 
     public int borderSoft() {
-        return rc(lessTransparent30(0xC0993A3A), Channel.OUTLINE);
+        return rc(lessTransparent30(0xC0808080), Channel.OUTLINE);
     }
 
     public int hoverFill() {
-        return rc(0x661E0E10, Channel.HOVER);
+        return rc(0x66FFFFFF, Channel.HOVER);
     }
 
     public int dangerFill() {
-        return rc(overlaySurface(0x002A0E12), Channel.DANGER);
+        return rc(overlaySurface(0x002A1A1A), Channel.DANGER);
     }
 
     public int dangerBorder() {
@@ -181,10 +181,10 @@ public final class CompactTheme {
 
     public int buttonFill(DirectUiButton.Variant variant) {
         return switch (variant) {
-            case PRIMARY   -> rc(overlaySurface(0x008F1F24), Channel.BUTTON);
-            case SECONDARY -> rc(overlaySurface(0x00120E11), Channel.BUTTON);
-            case GHOST     -> rc(overlaySurfaceSoft(0x00120D0F), Channel.BUTTON);
-            case DANGER    -> rc(overlaySurface(0x00230D11), Channel.DANGER);
+            case PRIMARY   -> rc(overlaySurface(0x00404040), Channel.BUTTON);
+            case SECONDARY -> rc(overlaySurface(0x00202020), Channel.BUTTON);
+            case GHOST     -> rc(overlaySurfaceSoft(0x00181818), Channel.BUTTON);
+            case DANGER    -> rc(overlaySurface(0x00201414), Channel.DANGER);
             case SUCCESS   -> rc(overlaySurface(0x0010261A), Channel.SUCCESS);
         };
     }
@@ -196,7 +196,7 @@ public final class CompactTheme {
 
     private int buttonFillInactive(DirectUiButton.Variant variant) {
         return switch (variant) {
-            case PRIMARY   -> rc(overlaySurfaceSoft(0x008F1F24), Channel.BUTTON);
+            case PRIMARY   -> rc(overlaySurfaceSoft(0x00404040), Channel.BUTTON);
             case SECONDARY -> overlaySurfaceSoft(0x00121316);
             case GHOST     -> 0x70121316;
             case DANGER    -> overlaySurfaceSoft(0x00121316);
@@ -206,7 +206,7 @@ public final class CompactTheme {
 
     public int buttonBorder(DirectUiButton.Variant variant) {
         return switch (variant) {
-            case PRIMARY        -> rc(0xFFFF8787, Channel.OUTLINE);
+            case PRIMARY        -> rc(0xFFFFFFFF, Channel.OUTLINE);
             case SECONDARY, GHOST -> borderSoft();
             case DANGER        -> rc(0xFFB54848, Channel.DANGER);
             case SUCCESS       -> rc(0xFF4FD986, Channel.SUCCESS);
@@ -215,8 +215,8 @@ public final class CompactTheme {
 
     public int buttonBorderInactive(DirectUiButton.Variant variant) {
         return switch (variant) {
-            case PRIMARY        -> rc(0xFFFF8787, Channel.OUTLINE);
-            case SECONDARY, GHOST -> rc(0xFF6B5050, Channel.OUTLINE);
+            case PRIMARY        -> rc(0xFFFFFFFF, Channel.OUTLINE);
+            case SECONDARY, GHOST -> rc(0xFF6B6B6B, Channel.OUTLINE);
             case DANGER        -> rc(0xFFB54848, Channel.DANGER);
             case SUCCESS       -> rc(0xFF4FD986, Channel.SUCCESS);
         };
@@ -224,8 +224,8 @@ public final class CompactTheme {
 
     public int buttonBorderGlow(DirectUiButton.Variant variant) {
         return switch (variant) {
-            case PRIMARY        -> rc(0xFFFFA4A4, Channel.HOVER);
-            case SECONDARY, GHOST -> rc(0xFFFF6464, Channel.HOVER);
+            case PRIMARY        -> rc(0xFFFFFFFF, Channel.HOVER);
+            case SECONDARY, GHOST -> rc(0xFFFFFFFF, Channel.HOVER);
             case DANGER        -> rc(0xFFFF9090, Channel.DANGER);
             case SUCCESS       -> rc(0xFFAAEBC0, Channel.SUCCESS);
         };
@@ -233,7 +233,7 @@ public final class CompactTheme {
 
     public int buttonTextColor(DirectUiButton.Variant variant) {
         return switch (variant) {
-            case PRIMARY        -> rc(0xFFFFF4F4, Channel.TEXT);
+            case PRIMARY        -> rc(0xFFFFFFFF, Channel.TEXT);
             case SECONDARY, GHOST -> color(UiTone.BODY);
             case DANGER        -> rc(0xFFFF5A5A, Channel.DANGER);
             case SUCCESS       -> rc(0xFFB8F3CB, Channel.SUCCESS);
@@ -242,7 +242,7 @@ public final class CompactTheme {
 
     public int buttonTextColorInactive(DirectUiButton.Variant variant) {
         return switch (variant) {
-            case PRIMARY        -> rc(0xFFFFF4F4, Channel.TEXT);
+            case PRIMARY        -> rc(0xFFFFFFFF, Channel.TEXT);
             case SECONDARY, GHOST -> color(UiTone.MUTED);
             case DANGER        -> rc(0xFF9C7B7B, Channel.DANGER);
             case SUCCESS       -> rc(0xFF88A690, Channel.SUCCESS);
@@ -298,19 +298,19 @@ public final class CompactTheme {
     }
 
     public int listFill() {
-        return overlaySurface(0x00101014);
+        return overlaySurface(0x00141414);
     }
 
     public int listFillFocused() {
-        return overlaySurfaceStrong(0x00131418);
+        return overlaySurfaceStrong(0x001A1A1A);
     }
 
     public int rowFillNormal() {
-        return 0x26181A1E;
+        return 0x26202020;
     }
 
     public int rowFillHovered() {
-        return rc(0x4F241A1D, Channel.HOVER);
+        return rc(0x4F303030, Channel.HOVER);
     }
 
     public int rowFillSelected() {
@@ -318,7 +318,7 @@ public final class CompactTheme {
     }
 
     public int inlineBannerFill() {
-        return rc(overlaySurface(0x00121012), Channel.BUTTON);
+        return rc(overlaySurface(0x00202020), Channel.BUTTON);
     }
 
     public int inactiveCoverFill() {
