@@ -32,7 +32,7 @@ public final class AutismShulkerPreview {
     private static final int TOOLTIP_MOUSE_DY = 12;
 
     private static final int SLOT_BG = 0xFF1A1215;
-    private static final int SLOT_BORDER = 0xFF912E35;
+    private static final int SLOT_BORDER = 0xFF606060;
 
     private static final float ANIM_SECONDS = 0.12f;
     private static final long ANIM_RESET_GAP_MS = 120L;
