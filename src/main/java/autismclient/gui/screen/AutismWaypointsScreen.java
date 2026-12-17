@@ -634,7 +634,7 @@ public class AutismWaypointsScreen extends AutismScreen {
     private void frame(GuiGraphicsExtractor graphics, int x, int y, int w, int h, int fill, int border) {
 
         UiRenderer.frame(graphics, UiBounds.of(x, y, w, h), fill,
-            autismclient.util.AutismTheme.recolor(0x99662C2C, autismclient.util.AutismTheme.Channel.OUTLINE));
+            autismclient.util.AutismTheme.recolor(0x99595959, autismclient.util.AutismTheme.Channel.OUTLINE));
     }
 
     private void drawText(GuiGraphicsExtractor graphics, String text, int x, int y, int color, int maxWidth) {
