@@ -705,6 +705,12 @@ public final class AutismMultiScreen extends AutismScreen {
         int rightPanelHeight = Math.max(1, accountListBottom() + 6 - 14);
         UiRenderer.frame(graphics, UiBounds.of(MARGIN, 14, leftWidth(), leftPanelHeight), themePanelSoft(), themeBorder());
         UiRenderer.frame(graphics, UiBounds.of(rightX(), 14, rightWidth(), rightPanelHeight), themePanel(), themeBorder());
+        {
+            String title = "Multi";
+            Identifier titleFont = THEME.fontFor(UiTone.BODY);
+            int tw = UiText.width(font, title, titleFont, themeText());
+            UiText.draw(graphics, font, title, titleFont, themeText(), (screenWidth() - tw) / 2, 3, false);
+        }
         drawText(graphics, "Profiles", MARGIN + 10, 24, themeText());
         drawText(graphics, profileStateLabel(), rightX() + 12, 24, themeText());
 
