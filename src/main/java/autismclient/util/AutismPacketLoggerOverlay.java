@@ -1008,7 +1008,7 @@ public class AutismPacketLoggerOverlay extends AutismOverlayBase {
         y += lineHeight();
         for (String name : blockedNames) {
             if (y + lineHeight() > endY) break;
-            drawUiText(ctx, "  " + UiText.trimToWidth(textRenderer, name, Math.max(1, PANEL_WIDTH - 50), theme.fontFor(UiTone.BODY), 0xFFAA6666), UiTone.BODY, 0xFFAA6666, panelX + 8, y + 1);
+            drawUiText(ctx, "  " + UiText.trimToWidth(textRenderer, name, Math.max(1, PANEL_WIDTH - 50), theme.fontFor(UiTone.BODY), 0xFF888888), UiTone.BODY, 0xFF888888, panelX + 8, y + 1);
             int ux = panelX + PANEL_WIDTH - 28;
             boolean hu = mx >= ux && mx <= ux + 24 && my >= y && my < y + lineHeight();
             drawUiText(ctx, "UB", UiTone.MUTED, hu ? 0xFF44FF44 : AutismColors.textSecondary(), ux, y + 1);
