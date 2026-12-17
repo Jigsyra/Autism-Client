@@ -176,7 +176,7 @@ public class AutismModMenuConfigScreen extends Screen {
         return (g, rb, mx, my, clickable) -> {
             boolean on = getter.get();
             boolean hover = clickable && rb.contains(mx, my);
-            UiRenderer.frame(g, rb, hover ? p(0x40201A1D, Channel.BUTTON) : 0x26181A1E, p(0x66662C2C, Channel.OUTLINE));
+            UiRenderer.frame(g, rb, hover ? p(0x40201A1D, Channel.BUTTON) : 0x26181A1E, p(0x66595959, Channel.OUTLINE));
             draw(g, label, UiAssets.FONT_LABEL, p(TEXT_COLOR, Channel.TEXT), rb.x() + 8, rb.y() + 5);
             UiBounds tog = UiBounds.of(rb.right() - 34, rb.y() + 3, 30, rb.height() - 6);
             UiRenderer.frame(g, tog, on ? p(0xA8231A1D, Channel.TOGGLE) : 0x40121316, on ? p(0xFFFF6464, Channel.TOGGLE) : 0x66565D66);
@@ -189,7 +189,7 @@ public class AutismModMenuConfigScreen extends Screen {
     private Row cycleRow(String label, String value, Runnable onLeft, Runnable onRight) {
         return (g, rb, mx, my, clickable) -> {
             boolean hover = clickable && rb.contains(mx, my);
-            UiRenderer.frame(g, rb, hover ? p(0x40201A1D, Channel.BUTTON) : 0x26181A1E, p(0x66662C2C, Channel.OUTLINE));
+            UiRenderer.frame(g, rb, hover ? p(0x40201A1D, Channel.BUTTON) : 0x26181A1E, p(0x66595959, Channel.OUTLINE));
             draw(g, label, UiAssets.FONT_LABEL, p(TEXT_COLOR, Channel.TEXT), rb.x() + 8, rb.y() + 5);
             int vw = UiText.width(font, value, UiAssets.FONT_BODY, MUTED_COLOR);
             draw(g, value, UiAssets.FONT_BODY, p(0xFFFF6464, Channel.ACCENT), rb.right() - vw - 8, rb.y() + 5);
@@ -206,7 +206,7 @@ public class AutismModMenuConfigScreen extends Screen {
         }
         return (g, rb, mx, my, clickable) -> {
 
-            UiRenderer.frame(g, rb, 0x26181A1E, p(0x66662C2C, Channel.OUTLINE));
+            UiRenderer.frame(g, rb, 0x26181A1E, p(0x66595959, Channel.OUTLINE));
             draw(g, "Command Prefix", UiAssets.FONT_LABEL, p(TEXT_COLOR, Channel.TEXT), rb.x() + 8, rb.y() + 5);
             int ctrlW = Math.min(110, rb.width() / 2);
             UiBounds ctrl = UiBounds.of(rb.right() - ctrlW - 2, rb.y() + 1, ctrlW, rb.height() - 2);
@@ -227,7 +227,7 @@ public class AutismModMenuConfigScreen extends Screen {
             boolean hover = clickable && rb.contains(mx, my);
             boolean active = capturing == idx;
             UiRenderer.frame(g, rb, active ? p(0x55241A1D, Channel.ACCENT) : (hover ? p(0x40201A1D, Channel.BUTTON) : 0x26181A1E),
-                active ? p(0xFFFF6464, Channel.ACCENT) : p(0x66662C2C, Channel.OUTLINE));
+                active ? p(0xFFFF6464, Channel.ACCENT) : p(0x66595959, Channel.OUTLINE));
             draw(g, k.label(), UiAssets.FONT_LABEL, p(TEXT_COLOR, Channel.TEXT), rb.x() + 8, rb.y() + 5);
             String v = active ? "press a key..." : AutismBindUtil.getBindName(k.getter().getAsInt());
             int vw = UiText.width(font, v, UiAssets.FONT_BODY, MUTED_COLOR);
@@ -284,7 +284,7 @@ public class AutismModMenuConfigScreen extends Screen {
     }
 
     private int border() {
-        return p(0xFFB32B2B, Channel.OUTLINE);
+        return p(0xFF6F6F6F, Channel.OUTLINE);
     }
 
     private void button(GuiGraphicsExtractor g, UiBounds b, String label, boolean hover, boolean primary) {
