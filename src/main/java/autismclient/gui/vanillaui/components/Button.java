@@ -40,7 +40,7 @@ public final class Button {
                 int toneFill = switch (tone) {
                     case PRIMARY -> colors.accentDark;
                     case SUCCESS -> AutismTheme.recolor(0xD41F5233, Channel.SUCCESS);
-                    case DANGER -> AutismTheme.recolor(0xD4531B20, Channel.DANGER);
+                    case DANGER -> AutismTheme.recolor(0xD4484848, Channel.DANGER);
                     default -> 0xCC282E39;
                 };
                 int onBorder = switch (tone) {
