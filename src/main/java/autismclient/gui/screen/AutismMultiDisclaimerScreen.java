@@ -153,10 +153,16 @@ public class AutismMultiDisclaimerScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() != 0) return false;
         float mx = (float) AutismUiScale.toVirtual(event.x());
         float my = (float) AutismUiScale.toVirtual(event.y());
         layout();
+        org.slf4j.LoggerFactory.getLogger("AutismClick").info(
+            "disclaimer click button={} raw=({},{}) virtual=({},{}) virtScreen={}x{} guiScale={} back=[{},{},{},{}] agree=[{},{},{},{}]",
+            event.button(), event.x(), event.y(), mx, my,
+            AutismUiScale.getVirtualScreenWidth(), AutismUiScale.getVirtualScreenHeight(),
+            net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScale(),
+            back.x, back.y, back.w, back.h, agree.x, agree.y, agree.w, agree.h);
+        if (event.button() != 0) return false;
         if (back.contains(mx, my)) { back.action.run(); return true; }
         if (unlocked() && agree.contains(mx, my)) { agree.action.run(); return true; }
         return false;
